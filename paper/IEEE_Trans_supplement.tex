@@ -64,10 +64,10 @@
 \newcommand{\GitHubRepoURL}{\url{https://github.com/WYH302/Auditable-Neural-Equation-DAG-Export-for-Scientific-Data-Mining}}
 \setlength{\emergencystretch}{2.5em}
 \renewcommand{\thetable}{S-\Roman{table}}
-\hypersetup{pdfauthor={Yonghao Wu, Jiayang Wu, Sirui He, Wensheng Gan, and Philip S. Yu},pdftitle={Supplementary Material: Bounded Bilinear EML-KAN}}
+\hypersetup{pdfauthor={Yonghao Wu, Jiayang Wu, and Sirui He},pdftitle={Supplementary Material: Bounded Bilinear EML-KAN}}
 \begin{document}
 \title{Bounded Bilinear EML-KAN: Globally Lipschitz Exponential--Logarithmic Edge Networks for Auditable Scientific Regression --- Supplementary Material}
-\author{Yonghao~Wu, Jiayang~Wu, Sirui~He, Wensheng~Gan,~\IEEEmembership{Member,~IEEE}, and~Philip~S.~Yu,~\IEEEmembership{Life~Fellow,~IEEE}}
+\author{Yonghao~Wu, Jiayang~Wu, and~Sirui~He}
 \markboth{Supplementary Material --- Manuscript Submitted to IEEE Transactions on Neural Networks and Learning Systems}{Wu \MakeLowercase{\textit{et al.}}: Supplementary Material}
 \maketitle
 
@@ -77,7 +77,7 @@
 Table~\ref{tab:app-notation} summarizes every mathematical symbol used across the main manuscript, including the exact saturated exponential slope constant $M_E(\tau)$ from Theorem~2, linear bypass weights $w_0$, and tensor dimensions $(N, D_{\mathrm{in}}, D_{\mathrm{out}})$ from GPU kernel analysis. Table~\ref{tab:app-formulas} specifies all fourteen analytical regression laws evaluated across clean, 1\%--10\% sensor-noise, five-fold cross-validation, ablation, fair validation-gated pruning, and hyperparameter sensitivity suites. Table~\ref{tab:app-families} disaggregates validation-selected performance by functional family across the three primary architectures equipped with full certified pruning compilers (MLP, \emlkan{}, and \rbfkan{}), illustrating that \emlkan{} delivers the most compact certified CSE graphs across four of five families (including $2.6\times$--$3.8\times$ compression over MLP on exp/log, power, and rational laws) while transparently trailing \rbfkan{} on pure trigonometric laws, consistent with the $\mathbb{R}_{\exp}$ o-minimality boundary established in Corollary~1.
 
 \begin{table}[t!]
-\ieetblcol{Summary of Principal Mathematical Notation Used in the Main Paper (Lowercase Bold for Vectors, Uppercase Bold for Matrices, Calligraphic for Sets and Graphs)}{tab:app-notation}{%
+\ieetblcol{Principal Mathematical Notation Used in the Main Manuscript}{tab:app-notation}{%
 \begin{tabularx}{\columnwidth}{Y{0.54}Y{1.46}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Symbol} & \textbf{Definition}\\
@@ -99,7 +99,7 @@ $\mathbf{X}, \mathcal{G}_{\boldsymbol{\theta}}, E_\infty$ & Probe matrix, float6
 \end{table}
 
 \begin{table*}[t]
-\ieetbl{Complete Suite of Fourteen Controlled Scientific Benchmark Functions ($N_{\mathrm{train}}=1{,}200$, $N_{\mathrm{val}}=800$, $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$, $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$)}{tab:app-formulas}{%
+\ieetbl{Complete Suite of Fourteen Controlled Scientific Benchmark Functions}{tab:app-formulas}{%
 \begin{tabularx}{\textwidth}{Y{1.00}C{0.28}Y{1.72}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Benchmark Task} & \textbf{Dim $d$} & \textbf{Analytical Law $f(\mathbf{x})$}\\
@@ -123,7 +123,7 @@ Sine/cosine (\texttt{control\_sine\_cosine}) & 2 & $\sin(1.5x_1)+0.3\cos(2x_2)$ 
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Validation-Selected Performance by Function Family Across the Primary Pruned-DAG Cohort (Median Test NMSE / Median Strict [Certified $10^{-4}$] CSE Tokens, Best NMSE in \textbf{Bold})}{tab:app-families}{%
+\ieetbl{Validation-Selected Performance by Function Family Across Primary DAG-Compiled Models (Best NMSE in \textbf{Bold})}{tab:app-families}{%
 \begin{tabularx}{\textwidth}{Y{1.14}C{0.42}R{1.08}R{1.28}R{1.08}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Function Family} & \textbf{Tasks} & \textbf{MLP (SiLU)} & \textbf{\emlkan{} (Ours)} & \textbf{\rbfkan{}}\\
@@ -142,7 +142,7 @@ Trigonometric & 2 & \tul{$7.92\times10^{-6}$} / 1,870 & $9.91\times10^{-6}$ / 2,
 Table~\ref{tab:app-cv} reports five-fold cross-validation interquartile ranges (IQRs) across 490 disjoint test folds for the seven core architectures equipped with full symbolic DAG compilers (70 folds per model), confirming statistically significant gains over MLP ($p=2.91\times 10^{-7}$) and Cheby-KAN ($p=3.13\times 10^{-5}$) while preserving narrow dispersion across splits. Table~\ref{tab:app-noise-p} extends significance testing to all ten competing baselines---including KAN~2.0, LipKAN, EQL, and PyOperon---under 1\%, 5\%, and 10\% Gaussian sensor noise (42 task--seed pairs per level). As observation noise rises from 1\% to 10\%, \emlkan{} opens highly significant margins ($p\le 3.63\times 10^{-3}$ to $4.55\times 10^{-13}$) over every extrinsic KAN baseline on both in-domain and OOD metrics while maintaining statistically significant OOD superiority over MLP at all three noise levels ($p\le 0.0394$).
 
 \begin{table*}[t]
-\ieetbl{Seven-Architecture Five-Fold Cross-Validation Across All 14 Controlled Tasks (70 Disjoint Folds Per Model, Full DAG-Compiler Cohort, Paired Wilcoxon Test Against \emlkan{})}{tab:app-cv}{%
+\ieetbl{Five-Fold Cross-Validation Across Seven Core Architectures on All Fourteen Controlled Tasks}{tab:app-cv}{%
 \begin{tabularx}{\textwidth}{Y{1.10}C{0.46}R{0.92}C{1.60}R{0.92}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Folds} & \textbf{Med.\ NMSE} & \textbf{IQR ($25\%$--$75\%$)} & \textbf{Wilcoxon $p$}\\
@@ -159,7 +159,7 @@ rKAN (Pad\'e) & 70 & \tul{$1.16\times10^{-7}$} & [$4.78\times10^{-8}$,\, $4.05\t
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Paired Wilcoxon Signed-Rank $p$-Values (Test / OOD) Comparing All Ten Baselines Against \emlkan{} Under 1\%, 5\%, and 10\% Gaussian Sensor Noise (42 Task--Seed Pairs Per Level)}{tab:app-noise-p}{%
+\ieetbl{Paired Wilcoxon Signed-Rank $p$-Values Comparing Ten Baselines Against \emlkan{} Under Sensor Noise}{tab:app-noise-p}{%
 \begin{tabularx}{\textwidth}{Y{1.16}R{0.94}R{0.95}R{0.95}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Baseline vs.\ \emlkan{}} & \textbf{1\% Noise (Test / OOD)} & \textbf{5\% Noise (Test / OOD)} & \textbf{10\% Noise (Test / OOD)}\\
@@ -183,7 +183,7 @@ PyOperon (GP-SR) & $9.90\times10^{-1}$ / $1.53\times10^{-2}$ & $2.00\times10^{-1
 Tables~\ref{tab:app-feynman} and~\ref{tab:app-srsd} report per-equation median test NMSE, compiled CSE token counts, and PyOperon functional recovery rates across all 24 multi-variable physics laws from Feynman-PMLB (git commit \texttt{7c1f4bd}) and SRSD-hard (git commit \texttt{159f9b0}) under identical two-stage optimization, including LipKAN, KAN~2.0, EQL, and PyOperon (exact functional recovery count out of 3 seeds reported in parentheses). The per-equation breakdown clarifies the exact mechanism behind Main Table~IV: PyOperon achieves exact $3/3$ recovery ($10^{-13}$--$10^{-21}$ NMSE) on low-arity product laws such as \texttt{I\_12\_1}, \texttt{III\_12\_43}, and \texttt{iii.10.19}, yet drops to $0/3$ recovery ($10^{-3}$--$10^{0}$ NMSE) on higher-arity coupled expressions (\texttt{III\_15\_12}, \texttt{II\_13\_17}, \texttt{bonus.1}, \texttt{ii.11.20}), totaling 8/36 recoveries on Feynman-PMLB and 13/36 on SRSD-hard. Meanwhile, \emlkan{} consistently compresses compiled graphs relative to \rbfkan{} (median 1,717 vs.\ 3,005 tokens on Feynman and 2,074 vs.\ 4,266 on SRSD-hard) while maintaining competitive accuracy across all 24 laws.
 
 \begin{table*}[t]
-\ieetbl{Feynman-PMLB Per-Equation Results Under Fair Two-Stage Optimization (Median Test NMSE [/ CSE Tokens] Over 3 Seeds, \texttt{feynman\_} Prefix Omitted, PyOperon Recovery Count Out of 3 Seeds in Parentheses, Best NMSE in \textbf{Bold})}{tab:app-feynman}{%
+\ieetbl{Per-Equation Feynman-PMLB Results Under Fair Two-Stage Optimization (Best NMSE in \textbf{Bold})}{tab:app-feynman}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{0.72}R{1.12}R{1.14}R{1.12}R{0.84}R{0.84}R{0.84}R{1.38}}
 \toprule
@@ -206,7 +206,7 @@ Tables~\ref{tab:app-feynman} and~\ref{tab:app-srsd} report per-equation median t
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{SRSD-Hard Per-Equation Results Under Fair Two-Stage Optimization (Median Test NMSE [/ CSE Tokens] Over 3 Seeds, \texttt{feynman-} Prefix Omitted, PyOperon Recovery Count Out of 3 Seeds in Parentheses, Best NMSE in \textbf{Bold})}{tab:app-srsd}{%
+\ieetbl{Per-Equation SRSD-Hard Results Under Fair Two-Stage Optimization (Best NMSE in \textbf{Bold})}{tab:app-srsd}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{0.72}R{1.12}R{1.14}R{1.12}R{0.84}R{0.84}R{0.84}R{1.38}}
 \toprule
@@ -233,7 +233,7 @@ Tables~\ref{tab:app-feynman} and~\ref{tab:app-srsd} report per-equation median t
 Table~\ref{tab:app-uci} records exact physical origins, sample counts, feature dimensions, extreme-regime OOD splits ($\ge q_{85}$), and cryptographic SHA-256 digests for all four raw UCI engineering datasets cached locally under \path{experiments/results_v6_realworld_fair/raw_uci/} alongside \texttt{provenance.json}, guaranteeing bit-exact offline reproducibility. Table~\ref{tab:app-dag} illustrates a constant-folded IEEE-754 float64 zero-\texttt{tanh} SymPy CSE DAG excerpt emitted by Module~3 on \texttt{mixed\_exp\_log} (seed~0, $w=8$), displaying both the fifth-order $L_4$ saturated exponential branch and the bounded bilinear node \texttt{p\_0}.
 
 \begin{table*}[t]
-\ieetbl{Real-World Physical Engineering Benchmark Provenance, Dimensions, Extreme-Regime OOD Definitions, and Cryptographic SHA-256 Checksums}{tab:app-uci}{%
+\ieetbl{Real-World UCI Benchmark Provenance, Extreme-Regime OOD Definitions, and SHA-256 Checksums}{tab:app-uci}{%
 \begin{tabularx}{\textwidth}{Y{1.20}C{0.34}C{0.46}Y{1.66}Y{1.14}C{1.20}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Dataset (UCI Archive)} & \textbf{Dim $d$} & \textbf{Samples $N$} & \textbf{Physical Domain \& Target} & \textbf{Extreme-Regime OOD} & \textbf{SHA-256 (16-Hex Prefix)}\\
@@ -248,7 +248,7 @@ Building Thermal Heating Load & 8 & 768 & Residential thermal load (kWh/m$^2$) &
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Constant-Folded Zero-\texttt{tanh} IEEE-754 Float64 Equation-DAG Excerpt (\texttt{mixed\_exp\_log}, seed~0, $w=8$, Trailing Terms Abridged to 5 Significant Digits for Column Readability with Full 17-Digit Float64 Graph Archived in Repository)}{tab:app-dag}{%
+\ieetbl{Constant-Folded Zero-\texttt{tanh} Float64 Equation-DAG Excerpt on \texttt{mixed\_exp\_log}}{tab:app-dag}{%
 \begin{tabularx}{\textwidth}{Y{1.0}}
 \toprule
 \texttt{u1\_0\_0\_0 = 0.5548914479198976 - 0.9063358313966586*x1} \\
@@ -264,7 +264,7 @@ Building Thermal Heating Load & 8 & 768 & Residential thermal load (kWh/m$^2$) &
 Table~\ref{tab:app-roi} reports exact parameter counts, memory footprints, forward floating-point operations (FLOPs) per sample, median CPU training wall-times, single-thread float64 CPU inference throughput, compact CSE token counts, and OOD-to-test error ratios across the seven core architectures equipped with full symbolic DAG compilers. Notably, \emlkan{} requires only 510 FLOPs/sample ($4.6\times$ fewer than BSpline-KAN's 2,347 and $2.5\times$ fewer than \rbfkan{}'s 1,264) while cutting the OOD-to-test drift ratio by $17\times$--$178\times$ relative to BSpline-KAN and \rbfkan{}. Table~\ref{tab:app-audit} summarizes all 1,050 double-precision checkpoint--DAG equivalence audits (zero failures below $\epsilon_{\mathrm{aud}}=10^{-9}$, worst-case $E_\infty \le 8.08\times 10^{-15}$) and all 36 reference-trace fault localizations across three injected fault classes (sign inversion, constant perturbation, and primitive operator substitution), restoring exact $0.00\times 10^0$ discrepancy against the certified reference graph $\mathcal{G}$ in 36/36 trials.
 
 \begin{table*}[t]
-\ieetbl{Measured Parameter Footprint, Forward FLOPs Per Sample, Median Training Time, Single-Thread Float64 CPU Inference Throughput, Compact CSE Size, and OOD-to-Test Error Ratio Across the Seven Core Architectures With Symbolic DAG Compilers ($d=1$, $w=4$ KAN / $w=16$ MLP, AMD Ryzen 7 5700X)}{tab:app-roi}{%
+\ieetbl{Parameter Footprint, Forward FLOPs, CPU Timing, Compact CSE Size, and OOD Drift Ratio ($d=1$)}{tab:app-roi}{%
 \begin{tabularx}{\textwidth}{Y{1.56}R{1.00}R{0.82}R{0.80}R{0.96}R{0.94}R{0.92}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Params (KB)} & \textbf{FLOPs/s.} & \textbf{Train} & \textbf{Thru.\ (k/s)} & \textbf{CSE Tok.} & \textbf{OOD Ratio}\\
@@ -282,7 +282,7 @@ rKAN (Pad\'e) & 137 (1.07) & \textbf{448} & 3.45~s & 1,392 & \textbf{471} & 267k
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Double-Precision Isomorphism Audit (1,050 Models, 0 Failures Below $10^{-9}$) and Reference-Trace Fault Localization (36/36 Localized and Restored Against Certified Reference $\mathcal{G}$)}{tab:app-audit}{%
+\ieetbl{Double-Precision Isomorphism Audit Across 1,050 Models and Differential Fault Localization}{tab:app-audit}{%
 \begin{tabularx}{\textwidth}{Y{1.90}C{0.70}R{0.80}C{0.60}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Audit / Fault-Injection Suite} & \textbf{Evaluated Cases} & \textbf{Worst-Case $E_\infty$} & \textbf{Pass Rate}\\
@@ -311,7 +311,7 @@ f_{\mathrm{trans},d}(\mathbf{x}) &= \frac{1}{\sqrt{d}}\sum_{k=1}^{d/2}\!\Bigl[0.
 sampled with $N_{\mathrm{train}}=2{,}000$, $N_{\mathrm{val}}=800$, and $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$ versus $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$ under both clean and 5\% Gaussian noise settings. Table~\ref{tab:app-tanh} reports the 0\%--10\% noise trade-off between 3rd-order $\tau\tanh(u/\tau)$ and 5th-order $L_4$ saturation $\psi_\tau(u)$ (336 runs). Finally, Table~\ref{tab:app-unbiased} reports BOTH complete in-domain Test NMSE (top block) and wider-domain OOD NMSE (bottom block) across all ten regimes of the unbiased non-EML-native high-dimensional suite---Friedman-1 ($d\in\{5,10\}$, $[0,1]^d$ vs.\ OOD $[-0.1,1.1]^d$) and opposite-index cross-coupled rational--polynomial laws ($d\in\{6,8,10\}$, $[0.2,1.8]^d$ vs.\ OOD $[0.05,2.4]^d$)---verifying that \emlkan{} leads all eight models on $d\in\{8,10\}$ Cross-Rat.\ Test NMSE while MLP and EQL lead OOD extrapolation on trigonometric Friedman-1 and rational tails.
 
 \begin{table*}[t]
-\ieetbl{Hyperparameter Sensitivity Across $(\tau,\beta,\rho,\lambda_{\mathrm{Lip}})$ (420 Width-4 Runs) and Theorem~3 Verification (100\% Hold Rate Across 504 Models, Ratio Reports Global Bound Conservatism $L_{\mathrm{net}}/\max\|\nabla_{\widetilde{\mathbf{x}}}\hat{y}\|_2$)}{tab:app-sensitivity}{%
+\ieetbl{Hyperparameter Sensitivity and Theorem~3 Global Lipschitz Verification Across 504 Models}{tab:app-sensitivity}{%
 \begin{tabularx}{\textwidth}{Y{2.00}R{0.80}R{0.80}R{0.76}R{0.76}C{0.88}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Hyperparameter Configuration ($w=4$)} & \textbf{Test NMSE} & \textbf{OOD NMSE} & \textbf{Thm.\ 3 $L_{\mathrm{net}}$} & \textbf{Emp.\ $\|\nabla\hat{y}\|_2$} & \textbf{Hold (Ratio)}\\
@@ -331,7 +331,7 @@ $\tau=2.6,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.05$ & $1.25\times10^{-7}$ & $1.5
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Coupled Exponential--Logarithmic High-Dimensional Transport Grid Defined in~\eqref{eq:app-transport} ($d\in\{2,4,6,8,10\}$, 3 Seeds, KANs/EQL at $w=\max(4,d)$ vs.\ MLP $w=32$, Including LipKAN and PyOperon)}{tab:app-highdim}{%
+\ieetbl{Coupled Exponential--Logarithmic High-Dimensional Transport Grid Defined in~\eqref{eq:app-transport}}{tab:app-highdim}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{1.48}R{1.00}}
 \toprule
@@ -353,7 +353,7 @@ Clean ($d=8$) & $2.56\times10^{-3}$ & $8.17\times10^{-4}$ & \mbox{\textbf{\boldm
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Multi-Noise 3rd-Order $\tau\tanh(u/\tau)$ vs.\ Zero-\texttt{tanh} 5th-Order $L_4$ Saturation $\psi_\tau(u)$ at $w=4$ (336 Float64 Runs, Unified Batch Protocol Matching Main Table~VIII Relative OOD Trend)}{tab:app-tanh}{%
+\ieetbl{Multi-Noise Comparison of Third-Order $\tanh$ and Fifth-Order $L_4$ Saturation at Width $w=4$}{tab:app-tanh}{%
 \begin{tabularx}{\textwidth}{Y{1.20}R{0.95}R{0.95}R{0.95}R{0.95}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Sensor Noise Level ($w=4$)} & \textbf{3rd-Order $\tanh$ Test} & \textbf{3rd-Order $\tanh$ OOD} & \textbf{5th-Order $L_4$ Test} & \textbf{5th-Order $L_4$ OOD}\\
@@ -367,7 +367,7 @@ Clean ($d=8$) & $2.56\times10^{-3}$ & $8.17\times10^{-4}$ & \mbox{\textbf{\boldm
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Complete Unbiased Non-EML-Native High-Dimensional Grid Across Eight Architectures: (Top) In-Domain Test NMSE and (Bottom) Wider-Domain OOD NMSE on Friedman-1 ($d\in\{5,10\}$) and Opposite-Index Cross-Coupled Rational--Polynomial ($d\in\{6,8,10\}$, Clean \& 5\% Noise, 3 Seeds, Best in \textbf{Bold})}{tab:app-unbiased}{%
+\ieetbl{Complete Unbiased Non-EML-Native High-Dimensional Test and OOD Grid Across Eight Architectures}{tab:app-unbiased}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{1.88}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}}
 \toprule
@@ -407,7 +407,7 @@ Because Bounded Bilinear \emlkan{} eliminates piecewise knot lookup branches, Co
 Tables~\ref{tab:app-gpu-roofline} and~\ref{tab:app-gpu-apps} report all three hardware-verified RTX~3090 benchmark tracks archived in \nolinkurl{rtx3090_benchmarks.json}: (i)~complete five-regime roofline scaling across $65{,}536$, $262{,}144$, and $1{,}048{,}576$ scientific collocation points plus wide $128\times 128$ and $256\times 256$ FFN layers, confirming linear $O(N)$ latency and memory scaling across $16\times$ batch growth ($1.07\to 3.76\to 13.82$~ms and $45.5\to 199.1\to 745.1$~MB in FP32), (ii)~full-batch 2-D nonlinear screened Poisson--Boltzmann PDE solving ($-\Delta u + 4u + 0.5u^3 = f$ on $[0,1]^2$ with exact solution $u^\star(x,y)=\sin(\pi x)\sin(\pi y)+0.5e^{-12r^2}$, where $r^2=(x-0.5)^2+(y-0.5)^2$, via a $514\times 514$ five-point stencil for 400 Adam steps plus $1026\times 1026 = 1.05\text{M}$ single-step scaling), and (iii)~4-layer Transformer FFN drop-in replacement ($d_{\mathrm{model}}=128$, 4~heads, 8,192~tokens/step, parameter-matched $\approx 132\text{K}$ FFN parameters per layer) on 16-channel coupled nonlinear physical dynamics forecasting. On 1-M-point scientific workloads, Flash-\emlkan{} delivers $19.6\times$--$19.9\times$ faster training and $19.9\times$--$38.8\times$ lower VRAM than eager \emlkan{}, $18.0\times$--$19.2\times$ faster steps than BSpline-KAN and LipKAN, and matches or exceeds FP32 cuBLAS MLP throughput ($9.03$~ms vs.\ $14.27$~ms at $1.05\text{M}$ PDE nodes) with $2.28\times$ less VRAM. On wide FFN blocks, Flash-\emlkan{} cuts peak VRAM by up to $297\times$ ($41.5$~MB vs.\ $12.3$~GB at $128\times 128$) and enables 4-layer Transformer training at $188.4$--$229.7$~MB where eager \emlkan{} exhausts 24~GB VRAM. Conversely, shared-basis cuBLAS GEMMs (MLP, wide RBF-KAN) remain faster on $256\times 256$ projections, and local spline/RBF bases achieve lower residual error on periodic sine PDEs.
 
 \begin{table*}[t]
-\ieetbl{RTX~3090 Five-Regime Roofline Scaling Across $65\text{K}$, $262\text{K}$, and $1\text{M}$ Scientific Collocation Points (\texttt{(N, 4)$\to$32$\to$1}, 2-Layer) and Wide FFN Layers (\texttt{N=8,192}, 1-Layer, F+B = Forward+Backward ms / Peak VRAM MB, TF32 Disabled)}{tab:app-gpu-roofline}{%
+\ieetbl{RTX~3090 Five-Regime Roofline Scaling Across Scientific Collocation and Wide FFN Workloads}{tab:app-gpu-roofline}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{1.48}R{0.88}R{0.92}R{0.64}R{1.04}R{1.02}R{1.02}}
 \toprule
@@ -426,7 +426,7 @@ MLP (cuBLAS BF16) & 0.52 / 57.9 & 1.33 / 180.1 & 1.45 & 5.07 / 670.1 & 0.14 / 43
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{RTX~3090 End-to-End Applications: (Top) 2-D Nonlinear Physics PDE Solver ($514^2=264{,}196$ Full-Batch 400-Step Solve / $1026^2=1.05\text{M}$ Step) and (Bottom) 4-Layer Coupled-Dynamics Transformer FFN Drop-In ($d=128$, $8{,}192$ tok/step, 25 Epochs)}{tab:app-gpu-apps}{%
+\ieetbl{RTX~3090 End-to-End Evaluation on a 2-D Nonlinear PDE Solver and a 4-Layer Transformer FFN}{tab:app-gpu-apps}{%
 \begin{tabularx}{\textwidth}{Y{1.74}R{0.58}R{0.98}R{1.08}R{0.82}R{0.80}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{PDE Solver ($264\text{K}$ / $1.05\text{M}$ Grid)} & \textbf{Params} & \textbf{ms/it (264K / 1M)} & \textbf{VRAM MB (264K / 1M)} & \textbf{400-it Wall} & \textbf{Rel.\ $L_2$ Err.}\\
@@ -455,7 +455,7 @@ MLP-FFN (cuBLAS FP32) & 131,712 & 9.23 & 357.7 & 887.2~ktok/s & 0.00109 \\
 To ensure full experimental reproducibility without ambiguity across CPU double-precision scientific benchmarks and GPU-fused CUDA scaling experiments, Table~\ref{tab:app-repro} documents the exact software versions, hardware specifications, unified two-stage optimization schedule, architectural hyperparameters for all eleven compared methods, leak-free validation-gated pruning tolerances, float64 verification probe settings, and NVRTC compiler flags. All frozen experimental artifacts, cached UCI files with SHA-256 provenance, \texttt{pytest} verification suites (covering double-precision compilation and CUDA kernel gradients), and figure-generation scripts are archived in the public repository: \GitHubRepoURL.
 
 \begin{table*}[t]
-\ieetbl{Complete Experimental Hyperparameters, Architectural Specifications Across All Eleven Methods, Pruning/Audit Settings, and Hardware/Software Environment}{tab:app-repro}{%
+\ieetbl{Complete Experimental Hyperparameters, Architectural Specifications, and Software Environment}{tab:app-repro}{%
 \begin{tabularx}{\textwidth}{Y{0.72}Y{1.46}Y{0.82}}
 \toprule
 \rowcolor{tblhead}\tstrut\textbf{Component / Model} & \textbf{Exact Configuration Used Across Benchmarks} & \textbf{Applies To / Notes}\\

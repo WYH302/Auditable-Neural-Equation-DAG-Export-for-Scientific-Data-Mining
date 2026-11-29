@@ -2,12 +2,10 @@
 
 <p align="center">
   <b>有界双线性 EML-KAN：用于可审计科学回归的全局 Lipschitz 指数–对数算子边函数网络</b><br>
-  Yonghao Wu<sup>1</sup>, Jiayang Wu<sup>2</sup>, Sirui He<sup>3</sup>, Wensheng Gan<sup>4,*</sup> (<i>Member, IEEE</i>), and Philip S. Yu<sup>5</sup> (<i>Life Fellow, IEEE</i>)<br>
-  <sup>1</sup>South China Normal University &nbsp;•&nbsp;
+  Yonghao Wu<sup>1,*</sup>, Jiayang Wu<sup>2</sup>, and Sirui He<sup>3</sup><br>
+  <sup>1</sup>South China Normal University (<i>Corresponding author: yonghaowu369@gmail.com</i>) &nbsp;•&nbsp;
   <sup>2</sup>Westlake University &nbsp;•&nbsp;
-  <sup>3</sup>Xiamen University Malaysia &nbsp;•&nbsp;
-  <sup>4</sup>Jinan University (<i>Corresponding author: wsgan001@gmail.com</i>) &nbsp;•&nbsp;
-  <sup>5</sup>University of Illinois Chicago
+  <sup>3</sup>Xiamen University Malaysia
 </p>
 
 <p align="center">
@@ -37,7 +35,7 @@
 This repository provides the official open-source implementation, cached real-world UCI datasets with SHA-256 provenance, **9,364 deterministic IEEE-754 `float64` verification archives** (spanning **11 architectures** and **52 scientific benchmarks**), and **NVRTC CUDA C++ fused GPU kernels (`Flash-EML-KAN`)** for:
 
 > **Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression**  
-> *Yonghao Wu, Jiayang Wu, Sirui He, Wensheng Gan (Member, IEEE), and Philip S. Yu (Life Fellow, IEEE)* — Manuscript submitted to *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)*.
+> *Yonghao Wu, Jiayang Wu, and Sirui He* — Manuscript submitted to *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)*.
 
 - **Manuscript & Supplementary PDFs:** [`paper/IEEE_Trans_main.pdf`](paper/IEEE_Trans_main.pdf) (14 pages) · [`paper/IEEE_Trans_supplement.pdf`](paper/IEEE_Trans_supplement.pdf) (7 pages, Appendices A–H, Tables S-I to S-XVIII).
 
@@ -87,7 +85,7 @@ Because $\psi_\tau$ eliminates both piecewise knot lookups and `tanh`, every EML
 
 ## 中文说明 (Overview)
 
-本仓库开源了面向 *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)* 论文 **《Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression》**（作者：**Yonghao Wu** 唯一第一作者、**Jiayang Wu**、**Sirui He**、**Wensheng Gan, Member, IEEE** 通讯作者、**Philip S. Yu, Life Fellow, IEEE**）的完整实现、含 SHA-256 校验的 UCI 真实物理数据集、**11 种架构 × 52 个基准 × 9,364 次 IEEE-754 `float64` 确定性验证档案**，以及 **NVIDIA RTX 3090 原生 NVRTC CUDA 融合算子库（`Flash-EML-KAN`）**。
+本仓库开源了面向 *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)* 论文 **《Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression》**（作者：**Yonghao Wu** 第一兼通讯作者、**Jiayang Wu**、**Sirui He**）的完整实现、含 SHA-256 校验的 UCI 真实物理数据集、**11 种架构 × 52 个基准 × 9,364 次 IEEE-754 `float64` 确定性验证档案**，以及 **NVIDIA RTX 3090 原生 NVRTC CUDA 融合算子库（`Flash-EML-KAN`）**。
 
 - **核心创新（统一光滑有界流形闭包）：** 用单一五阶 $L_4$ 代数饱和算子 $\psi_\tau(u)=u/(1+(u/\tau)^4)^{1/4}$ 同时封闭指数边与两两双线性交叉节点，并配以斜率界与安全底噪 $\delta$ 严格解耦的锐化对数 $L_{\beta,\delta}(v)$；由此一次性导出精确常数 $M_E(2.6)=4.3966$、全局闭式谱 Lipschitz 证书（504/504 成立，中位值 35.2）、经验贝叶斯方差自适应乘法正则化、零 `tanh` 仿射吸收 `float64` DAG 压缩编译（1,050 模型 $E_\infty \le 3.97\times 10^{-15}$），以及百万点级无分支 GPU SFU 算子融合（较 Eager PyTorch 提速 **$19.9\times$**、显存降 **$38.8\times$**）。
 
@@ -122,7 +120,7 @@ pytest cuda_flash_eml/test_flash_eml.py -q
 ├── results_v6_realworld_fair/     # Cached UCI datasets (raw_uci/ + SHA-256 provenance.json), fair pruning & real-world benchmarks
 ├── results_v7_reviewer_rescue/    # LipKAN, PyOperon, unbiased non-EML high-D (Friedman-1 & Cross-Rat.), and tanh vs. L4 sweeps
 ├── src/ & scripts/ & tests/       # Symbolic DAG export utilities, historical v2 benchmark scripts, and pytest verification suites
-├── CITATION.cff                   # BibTeX/CFF citation metadata (Yonghao Wu, Jiayang Wu, Sirui He, Wensheng Gan, Philip S. Yu)
+├── CITATION.cff                   # BibTeX/CFF citation metadata (Yonghao Wu, Jiayang Wu, Sirui He)
 └── LICENSE                        # MIT License
 ```
 
