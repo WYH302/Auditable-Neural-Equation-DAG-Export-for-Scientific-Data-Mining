@@ -1,129 +1,108 @@
-# EML-KAN: Stabilized Exponential–Logarithmic Edge Networks for Accurate and Auditable Scientific Regression
+# Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression
 
 <p align="center">
-  <b>用于符号科学回归与白盒方程图导出的稳定指数–对数算子边函数网络</b>
+  <b>有界双线性 EML-KAN：用于可审计科学回归的全局 Lipschitz 指数–对数算子边函数网络</b><br>
+  Yonghao Wu<sup>1</sup> &nbsp;and&nbsp; Wensheng Gan<sup>2,*</sup> (<i>Member, IEEE</i>)<br>
+  <sup>1</sup>School of Electronic Science and Engineering (School of Microelectronics), South China Normal University &nbsp;•&nbsp;
+  <sup>2</sup>College of Cyber Security, Jinan University (<i>Corresponding author: wsgan001@gmail.com</i>)
 </p>
 
 <p align="center">
   <a href="#overview-english">English Documentation</a> •
   <a href="#中文说明-overview">中文说明</a> •
+  <a href="#flash-eml-kan-rtx-3090-cuda-fused-kernel">Flash-EML-KAN CUDA</a> •
   <a href="#quick-start--快速开始">Quick Start / 快速开始</a> •
-  <a href="#repository-layout--目录结构">Repository Layout / 目录结构</a>
+  <a href="#repository-layout--目录结构">Repository Layout</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/PyTorch-IEEE--754%20Float64-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/SymPy-Canonical%20CSE-3B5526" alt="SymPy">
+  <img src="https://img.shields.io/badge/CUDA-NVRTC%20Fused%20SFU-76B900?logo=nvidia&logoColor=white" alt="CUDA">
+  <img src="https://img.shields.io/badge/SymPy-Zero--tanh%20CSE%20DAG-3B5526" alt="SymPy">
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
 </p>
 
 <p align="center">
-  <img src="docs/assets/Figure1_architecture.png" alt="EML-KAN Overall Framework and White-Box Equation-DAG Compilation" width="96%">
+  <img src="docs/assets/Figure2_architecture.png" alt="Bounded Bilinear EML-KAN Three-Module System Architecture" width="98%">
 </p>
 
 ---
 
 ## Overview (English)
 
-This repository shares an open-source research implementation and reproducibility archive for **EML-KAN** (*Stabilized Exponential–Logarithmic Edge Networks for Accurate and Auditable Scientific Regression*), together with utilities for isomorphic white-box equation-DAG export and zero-retraining topological trace repair. We make our code, dataset generators, evaluation scripts, and summary records publicly available in the hope that they may serve as a modest, practical reference for colleagues exploring Kolmogorov–Arnold Networks (KANs), differentiable symbolic regression, and auditable scientific machine learning. Suggestions, discussions, and issue reports are always warmly welcome.
+This repository provides the official open-source implementation, cached real-world UCI datasets with SHA-256 provenance, **9,364 deterministic IEEE-754 `float64` verification archives** (spanning **11 architectures** and **52 scientific benchmarks**), and **NVRTC CUDA C++ fused GPU kernels (`Flash-EML-KAN`)** for:
 
-### Background & Design Motivation
+> **Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression**  
+> *Yonghao Wu and Wensheng Gan (Member, IEEE)* — Manuscript submitted to *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)*.
 
-In scientific regression, practitioners often encounter an **approximation–auditability trade-off**:
-- **Node-centric MLPs** train smoothly via gradient descent, yet distribute physical relationships across dense weight matrices that are difficult to audit line by line.
-- **Spline and radial-basis KANs** place learnable univariate functions on edges, but local basis grids can expand into thousands of symbolic tokens upon exact export (*basis grid inflation*) and may degrade when extrapolating beyond training bounds.
-- **Raw exponential–logarithmic circuits (EQL / continuous EML Sheffer operators)** are functionally expressive, yet unconstrained $\exp(u) - \ln(v)$ compositions frequently encounter numerical overflow or non-positive logarithmic arguments during optimization.
+- **Manuscript & Supplementary PDFs:** [`paper/IEEE_Trans_main.pdf`](paper/IEEE_Trans_main.pdf) (14 pages) · [`paper/IEEE_Trans_supplement.pdf`](paper/IEEE_Trans_supplement.pdf) (7 pages, Appendices A–H, Tables S-I to S-XVIII).
 
-**EML-KAN** explores a simple, manifold-closed alternative on each network edge:
-1. **Manifold-Closed EML Edge Recurrence:** Each edge combines a linear bypass $w_0 u$ with $T$ gated stages of bounded exponential terms $\exp(\tau\tanh(a_t z_{t-1} + b_t))$ and strictly positive logarithmic terms $\log(1 + \operatorname{softplus}(c_t z_{t-1} + d_t) + \delta)$, preserving uniform activation bounds and state-independent Jacobian bounds across $\mathbb{R}$.
-2. **Isomorphic White-Box Equation-DAG Compilation:** Rather than relying on approximate post-hoc curve snapping, trained checkpoints (including input standardization and output inverse scaling) compile into dependency-sorted assignment DAGs compressed via SymPy Common Subexpression Elimination (CSE), verified in IEEE-754 `float64` arithmetic ($E_\infty \le 3.26 \times 10^{-14}$).
-3. **Zero-Retraining Topological Trace Surgery:** Preserving intermediate assignment traces allows single-statement deployment corruptions (such as missing normalization offsets or scaling factors) to be localized and repaired in one pass without gradient retraining.
+### Core Method: Smooth Bounded-Manifold Closure
 
-<p align="center">
-  <img src="docs/assets/Figure2_scaling_crossover.png" alt="Accuracy-Complexity Frontier and Precision-Complexity Scaling Crossover" width="95%">
-</p>
+Scientific regression in physics and engineering demands continuous surrogates that suppress sensor noise, extrapolate safely beyond training bounds, compile into compact bit-exact auditable graphs, and scale efficiently on GPUs. **Bounded Bilinear EML-KAN** resolves the singularities of raw EML/EQL circuits, the basis-bloat and knot-boundary collapse of spline/RBF KANs, and the unbounded Jacobian blowup of KAN 2.0 through one unifying algebraic closure:
 
-### Summary of Empirical Observations (3,578 Float64 Runs Across 38 Benchmarks)
-
-We evaluated six architectures (`MLP`, `BSpline-KAN`, `Cheby-KAN`, `RBF-KAN`, `Raw EML/EQL`, and `EML-KAN`), eight stabilization/component variants, and 5-fold cross-validation across **14 controlled analytical laws** and **24 published physics benchmarks** (`Feynman-PMLB` and `SRSD-hard`):
-
-| Architecture | Median Test NMSE | 5-Fold CV NMSE | Test $R^2$ | Wider-Domain NMSE | Raw DAG Tokens | Canonical CSE Tokens |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **MLP (SiLU)** | $3.02 \times 10^{-4}$ | $1.72 \times 10^{-4}$ | $0.999698$ | $1.09 \times 10^{-2}$ | $3,503.5$ | $1,898.0$ |
-| **BSpline-KAN** ($G=8, k=3$) | $8.51 \times 10^{-5}$ | $1.39 \times 10^{-4}$ | $0.999915$ | $2.30 \times 10^{-2}$ | $17,191.5$ | $8,190.5$ |
-| **Cheby-KAN** ($K=8$) | $7.35 \times 10^{-6}$ | $1.81 \times 10^{-5}$ | $0.999993$ | $1.58 \times 10^{-1}$ | $2,589.5$ | $1,524.0$ |
-| **RBF-KAN** (16 centers) | $1.66 \times 10^{-6}$ | $2.16 \times 10^{-6}$ | $0.999998$ | $1.58 \times 10^{-1}$ | $3,803.5$ | $2,699.5$ |
-| **EML-KAN** ($T=2, \tau=2$) | $5.00 \times 10^{-5}$ | $5.06 \times 10^{-5}$ | $0.999950$ | $1.86 \times 10^{-2}$ | **$1,995.5$** | **$1,303.0$** |
+1. **Module 1 — Bounded Bilinear Operator-Edge Backbone:** Each edge combines a linear bypass $w_0 z$ with $K=2$ decoupled fifth-order $L_4$ saturated exponentials $E_\tau(u)=\exp(\psi_\tau(u))$, where $\psi_\tau(u)=u/(1+(u/\tau)^4)^{1/4}$, and $\delta$-independent sharp softplus-logarithms $L_{\beta,\delta}(v)=\log(\operatorname{softplus}(\beta v)/\beta + \delta)$, coupled with $m=\lfloor w/2\rfloor$ saturated pairwise bilinear nodes $p_r=\psi_\rho(h_{2r-1})\psi_\rho(h_{2r})$.
+   - **Global $C^\infty$ closure & 5th-order local exactness** (Theorem 1), compact-domain uniform approximation in $\mathbb{R}_{\exp}$ (Corollary 1), exact slope supremum $M_E(2.6)=4.3966$ with $L'_{\beta,\delta}(v)<\beta$ strictly independent of $\delta$ (Theorem 2), and closed-form global spectral Lipschitz certificate $L_{\mathrm{net}}=\|\mathbf{G}^{(2)}\mathbf{B}_\rho\mathbf{G}^{(1)}\|_2<\infty$ verified across **504/504** trained checkpoints (Theorem 3, median $L_{\mathrm{net}}=35.2$).
+2. **Module 2 — Variance-Adaptive Multiplicative Lipschitz Conditioning:** Minimizing $\mathcal{L}_{\mathrm{MSE}}\cdot(1+\lambda_{\mathrm{Lip}}\mathcal{R}_{\mathrm{Lip}})$ with one universal constant $\lambda_{\mathrm{Lip}}=0.02$ obeys an empirical-Bayes variance-scaling stationarity law (Proposition 1): damping vanishes on noise-free manifolds ($\lambda_{\mathrm{eff}}\to 10^{-10}$, avoiding LipKAN's $82\times$ clean bias floor) and scales automatically with observation variance $\sigma^2$ under 1%–10% sensor noise.
+3. **Module 3 — Zero-`tanh` Affine-Absorbing Float64 DAG Compiler & Differential Trace Verification:** Folds standardization into Layer 1/2 as 17-digit IEEE-754 float64 literals, prunes weakly curved branches by absorbing exact 1D OLS lines into $(b_j, w_{0,ij})$ at zero extra CSE token cost, achieves **$E_\infty \le 3.97\times 10^{-15}$** across **1,050 audited checkpoints** (0 failures above $10^{-9}$) with **36/36** single-scan serialization fault localizations, and compacts pruned DAGs **$2.8\times$–$4.6\times$** beyond matched pruned MLPs (**23%–43%** beyond affine-absorbed pruned RBF-KANs).
 
 <p align="center">
-  <img src="docs/assets/Figure3_generalization_ablation.png" alt="Extrapolation, Family-Wise Gains, and Manifold-Closure Ablations" width="95%">
+  <img src="docs/assets/Figure1_teaser_pareto.png" alt="Extrapolation Motivation and Neural DAG Pareto Frontier" width="96%">
 </p>
 
+### Headline Benchmark Results (9,364 Float64 Runs, 11 Architectures, 52 Benchmarks)
+
+| Benchmark Suite / Metric | EML-KAN (Ours) | LipKAN (NeurIPS'25) | KAN 2.0 (PRX'25) | MLP (SiLU) | PyOperon (GP-SR) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Controlled Clean Test NMSE** (42 runs) | `2.70e-8` | `2.22e-6` ($82\times$ worse) | `5.78e-7` ($21.4\times$) | `2.75e-7` ($10.2\times$) | **`4.01e-11`** (33/42 rec.) |
+| **Controlled Clean OOD NMSE** (42 runs) | `8.66e-4` (#1 KAN) | `2.46e-2` ($28.4\times$) | `1.52e-1` ($176\times$) | `6.36e-4` ($p=0.233$) | **`5.84e-7`** (41/42 fin.) |
+| **1% Sensor Noise Clean Test NMSE** | **`6.05e-7` (#1 Overall)** | `3.22e-6` ($5.3\times$) | `1.82e-6` ($3.0\times$) | `8.14e-7` ($p=0.031$) | `6.19e-7` (3/42 rec.) |
+| **10% Sensor Noise OOD NMSE** | **`5.90e-3` (#1 Neural)** | `2.41e-2` ($4.1\times$) | `1.18e-1` ($20.0\times$) | `6.71e-3` ($p=0.039$) | **`9.83e-4`** (0/42 rec.) |
+| **Feynman-PMLB Feasibility** ($\le 10^{-3}$) | **33/36 (Tied #1)** (`7.30e-5`) | 31/36 (`1.02e-4`) | **33/36** (`7.59e-5`) | 30/36 (`1.84e-4`) | 12/36 (`6.85e-3`, $94\times$) |
+| **NASA Airfoil Extreme OOD NMSE** | **`0.270` (#1 Overall)** | `1.055` ($3.9\times$) | `3.405` ($12.6\times$) | `0.522` ($1.93\times$) | `2.233` ($8.3\times$) |
+| **Cross-Rat. 10D Clean / 5%N Test NMSE** | **`2.13e-3` / `2.61e-3`** | `4.04e-3` / `4.47e-3` | `3.43e-3` / `4.71e-3` | `5.03e-3` / `6.14e-3` | `2.55e-1` / `3.02e-1` |
+| **Pruned CSE DAG Tokens** ($\epsilon_{\mathrm{prune}}=10^{-4}$) | **`611`** ($2.8\times$ smaller) | — | — | `1,687` | `18` (tree) |
+
 <p align="center">
-  <img src="docs/assets/Figure4_physics_audit.png" alt="Published Physics Benchmarks and Float64 Isomorphism Verification" width="95%">
+  <img src="docs/assets/Figure4_noise_ablation.png" alt="Sensor Noise Robustness and 12-Variant Ablation" width="96%">
 </p>
+
+### Flash-EML-KAN (RTX 3090 CUDA Fused Kernel)
+
+Because $\psi_\tau$ eliminates both piecewise knot lookups and `tanh`, every EML-KAN edge maps directly to branchless NVIDIA SFU intrinsics (`rsqrtf`, `sqrtf`, `expf`, `log1pf`) in [`cuda_flash_eml/flash_eml_kernels.cu`](cuda_flash_eml/flash_eml_kernels.cu) with zero 3-D activation materialization (matching FP32 PyTorch autograd within $\le 1.03\times 10^{-6}$ across 11 unit tests):
+
+| RTX 3090 (TF32 Off) | 1M Collocation Fwd (ms) | 1M Fwd+Bwd (ms) | 1M Peak VRAM (MB) | Wide 128×128 F+B (ms) / VRAM (MB) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Flash-EML-KAN (FP32)** | 2.83 | 13.82 | 745.1 | 5.84 / 42.8 |
+| **Flash-EML-KAN (BF16)** | 2.97 | 13.67 | **382.1** ($38.8\times$ lower) | 5.93 / **41.5** ($297\times$ lower) |
+| Eager EML-KAN (FP32) | 86.64 | 271.40 | 14,821.1 | 177.20 / 12,313.9 |
+| BSpline-KAN / LipKAN (FP32) | 99.57 / 97.13 | 249.36 / 247.69 | 12,985.1 | 7.85–8.11 / 394.2–394.5 |
+| MLP cuBLAS (FP32) | 7.66 | 13.60 | 1,321.2 | 0.18 / 45.2 |
 
 ---
 
 ## 中文说明 (Overview)
 
-本仓库整理并开源了我们在可审计科学回归与稳定算子边函数网络（**EML-KAN**）方向上的探索性研究代码、白盒方程有向无环图（Equation-DAG）编译器以及实验复现记录。我们将模型实现、基准生成脚本与验证工具公开出来，希望能为关注 **Kolmogorov–Arnold Networks (KAN)**、可微符号回归以及科学机器学习可解释性的同行提供一份力所能及的参考。受限于作者水平，代码与文档中难免存在不足之处，诚挚欢迎各位老师与同学通过 Issue 或 Pull Request 交流指正。
+本仓库开源了面向 *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)* 论文 **《Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression》**（作者：**Yonghao Wu** 第一作者、**Wensheng Gan, Member, IEEE** 通讯作者）的完整实现、含 SHA-256 校验的 UCI 真实物理数据集、**11 种架构 × 52 个基准 × 9,364 次 IEEE-754 `float64` 确定性验证档案**，以及 **NVIDIA RTX 3090 原生 NVRTC CUDA 融合算子库（`Flash-EML-KAN`）**。
 
-### 研究背景与核心思路
-
-在科学数据建模与物理规律拟合中，模型往往需要在**拟合精度、跨域稳定性与符号可审计性**之间寻求平衡：
-- **传统节点式网络（MLP）** 易于梯度优化，但物理耦合关系分散在稠密权重矩阵中，较难直接开展逐行符号审查；
-- **样条与径向基边网络（BSpline-KAN / RBF-KAN）** 将单变量函数置于边上，但在精确导出为符号表达式时容易产生**基函数网格膨胀**（Token 数量大幅增加），且在训练区间之外局部基函数易快速衰减；
-- **原始指数–对数算子电路（EQL / 连续 EML Sheffer 算子）** 虽具备良好的初等函数生成能力，但在反向传播中直接使用未加约束的 $\exp(u) - \ln(v)$ 极易因指数溢出或非正对数自变量而发散（消融实验中未稳定版本出现 96.4% 的 `NaN/Inf` 崩溃率）。
-
-围绕上述问题，本项目尝试了三点简洁的改进：
-1. **流形闭合的 EML 边函数递推（Manifold-Closed Edge Recurrence）：** 在每条边上将线性旁路 $w_0 u$ 与 $T$ 阶门控的受限指数分支 $\exp(\tau\tanh(\cdot))$ 和严格正域对数分支 $\log(1 + \operatorname{softplus}(\cdot) + \delta)$ 结合，从理论上保证紧集上的激活一致有界性与雅可比梯度有界性，实现全部 3,578 次 `float64` 实验 100% 有限收敛。
-2. **双精度同构白盒方程 DAG 编译：** 无需有损的事后曲线替换，编译器直接将训练好的检查点（含输入标准化与输出反归一化）翻译为统一初等算子词表下的拓扑有序赋值图，经 SymPy 公共子表达式消除（CSE）压缩后，在 IEEE-754 双精度下与原模型保持严格数值同构（最大误差 $E_\infty \le 3.26 \times 10^{-14}$）。在 $\mathrm{NMSE} \le 10^{-3}$ 精度门槛下，CSE 图规模较 MLP 缩减 **47.5%**，较三次样条 KAN 缩减 **84.1%**。
-3. **零重训拓扑轨迹外科手术（Topological Trace Surgery）：** 依托保留中间拓扑赋值的白盒计算图，当部署代码发生归一化遗漏、隐层偏置漂移或反缩放缺失等单点故障时，可通过逐节点轨迹比对直接定位并修复受损语句（18 组注入故障全部单遍定位修复，无需重新训练）。
+- **核心创新（统一光滑有界流形闭包）：** 用单一五阶 $L_4$ 代数饱和算子 $\psi_\tau(u)=u/(1+(u/\tau)^4)^{1/4}$ 同时封闭指数边与两两双线性交叉节点，并配以斜率界与安全底噪 $\delta$ 严格解耦的锐化对数 $L_{\beta,\delta}(v)$；由此一次性导出精确常数 $M_E(2.6)=4.3966$、全局闭式谱 Lipschitz 证书（504/504 成立，中位值 35.2）、经验贝叶斯方差自适应乘法正则化、零 `tanh` 仿射吸收 `float64` DAG 压缩编译（1,050 模型 $E_\infty \le 3.97\times 10^{-15}$），以及百万点级无分支 GPU SFU 算子融合（较 Eager PyTorch 提速 **$19.9\times$**、显存降 **$38.8\times$**）。
 
 ---
 
 ## Quick Start / 快速开始
 
-### 1. Environment Setup / 环境配置
-
 ```bash
-python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# Linux / macOS:
-source .venv/bin/activate
-
 pip install -r requirements.txt
-```
 
-### 2. Run Verification & Unit Tests / 运行单元测试与已有结果核验
+# 1. Run core unit & supplement verification tests
+pytest tests/test_review_supplement.py -q
 
-```bash
-# Verify white-box DAG compilation, canonical CSE, and trace surgery tests
-# 运行白盒方程 DAG 编译、CSE 压缩与拓扑轨迹修复单元测试
-pytest experiments/journal_followup/test_graph.py tests/ -q
+# 2. Verify Theorem 2 exact M_E(2.6) = 4.3966 & bounded bilinear forward/audit
+python -c "from experiments.journal_followup.eml_v5_model import exact_sup_E_prime; print(f'M_E(2.6) = {exact_sup_E_prime(2.6):.6f}')"
 
-# Re-verify summary tables from retained evaluation logs
-# 复核受控基准与外部物理基准的统计汇总结果
-python -m experiments.journal_followup.analyze
-python -m experiments.journal_followup.format_results
-```
-
-### 3. Reproduce Experiments from Scratch / 从头运行基准与消融实验
-
-```bash
-# 1) Controlled 14-equation suite (MLP, EML-KAN, RBF-KAN + 18 fault-injection cases)
-python -m experiments.journal_followup.study
-
-# 2) Extended KAN baselines (BSpline-KAN, Cheby-KAN), 8-variant ablations, and 5-fold CV
-python experiments/journal_followup/ablation_and_cv.py
-
-# 3) External Feynman-PMLB (12) and SRSD-hard (12) physics benchmarks
-python -m experiments.journal_external.fetch_data
-python -m experiments.journal_external.study
-python -m experiments.journal_external.analyze
+# 3. Run Flash-EML-KAN CUDA kernel unit tests (requires NVIDIA GPU + CUDA toolkit)
+pytest cuda_flash_eml/test_flash_eml.py -q
 ```
 
 ---
@@ -131,41 +110,19 @@ python -m experiments.journal_external.analyze
 ## Repository Layout / 目录结构
 
 ```text
-.
-├── experiments/
-│   ├── journal_followup/            # 14-equation controlled suite, ablations, & white-box DAG compiler
-│   │   ├── models.py                # Manifold-closed EML-KAN, MLP (SiLU), and RBF-KAN definitions
-│   │   ├── graph.py                 # Isomorphic Equation-DAG compiler, SymPy CSE, & trace surgery
-│   │   ├── datasets.py              # 14 analytical benchmark generators across 5 mathematical families
-│   │   ├── study.py                 # Controlled training, compilation, and 18-case fault-injection runner
-│   │   ├── ablation_and_cv.py       # BSpline-KAN, Cheby-KAN, 8 stabilization ablations, & 5-fold CV
-│   │   ├── analyze.py               # Precision-complexity crossover & matched-pair statistical analyzer
-│   │   └── test_graph.py            # Automated float64 isomorphism & trace surgery unit tests
-│   └── journal_external/            # Published physics benchmarks: Feynman-PMLB (12) & SRSD-hard (12)
-├── results_v2/                      # Retained evaluation CSVs, JSON summaries, & trace-surgery records
-├── src/symbolic_export/             # Core symbolic export & lexical DAG token utilities
-├── data/journal_external/           # Benchmark metadata and provenance records
-├── tests/                           # Pytest suite
-└── docs/assets/                     # Framework & empirical figures (PNG / PDF)
+├── paper/                         # Final 14-page Main PDF, 7-page Supplement PDF, LaTeX source, and 7 pure-vector figures
+├── docs/assets/                   # High-resolution PNG previews of Figures 1–7
+├── experiments/journal_followup/  # Bounded Bilinear EML-KAN (eml_v5_model.py), 11-baseline runners (v5/v6/v7), DAG compiler & audits
+├── cuda_flash_eml/                # Branchless NVRTC CUDA C++ fused kernels (flash_eml_kernels.cu), 11 unit tests, RTX 3090 benchmarks
+├── results_v3_upgrade/            # Controlled 14-law & 24-law Feynman/SRSD summary archives
+├── results_v5_sota/               # Bounded Bilinear EML-KAN & 504-checkpoint Theorem 3 Lipschitz audit archives
+├── results_v6_realworld_fair/     # Cached UCI datasets (raw_uci/ + SHA-256 provenance.json), fair pruning & real-world benchmarks
+├── results_v7_reviewer_rescue/    # LipKAN, PyOperon, unbiased non-EML high-D (Friedman-1 & Cross-Rat.), and tanh vs. L4 sweeps
+├── src/ & scripts/ & tests/       # Symbolic DAG export utilities, historical v2 benchmark scripts, and pytest verification suites
+├── CITATION.cff                   # BibTeX/CFF citation metadata (Yonghao Wu & Wensheng Gan)
+└── LICENSE                        # MIT License
 ```
 
----
+## Funding & License
 
-## Citation / 引用说明
-
-If this repository or our implementation is helpful to your work, you may cite:
-
-如果本项目对您的研究有所启发或帮助，欢迎引用：
-
-```bibtex
-@article{wu2026emlkan,
-  title   = {EML-KAN: Stabilized Exponential--Logarithmic Edge Networks for Accurate and Auditable Scientific Regression},
-  author  = {Wu, Yonghao and Wu, Jiayang and He, Sirui and Liu, Chang and Filaretov, Vladimir and Yukhimets, Dmitry},
-  year    = {2026},
-  url     = {https://github.com/WYH302/Auditable-Neural-Equation-DAG-Export-for-Scientific-Data-Mining}
-}
-```
-
-## License / 开源协议
-
-Released under the [MIT License](LICENSE). 本项目采用 [MIT 协议](LICENSE) 开源，欢迎自由使用与交流。
+Supported in part by the National Natural Science Foundation of China (No. 62272196) and the Guangzhou Basic and Applied Basic Research Foundation (No. 2024A04J9971). Released under the **MIT License**.

@@ -1,0 +1,1640 @@
+[
+  {
+    "dataset": "exp_decay",
+    "seed": 0,
+    "width": 2,
+    "base_test_nmse": 1.5636030357418293e-07,
+    "strict_cse_tokens": 329,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 82,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 2.8422299051175045e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 82,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 2.8422299051175045e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 82,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 2.8422299051175045e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 193,
+        "pruned_stages": 4,
+        "total_stages": 8,
+        "certified_nmse": 6.466193870524923e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 267,
+        "pruned_stages": 2,
+        "total_stages": 8,
+        "certified_nmse": 7.670369490667434e-07
+      }
+    }
+  },
+  {
+    "dataset": "exp_decay",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 7.20061944076278e-08,
+    "strict_cse_tokens": 1262,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 157,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.0005298884262231796
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 157,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.0005298884262231796
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 412,
+        "pruned_stages": 25,
+        "total_stages": 32,
+        "certified_nmse": 3.1253114065952215e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 597,
+        "pruned_stages": 20,
+        "total_stages": 32,
+        "certified_nmse": 1.3677456278421654e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 819,
+        "pruned_stages": 14,
+        "total_stages": 32,
+        "certified_nmse": 1.0475626610658368e-07
+      }
+    }
+  },
+  {
+    "dataset": "exp_decay",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 2.859549180992593e-07,
+    "strict_cse_tokens": 1262,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 189,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.0007757539295550875
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 332,
+        "pruned_stages": 28,
+        "total_stages": 32,
+        "certified_nmse": 3.6544595082538745e-07
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 558,
+        "pruned_stages": 21,
+        "total_stages": 32,
+        "certified_nmse": 1.1420033325524642e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 711,
+        "pruned_stages": 16,
+        "total_stages": 32,
+        "certified_nmse": 9.97676038750134e-09
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 786,
+        "pruned_stages": 14,
+        "total_stages": 32,
+        "certified_nmse": 9.999407330766612e-09
+      }
+    }
+  },
+  {
+    "dataset": "log_response",
+    "seed": 0,
+    "width": 4,
+    "base_test_nmse": 4.5143371728690837e-07,
+    "strict_cse_tokens": 639,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 106,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.0010702605968514122
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 179,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 2.765780290503197e-06
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 217,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 3.363672897152518e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 217,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 3.363672897152518e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 254,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 6.227302684268488e-09
+      }
+    }
+  },
+  {
+    "dataset": "log_response",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 1.3632196785466547e-08,
+    "strict_cse_tokens": 639,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.0017654006390050699
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 214,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 0.000332410007730231
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 287,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 7.622028127110616e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 398,
+        "pruned_stages": 8,
+        "total_stages": 16,
+        "certified_nmse": 1.2667569332772463e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 398,
+        "pruned_stages": 8,
+        "total_stages": 16,
+        "certified_nmse": 1.2667569332772463e-07
+      }
+    }
+  },
+  {
+    "dataset": "log_response",
+    "seed": 2,
+    "width": 4,
+    "base_test_nmse": 5.618388299540645e-08,
+    "strict_cse_tokens": 643,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 108,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 7.13968292751316e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 108,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 7.13968292751316e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 108,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 7.13968292751316e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 321,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 8.379370713510106e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 321,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 8.379370713510106e-07
+      }
+    }
+  },
+  {
+    "dataset": "power_law",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 1.9625666876486304e-08,
+    "strict_cse_tokens": 1261,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 117,
+        "pruned_stages": 32,
+        "total_stages": 32,
+        "certified_nmse": 0.004951044734119947
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 187,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.00014821434544591463
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 450,
+        "pruned_stages": 23,
+        "total_stages": 32,
+        "certified_nmse": 3.9700385140767014e-08
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 706,
+        "pruned_stages": 17,
+        "total_stages": 32,
+        "certified_nmse": 3.128057306532075e-10
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 781,
+        "pruned_stages": 15,
+        "total_stages": 32,
+        "certified_nmse": 1.7549052656085959e-09
+      }
+    }
+  },
+  {
+    "dataset": "power_law",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 2.6196830035357086e-07,
+    "strict_cse_tokens": 638,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 67,
+        "pruned_stages": 16,
+        "total_stages": 16,
+        "certified_nmse": 0.004977590067701014
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 7.143406074929551e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 7.143406074929551e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 212,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 5.050779437994182e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 397,
+        "pruned_stages": 8,
+        "total_stages": 16,
+        "certified_nmse": 8.25410256924145e-07
+      }
+    }
+  },
+  {
+    "dataset": "power_law",
+    "seed": 2,
+    "width": 4,
+    "base_test_nmse": 6.213883689575323e-07,
+    "strict_cse_tokens": 640,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 68,
+        "pruned_stages": 16,
+        "total_stages": 16,
+        "certified_nmse": 0.0044303546276603135
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 139,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 2.0989711581202174e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 139,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 2.0989711581202174e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 179,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 5.417731634327273e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 253,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 5.78026034611095e-07
+      }
+    }
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 0,
+    "width": 4,
+    "base_test_nmse": 7.980211273690545e-08,
+    "strict_cse_tokens": 639,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 105,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 5.528811226110218e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 105,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 5.528811226110218e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 105,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 5.528811226110218e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 217,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 2.364861758384911e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 328,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 6.63164195080251e-08
+      }
+    }
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 3.441384915074522e-08,
+    "strict_cse_tokens": 639,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.0010297544590511006
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 142,
+        "pruned_stages": 14,
+        "total_stages": 16,
+        "certified_nmse": 0.0007864954892670652
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 287,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 4.872519272535374e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 357,
+        "pruned_stages": 10,
+        "total_stages": 16,
+        "certified_nmse": 5.17166617302656e-08
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 357,
+        "pruned_stages": 10,
+        "total_stages": 16,
+        "certified_nmse": 5.17166617302656e-08
+      }
+    }
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 2.5020433839618915e-08,
+    "strict_cse_tokens": 1262,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 188,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 4.180218787618868e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 440,
+        "pruned_stages": 26,
+        "total_stages": 32,
+        "certified_nmse": 9.665020787625947e-07
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 665,
+        "pruned_stages": 19,
+        "total_stages": 32,
+        "certified_nmse": 6.283766528323004e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 812,
+        "pruned_stages": 15,
+        "total_stages": 32,
+        "certified_nmse": 1.7590926488435e-08
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 887,
+        "pruned_stages": 13,
+        "total_stages": 32,
+        "certified_nmse": 5.777784861809328e-09
+      }
+    }
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 5.3532498984140164e-08,
+    "strict_cse_tokens": 1263,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 190,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.00035218752843360027
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 259,
+        "pruned_stages": 30,
+        "total_stages": 32,
+        "certified_nmse": 5.143838285655548e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 403,
+        "pruned_stages": 27,
+        "total_stages": 32,
+        "certified_nmse": 7.289441361403487e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 704,
+        "pruned_stages": 18,
+        "total_stages": 32,
+        "certified_nmse": 5.1475641337068045e-08
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 745,
+        "pruned_stages": 16,
+        "total_stages": 32,
+        "certified_nmse": 4.339507311081748e-08
+      }
+    }
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 1.90912912789154e-07,
+    "strict_cse_tokens": 1260,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 187,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.00843859612701894
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 331,
+        "pruned_stages": 28,
+        "total_stages": 32,
+        "certified_nmse": 0.00013035118858978337
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 405,
+        "pruned_stages": 26,
+        "total_stages": 32,
+        "certified_nmse": 7.692599914780029e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 594,
+        "pruned_stages": 20,
+        "total_stages": 32,
+        "certified_nmse": 8.775215973121427e-08
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 668,
+        "pruned_stages": 18,
+        "total_stages": 32,
+        "certified_nmse": 1.09761746158695e-07
+      }
+    }
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 8.481803826340491e-08,
+    "strict_cse_tokens": 1262,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 189,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.0005632686296748575
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 259,
+        "pruned_stages": 30,
+        "total_stages": 32,
+        "certified_nmse": 9.169528215335235e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 488,
+        "pruned_stages": 22,
+        "total_stages": 32,
+        "certified_nmse": 1.7826029209517e-08
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 772,
+        "pruned_stages": 17,
+        "total_stages": 32,
+        "certified_nmse": 1.5781347930737272e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 813,
+        "pruned_stages": 15,
+        "total_stages": 32,
+        "certified_nmse": 1.491116274053474e-07
+      }
+    }
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 2.388340009991639e-05,
+    "strict_cse_tokens": 1880,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 338,
+        "pruned_stages": 45,
+        "total_stages": 48,
+        "certified_nmse": 0.0005998019645398338
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 992,
+        "pruned_stages": 30,
+        "total_stages": 48,
+        "certified_nmse": 1.0962633169937944e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1115,
+        "pruned_stages": 24,
+        "total_stages": 48,
+        "certified_nmse": 2.1479230848413897e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1635,
+        "pruned_stages": 10,
+        "total_stages": 48,
+        "certified_nmse": 9.524339932012085e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1902,
+        "pruned_stages": 1,
+        "total_stages": 48,
+        "certified_nmse": 1.11912311031725e-07
+      }
+    }
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 4.7019653318078325e-05,
+    "strict_cse_tokens": 949,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 232,
+        "pruned_stages": 22,
+        "total_stages": 24,
+        "certified_nmse": 0.006323783307738142
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 344,
+        "pruned_stages": 19,
+        "total_stages": 24,
+        "certified_nmse": 0.0005018896734738376
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 455,
+        "pruned_stages": 16,
+        "total_stages": 24,
+        "certified_nmse": 1.505716219487275e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 869,
+        "pruned_stages": 3,
+        "total_stages": 24,
+        "certified_nmse": 3.499037482474553e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 943,
+        "pruned_stages": 1,
+        "total_stages": 24,
+        "certified_nmse": 1.4269970709557234e-09
+      }
+    }
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 2.8944627705601374e-05,
+    "strict_cse_tokens": 1878,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 379,
+        "pruned_stages": 43,
+        "total_stages": 48,
+        "certified_nmse": 6.212088533923338e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 605,
+        "pruned_stages": 36,
+        "total_stages": 48,
+        "certified_nmse": 3.483421055241132e-06
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 819,
+        "pruned_stages": 32,
+        "total_stages": 48,
+        "certified_nmse": 4.975527360902212e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1115,
+        "pruned_stages": 24,
+        "total_stages": 48,
+        "certified_nmse": 3.0977079153885353e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1748,
+        "pruned_stages": 6,
+        "total_stages": 48,
+        "certified_nmse": 5.301879809931623e-07
+      }
+    }
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 8.834007771544295e-08,
+    "strict_cse_tokens": 1261,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 117,
+        "pruned_stages": 32,
+        "total_stages": 32,
+        "certified_nmse": 0.002392892003443069
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 265,
+        "pruned_stages": 28,
+        "total_stages": 32,
+        "certified_nmse": 2.1039485555173017e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 516,
+        "pruned_stages": 23,
+        "total_stages": 32,
+        "certified_nmse": 7.289520471013798e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 739,
+        "pruned_stages": 17,
+        "total_stages": 32,
+        "certified_nmse": 1.1694902223691888e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 854,
+        "pruned_stages": 13,
+        "total_stages": 32,
+        "certified_nmse": 9.867821220289109e-08
+      }
+    }
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 2.6876157584113833e-08,
+    "strict_cse_tokens": 1259,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 116,
+        "pruned_stages": 32,
+        "total_stages": 32,
+        "certified_nmse": 0.002330846505359958
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 330,
+        "pruned_stages": 28,
+        "total_stages": 32,
+        "certified_nmse": 0.0001019439205034252
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 614,
+        "pruned_stages": 23,
+        "total_stages": 32,
+        "certified_nmse": 2.1366436950580693e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 758,
+        "pruned_stages": 20,
+        "total_stages": 32,
+        "certified_nmse": 1.1648144752713685e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 803,
+        "pruned_stages": 17,
+        "total_stages": 32,
+        "certified_nmse": 9.843811178288263e-10
+      }
+    }
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 4.857230136332415e-07,
+    "strict_cse_tokens": 1262,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 118,
+        "pruned_stages": 32,
+        "total_stages": 32,
+        "certified_nmse": 0.0022359124064282327
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 225,
+        "pruned_stages": 30,
+        "total_stages": 32,
+        "certified_nmse": 2.374713058596586e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 447,
+        "pruned_stages": 24,
+        "total_stages": 32,
+        "certified_nmse": 1.1826028595721763e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 555,
+        "pruned_stages": 22,
+        "total_stages": 32,
+        "certified_nmse": 1.7722373943866969e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 666,
+        "pruned_stages": 19,
+        "total_stages": 32,
+        "certified_nmse": 3.0004952980393753e-07
+      }
+    }
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 5.682142461059507e-07,
+    "strict_cse_tokens": 1263,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 301,
+        "pruned_stages": 28,
+        "total_stages": 32,
+        "certified_nmse": 0.000248772003629725
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 482,
+        "pruned_stages": 24,
+        "total_stages": 32,
+        "certified_nmse": 1.534118701240569e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 523,
+        "pruned_stages": 22,
+        "total_stages": 32,
+        "certified_nmse": 1.2788776075815137e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 742,
+        "pruned_stages": 17,
+        "total_stages": 32,
+        "certified_nmse": 3.901401628729786e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 816,
+        "pruned_stages": 15,
+        "total_stages": 32,
+        "certified_nmse": 4.3565161035624006e-07
+      }
+    }
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 1,
+    "width": 2,
+    "base_test_nmse": 6.036490652403307e-07,
+    "strict_cse_tokens": 328,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 115,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 1.4804106038006705e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 115,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 1.4804106038006705e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 115,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 1.4804106038006705e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 185,
+        "pruned_stages": 6,
+        "total_stages": 8,
+        "certified_nmse": 2.921543875925763e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 188,
+        "pruned_stages": 5,
+        "total_stages": 8,
+        "certified_nmse": 3.388976278031614e-07
+      }
+    }
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 1.8287756647480121e-07,
+    "strict_cse_tokens": 1264,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 260,
+        "pruned_stages": 30,
+        "total_stages": 32,
+        "certified_nmse": 0.0002956197672593822
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 542,
+        "pruned_stages": 25,
+        "total_stages": 32,
+        "certified_nmse": 3.9254958503307265e-06
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 705,
+        "pruned_stages": 18,
+        "total_stages": 32,
+        "certified_nmse": 1.1300711594120064e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 779,
+        "pruned_stages": 16,
+        "total_stages": 32,
+        "certified_nmse": 1.6634164144099854e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 820,
+        "pruned_stages": 14,
+        "total_stages": 32,
+        "certified_nmse": 1.4656434153748093e-07
+      }
+    }
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 2.962898315984903e-08,
+    "strict_cse_tokens": 1263,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 189,
+        "pruned_stages": 31,
+        "total_stages": 32,
+        "certified_nmse": 0.00013899480112014709
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 264,
+        "pruned_stages": 29,
+        "total_stages": 32,
+        "certified_nmse": 8.837653617560177e-06
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 341,
+        "pruned_stages": 26,
+        "total_stages": 32,
+        "certified_nmse": 2.445848354723004e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 596,
+        "pruned_stages": 20,
+        "total_stages": 32,
+        "certified_nmse": 1.745504154181991e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 746,
+        "pruned_stages": 16,
+        "total_stages": 32,
+        "certified_nmse": 2.567867294397544e-08
+      }
+    }
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 6.671104370028663e-09,
+    "strict_cse_tokens": 639,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.0012235860449468844
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 179,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 0.0006849384635757255
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 394,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 5.394871881279027e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 394,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 5.394871881279027e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 394,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 5.394871881279027e-07
+      }
+    }
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 2,
+    "width": 4,
+    "base_test_nmse": 2.7870268242294843e-08,
+    "strict_cse_tokens": 642,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 107,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 5.736401282521869e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 107,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 5.736401282521869e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 144,
+        "pruned_stages": 14,
+        "total_stages": 16,
+        "certified_nmse": 2.3302810640347124e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 181,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 1.7658057527112383e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 396,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 1.0292322653065485e-07
+      }
+    }
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 0,
+    "width": 2,
+    "base_test_nmse": 4.380694192681134e-06,
+    "strict_cse_tokens": 487,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 134,
+        "pruned_stages": 10,
+        "total_stages": 12,
+        "certified_nmse": 0.009827258437904324
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 204,
+        "pruned_stages": 9,
+        "total_stages": 12,
+        "certified_nmse": 7.059722495882396e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 204,
+        "pruned_stages": 9,
+        "total_stages": 12,
+        "certified_nmse": 7.059722495882396e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 282,
+        "pruned_stages": 6,
+        "total_stages": 12,
+        "certified_nmse": 7.687651511922336e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 463,
+        "pruned_stages": 2,
+        "total_stages": 12,
+        "certified_nmse": 5.878716241577097e-08
+      }
+    }
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 1.3341904528585675e-05,
+    "strict_cse_tokens": 949,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 232,
+        "pruned_stages": 22,
+        "total_stages": 24,
+        "certified_nmse": 0.005352229288060915
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 372,
+        "pruned_stages": 20,
+        "total_stages": 24,
+        "certified_nmse": 0.0005142535244325941
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 425,
+        "pruned_stages": 15,
+        "total_stages": 24,
+        "certified_nmse": 2.313158788954216e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 462,
+        "pruned_stages": 14,
+        "total_stages": 24,
+        "certified_nmse": 1.8611824188545023e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 980,
+        "pruned_stages": 0,
+        "total_stages": 24,
+        "certified_nmse": 8.356996186143429e-31
+      }
+    }
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 1.9630360869264172e-06,
+    "strict_cse_tokens": 1878,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 198,
+        "pruned_stages": 47,
+        "total_stages": 48,
+        "certified_nmse": 0.00966786064191944
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 342,
+        "pruned_stages": 44,
+        "total_stages": 48,
+        "certified_nmse": 7.643437632002833e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 897,
+        "pruned_stages": 29,
+        "total_stages": 48,
+        "certified_nmse": 1.0709366499815422e-07
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1119,
+        "pruned_stages": 23,
+        "total_stages": 48,
+        "certified_nmse": 4.9866182324000634e-08
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1341,
+        "pruned_stages": 17,
+        "total_stages": 48,
+        "certified_nmse": 1.7966452878282288e-08
+      }
+    }
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 0,
+    "width": 4,
+    "base_test_nmse": 1.0843274023541782e-07,
+    "strict_cse_tokens": 641,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 106,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 8.863704500193916e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 106,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 8.863704500193916e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 246,
+        "pruned_stages": 13,
+        "total_stages": 16,
+        "certified_nmse": 7.692731343160553e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 317,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 9.007034743882095e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 469,
+        "pruned_stages": 7,
+        "total_stages": 16,
+        "certified_nmse": 1.2784788061614252e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 1,
+    "width": 4,
+    "base_test_nmse": 3.831991029105132e-07,
+    "strict_cse_tokens": 638,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 139,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.00012323472002902255
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 139,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.00012323472002902255
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 142,
+        "pruned_stages": 14,
+        "total_stages": 16,
+        "certified_nmse": 7.469134250937951e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 216,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 6.2543069235807895e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 504,
+        "pruned_stages": 6,
+        "total_stages": 16,
+        "certified_nmse": 4.4988192911296324e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 2,
+    "width": 2,
+    "base_test_nmse": 7.580567270265832e-07,
+    "strict_cse_tokens": 328,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 80,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 4.146567361970814e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 80,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 4.146567361970814e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 80,
+        "pruned_stages": 7,
+        "total_stages": 8,
+        "certified_nmse": 4.146567361970814e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 150,
+        "pruned_stages": 6,
+        "total_stages": 8,
+        "certified_nmse": 3.6923032780114525e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 150,
+        "pruned_stages": 6,
+        "total_stages": 8,
+        "certified_nmse": 3.6923032780114525e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 0,
+    "width": 8,
+    "base_test_nmse": 4.168070600674942e-05,
+    "strict_cse_tokens": 1878,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 449,
+        "pruned_stages": 42,
+        "total_stages": 48,
+        "certified_nmse": 0.0005385319465153826
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 704,
+        "pruned_stages": 36,
+        "total_stages": 48,
+        "certified_nmse": 0.0002492167918056197
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1156,
+        "pruned_stages": 22,
+        "total_stages": 48,
+        "certified_nmse": 5.827116416464565e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1378,
+        "pruned_stages": 16,
+        "total_stages": 48,
+        "certified_nmse": 3.14887018812077e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1900,
+        "pruned_stages": 1,
+        "total_stages": 48,
+        "certified_nmse": 3.004376814521465e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 5.109011251046584e-05,
+    "strict_cse_tokens": 1879,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 605,
+        "pruned_stages": 36,
+        "total_stages": 48,
+        "certified_nmse": 2.0984164895104557e-05
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 675,
+        "pruned_stages": 35,
+        "total_stages": 48,
+        "certified_nmse": 7.414303908210417e-06
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1082,
+        "pruned_stages": 24,
+        "total_stages": 48,
+        "certified_nmse": 2.455497113778866e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1309,
+        "pruned_stages": 17,
+        "total_stages": 48,
+        "certified_nmse": 2.0263813416834922e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1827,
+        "pruned_stages": 3,
+        "total_stages": 48,
+        "certified_nmse": 7.367685145255651e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 3.5147264332545646e-05,
+    "strict_cse_tokens": 1878,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 300,
+        "pruned_stages": 46,
+        "total_stages": 48,
+        "certified_nmse": 0.001044957824928387
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 523,
+        "pruned_stages": 40,
+        "total_stages": 48,
+        "certified_nmse": 2.4072581216435626e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1033,
+        "pruned_stages": 28,
+        "total_stages": 48,
+        "certified_nmse": 2.389611883184355e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1263,
+        "pruned_stages": 20,
+        "total_stages": 48,
+        "certified_nmse": 3.821844879003781e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1752,
+        "pruned_stages": 5,
+        "total_stages": 48,
+        "certified_nmse": 5.083990825034999e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 0,
+    "width": 4,
+    "base_test_nmse": 3.642129159029952e-07,
+    "strict_cse_tokens": 640,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 138,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.008556933877444233
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 249,
+        "pruned_stages": 12,
+        "total_stages": 16,
+        "certified_nmse": 0.00016574815826828838
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 319,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 9.421372168092573e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 319,
+        "pruned_stages": 11,
+        "total_stages": 16,
+        "certified_nmse": 9.421372168092573e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 658,
+        "pruned_stages": 1,
+        "total_stages": 16,
+        "certified_nmse": 4.097775720136259e-08
+      }
+    }
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 3.453564511562267e-07,
+    "strict_cse_tokens": 1261,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 225,
+        "pruned_stages": 30,
+        "total_stages": 32,
+        "certified_nmse": 0.007735497700329285
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 406,
+        "pruned_stages": 26,
+        "total_stages": 32,
+        "certified_nmse": 0.00014533110882810103
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 627,
+        "pruned_stages": 20,
+        "total_stages": 32,
+        "certified_nmse": 4.910281957426146e-06
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 668,
+        "pruned_stages": 18,
+        "total_stages": 32,
+        "certified_nmse": 2.704330366651261e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 849,
+        "pruned_stages": 14,
+        "total_stages": 32,
+        "certified_nmse": 3.083191262025874e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 2,
+    "width": 4,
+    "base_test_nmse": 2.0261450743713767e-07,
+    "strict_cse_tokens": 641,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 141,
+        "pruned_stages": 15,
+        "total_stages": 16,
+        "certified_nmse": 0.0029158491282298225
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 362,
+        "pruned_stages": 9,
+        "total_stages": 16,
+        "certified_nmse": 0.0001996909694922627
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 399,
+        "pruned_stages": 8,
+        "total_stages": 16,
+        "certified_nmse": 4.823512374152264e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 510,
+        "pruned_stages": 5,
+        "total_stages": 16,
+        "certified_nmse": 3.5714674489496905e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 551,
+        "pruned_stages": 3,
+        "total_stages": 16,
+        "certified_nmse": 3.2847865980310446e-09
+      }
+    }
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 0,
+    "width": 4,
+    "base_test_nmse": 2.3557702591042232e-05,
+    "strict_cse_tokens": 951,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 206,
+        "pruned_stages": 21,
+        "total_stages": 24,
+        "certified_nmse": 0.005838954015718258
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 311,
+        "pruned_stages": 19,
+        "total_stages": 24,
+        "certified_nmse": 0.000372559820119571
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 496,
+        "pruned_stages": 14,
+        "total_stages": 24,
+        "certified_nmse": 5.6302452265022535e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 537,
+        "pruned_stages": 12,
+        "total_stages": 24,
+        "certified_nmse": 8.443636322982248e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 978,
+        "pruned_stages": 1,
+        "total_stages": 24,
+        "certified_nmse": 1.4101749624324698e-07
+      }
+    }
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 1,
+    "width": 8,
+    "base_test_nmse": 0.0004110661064924118,
+    "strict_cse_tokens": 1878,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 811,
+        "pruned_stages": 34,
+        "total_stages": 48,
+        "certified_nmse": 0.0002345858730646776
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 930,
+        "pruned_stages": 29,
+        "total_stages": 48,
+        "certified_nmse": 3.119966133192762e-05
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1119,
+        "pruned_stages": 23,
+        "total_stages": 48,
+        "certified_nmse": 1.1293221944059734e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1740,
+        "pruned_stages": 8,
+        "total_stages": 48,
+        "certified_nmse": 7.457661732026091e-07
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1884,
+        "pruned_stages": 5,
+        "total_stages": 48,
+        "certified_nmse": 4.939442747197112e-08
+      }
+    }
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 2,
+    "width": 8,
+    "base_test_nmse": 3.282468064021316e-05,
+    "strict_cse_tokens": 1879,
+    "curve": {
+      "1e-02": {
+        "pruned_cse_tokens": 601,
+        "pruned_stages": 37,
+        "total_stages": 48,
+        "certified_nmse": 0.0018178399444533876
+      },
+      "1e-03": {
+        "pruned_cse_tokens": 902,
+        "pruned_stages": 28,
+        "total_stages": 48,
+        "certified_nmse": 0.00016715165480973634
+      },
+      "1e-04": {
+        "pruned_cse_tokens": 1124,
+        "pruned_stages": 22,
+        "total_stages": 48,
+        "certified_nmse": 7.561018959473342e-05
+      },
+      "1e-05": {
+        "pruned_cse_tokens": 1412,
+        "pruned_stages": 16,
+        "total_stages": 48,
+        "certified_nmse": 8.960556235449076e-06
+      },
+      "1e-06": {
+        "pruned_cse_tokens": 1790,
+        "pruned_stages": 4,
+        "total_stages": 48,
+        "certified_nmse": 1.6191508137410158e-07
+      }
+    }
+  }
+]

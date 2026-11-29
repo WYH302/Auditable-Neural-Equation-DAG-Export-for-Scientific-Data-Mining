@@ -1,0 +1,560 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "compute_capability": "sm_86",
+    "vram_gb": 24.0,
+    "pytorch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "tf32_enabled": false
+  },
+  "benchmark1_roofline": {
+    "sci_pde_65k": {
+      "x_shape": [
+        65536,
+        4
+      ],
+      "mode": "2layer",
+      "models": {
+        "Flash-EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 0.19,
+          "fwd_bwd_ms": 1.072,
+          "throughput_mpts_s": 61.127,
+          "peak_vram_mb": 45.52
+        },
+        "Flash-EML-KAN (BF16)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 0.198,
+          "fwd_bwd_ms": 0.957,
+          "throughput_mpts_s": 68.449,
+          "peak_vram_mb": 22.76
+        },
+        "Eager EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 6.237,
+          "fwd_bwd_ms": 19.408,
+          "throughput_mpts_s": 3.377,
+          "peak_vram_mb": 925.26
+        },
+        "BSpline-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 6.335,
+          "fwd_bwd_ms": 15.288,
+          "throughput_mpts_s": 4.287,
+          "peak_vram_mb": 828.65
+        },
+        "RBF-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 1.166,
+          "fwd_bwd_ms": 3.401,
+          "throughput_mpts_s": 19.267,
+          "peak_vram_mb": 298.39
+        },
+        "LipKAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 6.283,
+          "fwd_bwd_ms": 15.731,
+          "throughput_mpts_s": 4.166,
+          "peak_vram_mb": 828.65
+        },
+        "MLP cuBLAS (FP32)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 0.706,
+          "fwd_bwd_ms": 1.441,
+          "throughput_mpts_s": 45.487,
+          "peak_vram_mb": 98.65
+        },
+        "MLP cuBLAS (BF16)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 0.112,
+          "fwd_bwd_ms": 0.52,
+          "throughput_mpts_s": 125.984,
+          "peak_vram_mb": 57.89
+        }
+      }
+    },
+    "sci_pde_262k": {
+      "x_shape": [
+        262144,
+        4
+      ],
+      "mode": "2layer",
+      "models": {
+        "Flash-EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 0.659,
+          "fwd_bwd_ms": 3.764,
+          "throughput_mpts_s": 69.641,
+          "peak_vram_mb": 199.14
+        },
+        "Flash-EML-KAN (BF16)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 0.68,
+          "fwd_bwd_ms": 3.554,
+          "throughput_mpts_s": 73.751,
+          "peak_vram_mb": 108.14
+        },
+        "Eager EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 22.633,
+          "fwd_bwd_ms": 65.985,
+          "throughput_mpts_s": 3.973,
+          "peak_vram_mb": 3718.14
+        },
+        "BSpline-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 24.647,
+          "fwd_bwd_ms": 60.834,
+          "throughput_mpts_s": 4.309,
+          "peak_vram_mb": 3259.15
+        },
+        "RBF-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 4.532,
+          "fwd_bwd_ms": 12.681,
+          "throughput_mpts_s": 20.672,
+          "peak_vram_mb": 1142.14
+        },
+        "LipKAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 23.749,
+          "fwd_bwd_ms": 62.23,
+          "throughput_mpts_s": 4.213,
+          "peak_vram_mb": 3259.15
+        },
+        "MLP cuBLAS (FP32)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 1.706,
+          "fwd_bwd_ms": 3.34,
+          "throughput_mpts_s": 78.479,
+          "peak_vram_mb": 343.15
+        },
+        "MLP cuBLAS (BF16)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 0.361,
+          "fwd_bwd_ms": 1.33,
+          "throughput_mpts_s": 197.075,
+          "peak_vram_mb": 180.14
+        }
+      }
+    },
+    "sci_pde_1m": {
+      "x_shape": [
+        1048576,
+        4
+      ],
+      "mode": "2layer",
+      "models": {
+        "Flash-EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 2.828,
+          "fwd_bwd_ms": 13.819,
+          "throughput_mpts_s": 75.88,
+          "peak_vram_mb": 745.14
+        },
+        "Flash-EML-KAN (BF16)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 2.973,
+          "fwd_bwd_ms": 13.671,
+          "throughput_mpts_s": 76.698,
+          "peak_vram_mb": 382.14
+        },
+        "Eager EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 2321,
+          "fwd_ms": 86.641,
+          "fwd_bwd_ms": 271.396,
+          "throughput_mpts_s": 3.864,
+          "peak_vram_mb": 14821.14
+        },
+        "BSpline-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 99.573,
+          "fwd_bwd_ms": 249.363,
+          "throughput_mpts_s": 4.205,
+          "peak_vram_mb": 12985.15
+        },
+        "RBF-KAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 19.517,
+          "fwd_bwd_ms": 54.921,
+          "throughput_mpts_s": 19.092,
+          "peak_vram_mb": 4517.14
+        },
+        "LipKAN (FP32)": {
+          "status": "OK",
+          "params": 1473,
+          "fwd_ms": 97.127,
+          "fwd_bwd_ms": 247.685,
+          "throughput_mpts_s": 4.234,
+          "peak_vram_mb": 12985.15
+        },
+        "MLP cuBLAS (FP32)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 7.664,
+          "fwd_bwd_ms": 13.604,
+          "throughput_mpts_s": 77.079,
+          "peak_vram_mb": 1321.15
+        },
+        "MLP cuBLAS (BF16)": {
+          "status": "OK",
+          "params": 4545,
+          "fwd_ms": 1.449,
+          "fwd_bwd_ms": 5.073,
+          "throughput_mpts_s": 206.702,
+          "peak_vram_mb": 670.14
+        }
+      }
+    },
+    "wide_128x128": {
+      "x_shape": [
+        8192,
+        128
+      ],
+      "mode": "1layer",
+      "models": {
+        "Flash-EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 213120,
+          "fwd_ms": 1.386,
+          "fwd_bwd_ms": 5.839,
+          "throughput_mpts_s": 1.403,
+          "peak_vram_mb": 42.75
+        },
+        "Flash-EML-KAN (BF16)": {
+          "status": "OK",
+          "params": 213120,
+          "fwd_ms": 1.492,
+          "fwd_bwd_ms": 5.934,
+          "throughput_mpts_s": 1.381,
+          "peak_vram_mb": 41.53
+        },
+        "Eager EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 213120,
+          "fwd_ms": 61.983,
+          "fwd_bwd_ms": 177.203,
+          "throughput_mpts_s": 0.046,
+          "peak_vram_mb": 12313.94
+        },
+        "BSpline-KAN (FP32)": {
+          "status": "OK",
+          "params": 147584,
+          "fwd_ms": 3.283,
+          "fwd_bwd_ms": 7.849,
+          "throughput_mpts_s": 1.044,
+          "peak_vram_mb": 394.22
+        },
+        "RBF-KAN (FP32)": {
+          "status": "OK",
+          "params": 147584,
+          "fwd_ms": 0.571,
+          "fwd_bwd_ms": 1.942,
+          "throughput_mpts_s": 4.218,
+          "peak_vram_mb": 158.25
+        },
+        "LipKAN (FP32)": {
+          "status": "OK",
+          "params": 147584,
+          "fwd_ms": 3.063,
+          "fwd_bwd_ms": 8.114,
+          "throughput_mpts_s": 1.01,
+          "peak_vram_mb": 394.47
+        },
+        "MLP cuBLAS (FP32)": {
+          "status": "OK",
+          "params": 16512,
+          "fwd_ms": 0.06,
+          "fwd_bwd_ms": 0.184,
+          "throughput_mpts_s": 44.444,
+          "peak_vram_mb": 45.19
+        },
+        "MLP cuBLAS (BF16)": {
+          "status": "OK",
+          "params": 16512,
+          "fwd_ms": 0.017,
+          "fwd_bwd_ms": 0.138,
+          "throughput_mpts_s": 59.218,
+          "peak_vram_mb": 43.16
+        }
+      }
+    },
+    "wide_256x256": {
+      "x_shape": [
+        8192,
+        256
+      ],
+      "mode": "1layer",
+      "models": {
+        "Flash-EML-KAN (FP32)": {
+          "status": "OK",
+          "params": 852224,
+          "fwd_ms": 6.375,
+          "fwd_bwd_ms": 22.853,
+          "throughput_mpts_s": 0.358,
+          "peak_vram_mb": 71.63
+        },
+        "Flash-EML-KAN (BF16)": {
+          "status": "OK",
+          "params": 852224,
+          "fwd_ms": 7.353,
+          "fwd_bwd_ms": 22.852,
+          "throughput_mpts_s": 0.358,
+          "peak_vram_mb": 66.75
+        },
+        "Eager EML-KAN (FP32)": {
+          "status": "OOM",
+          "params": null,
+          "fwd_ms": null,
+          "fwd_bwd_ms": null,
+          "throughput_mpts_s": null,
+          "peak_vram_mb": ">24576 (OOM)"
+        },
+        "BSpline-KAN (FP32)": {
+          "status": "OK",
+          "params": 590080,
+          "fwd_ms": 6.013,
+          "fwd_bwd_ms": 14.568,
+          "throughput_mpts_s": 0.562,
+          "peak_vram_mb": 773.43
+        },
+        "RBF-KAN (FP32)": {
+          "status": "OK",
+          "params": 590080,
+          "fwd_ms": 1.334,
+          "fwd_bwd_ms": 4.03,
+          "throughput_mpts_s": 2.033,
+          "peak_vram_mb": 302.63
+        },
+        "LipKAN (FP32)": {
+          "status": "OK",
+          "params": 590080,
+          "fwd_ms": 5.745,
+          "fwd_bwd_ms": 15.364,
+          "throughput_mpts_s": 0.533,
+          "peak_vram_mb": 775.43
+        },
+        "MLP cuBLAS (FP32)": {
+          "status": "OK",
+          "params": 65792,
+          "fwd_ms": 0.139,
+          "fwd_bwd_ms": 0.432,
+          "throughput_mpts_s": 18.957,
+          "peak_vram_mb": 73.38
+        },
+        "MLP cuBLAS (BF16)": {
+          "status": "OK",
+          "params": 65792,
+          "fwd_ms": 0.035,
+          "fwd_bwd_ms": 0.445,
+          "throughput_mpts_s": 18.428,
+          "peak_vram_mb": 69.25
+        }
+      }
+    }
+  },
+  "benchmark2_pde_2d": {
+    "grid_shape": [
+      514,
+      514
+    ],
+    "n_points": 264196,
+    "iters": 400,
+    "stencil_truncation_floor_mse": 0.0027283704839646816,
+    "models": {
+      "Flash-EML-KAN (CUDA FP32)": {
+        "status": "OK",
+        "params": 1117,
+        "wall_s": 2.016,
+        "ms_per_iter": 5.04,
+        "peak_vram_mb": 162.22,
+        "final_rel_l2": 0.01113,
+        "best_rel_l2": 0.01028,
+        "max_abs_err": 0.02826,
+        "final_pde_mse": 0.54634
+      },
+      "Eager EML-KAN (PyTorch)": {
+        "status": "OK",
+        "params": 1117,
+        "wall_s": 15.313,
+        "ms_per_iter": 38.28,
+        "peak_vram_mb": 1951.05,
+        "final_rel_l2": 0.00996,
+        "best_rel_l2": 0.01085,
+        "max_abs_err": 0.03123,
+        "final_pde_mse": 0.53494
+      },
+      "BSpline-KAN (G=5, k=3)": {
+        "status": "OK",
+        "params": 673,
+        "wall_s": 18.915,
+        "ms_per_iter": 47.29,
+        "peak_vram_mb": 2276.47,
+        "final_rel_l2": 0.00048,
+        "best_rel_l2": 0.00048,
+        "max_abs_err": 0.00272,
+        "final_pde_mse": 0.02032
+      },
+      "RBF-KAN (G=8)": {
+        "status": "OK",
+        "params": 673,
+        "wall_s": 5.046,
+        "ms_per_iter": 12.61,
+        "peak_vram_mb": 844.72,
+        "final_rel_l2": 0.00059,
+        "best_rel_l2": 0.00056,
+        "max_abs_err": 0.00238,
+        "final_pde_mse": 0.01654
+      },
+      "LipKAN (G=5, k=3)": {
+        "status": "OK",
+        "params": 673,
+        "wall_s": 18.675,
+        "ms_per_iter": 46.69,
+        "peak_vram_mb": 2276.48,
+        "final_rel_l2": 0.00043,
+        "best_rel_l2": 0.00043,
+        "max_abs_err": 0.00227,
+        "final_pde_mse": 0.02167
+      },
+      "MLP (cuBLAS SiLU 2x64)": {
+        "status": "OK",
+        "params": 4417,
+        "wall_s": 2.67,
+        "ms_per_iter": 6.67,
+        "peak_vram_mb": 352.0,
+        "final_rel_l2": 0.00458,
+        "best_rel_l2": 0.00459,
+        "max_abs_err": 0.02693,
+        "final_pde_mse": 0.14187
+      }
+    },
+    "pde_1m_step": {
+      "Flash-EML-KAN (CUDA FP32)": {
+        "status": "OK",
+        "ms_per_step": 9.03,
+        "peak_vram_mb": 591.7
+      },
+      "Eager EML-KAN (PyTorch)": {
+        "status": "OK",
+        "ms_per_step": 133.68,
+        "peak_vram_mb": 7719.5
+      },
+      "BSpline-KAN (G=5, k=3)": {
+        "status": "OK",
+        "ms_per_step": 173.4,
+        "peak_vram_mb": 9005.8
+      },
+      "RBF-KAN (G=8)": {
+        "status": "OK",
+        "ms_per_step": 38.5,
+        "peak_vram_mb": 3306.2
+      },
+      "LipKAN (G=5, k=3)": {
+        "status": "OK",
+        "ms_per_step": 173.27,
+        "peak_vram_mb": 9005.8
+      },
+      "MLP (cuBLAS SiLU 2x64)": {
+        "status": "OK",
+        "ms_per_step": 14.27,
+        "peak_vram_mb": 1351.6
+      }
+    }
+  },
+  "benchmark3_transformer_ffn": {
+    "config": {
+      "n_layers": 4,
+      "d_model": 128,
+      "n_heads": 4,
+      "seq_len": 128,
+      "batch_size": 64,
+      "tokens_per_step": 8192,
+      "epochs": 25,
+      "n_train_traj": 2048,
+      "n_val_traj": 512
+    },
+    "models": {
+      "Flash-EML-KAN-FFN (BF16)": {
+        "status": "OK",
+        "total_params": 820240,
+        "ffn_params_per_layer": 133280,
+        "step_ms": 19.22,
+        "throughput_ktok_s": 426.2,
+        "wall_s": 15.47,
+        "peak_vram_mb": 188.4,
+        "val_mse": 0.002107,
+        "val_nmse": 0.001969
+      },
+      "Flash-EML-KAN-FFN (FP32)": {
+        "status": "OK",
+        "total_params": 820240,
+        "ffn_params_per_layer": 133280,
+        "step_ms": 21.41,
+        "throughput_ktok_s": 382.5,
+        "wall_s": 17.45,
+        "peak_vram_mb": 229.7,
+        "val_mse": 0.002121,
+        "val_nmse": 0.001981
+      },
+      "MLP-FFN cuBLAS (BF16)": {
+        "status": "OK",
+        "total_params": 813968,
+        "ffn_params_per_layer": 131712,
+        "step_ms": 7.65,
+        "throughput_ktok_s": 1071.5,
+        "wall_s": 6.7,
+        "peak_vram_mb": 250.2,
+        "val_mse": 0.001184,
+        "val_nmse": 0.001106
+      },
+      "MLP-FFN cuBLAS (FP32)": {
+        "status": "OK",
+        "total_params": 813968,
+        "ffn_params_per_layer": 131712,
+        "step_ms": 9.23,
+        "throughput_ktok_s": 887.2,
+        "wall_s": 7.47,
+        "peak_vram_mb": 357.7,
+        "val_mse": 0.001167,
+        "val_nmse": 0.00109
+      },
+      "Eager EML-KAN-FFN (FP32)": {
+        "status": "OOM",
+        "peak_vram_mb": ">24576 (OOM)"
+      },
+      "BSpline-KAN-FFN (FP32)": {
+        "status": "OK",
+        "total_params": 730192,
+        "ffn_params_per_layer": 110768,
+        "step_ms": 48.95,
+        "throughput_ktok_s": 167.3,
+        "wall_s": 41.33,
+        "peak_vram_mb": 1853.3,
+        "val_mse": 0.001893,
+        "val_nmse": 0.001769
+      }
+    }
+  }
+}

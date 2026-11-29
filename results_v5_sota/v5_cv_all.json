@@ -1,0 +1,492 @@
+[
+  {
+    "dataset": "exp_decay",
+    "fold": 3,
+    "test_nmse": 5.303307955550425e-09,
+    "seconds": 3.971166399976937,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_decay",
+    "fold": 0,
+    "test_nmse": 3.6219460217570904e-08,
+    "seconds": 5.329792500007898,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_decay",
+    "fold": 1,
+    "test_nmse": 7.28500510660826e-08,
+    "seconds": 5.441825999994762,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_decay",
+    "fold": 2,
+    "test_nmse": 1.46701435712927e-07,
+    "seconds": 5.327559199999087,
+    "nonfinite": false
+  },
+  {
+    "dataset": "log_response",
+    "fold": 0,
+    "test_nmse": 9.187954871488151e-08,
+    "seconds": 5.403693300002487,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_decay",
+    "fold": 4,
+    "test_nmse": 1.6781258069332273e-07,
+    "seconds": 5.422676299989689,
+    "nonfinite": false
+  },
+  {
+    "dataset": "log_response",
+    "fold": 1,
+    "test_nmse": 1.1990546616167959e-08,
+    "seconds": 5.311370099982014,
+    "nonfinite": false
+  },
+  {
+    "dataset": "log_response",
+    "fold": 2,
+    "test_nmse": 5.246624141562992e-07,
+    "seconds": 5.4933759000268765,
+    "nonfinite": false
+  },
+  {
+    "dataset": "log_response",
+    "fold": 3,
+    "test_nmse": 3.901101294100108e-08,
+    "seconds": 5.114182999997865,
+    "nonfinite": false
+  },
+  {
+    "dataset": "log_response",
+    "fold": 4,
+    "test_nmse": 6.071918819136872e-08,
+    "seconds": 5.000163099990459,
+    "nonfinite": false
+  },
+  {
+    "dataset": "power_law",
+    "fold": 0,
+    "test_nmse": 1.6538266482440146e-07,
+    "seconds": 4.970375299977604,
+    "nonfinite": false
+  },
+  {
+    "dataset": "power_law",
+    "fold": 1,
+    "test_nmse": 1.463577589451967e-08,
+    "seconds": 5.059471899992786,
+    "nonfinite": false
+  },
+  {
+    "dataset": "power_law",
+    "fold": 2,
+    "test_nmse": 1.6992478311967714e-07,
+    "seconds": 5.014132100011921,
+    "nonfinite": false
+  },
+  {
+    "dataset": "power_law",
+    "fold": 3,
+    "test_nmse": 7.487185197127986e-08,
+    "seconds": 5.011812600016128,
+    "nonfinite": false
+  },
+  {
+    "dataset": "power_law",
+    "fold": 4,
+    "test_nmse": 2.071152414552494e-07,
+    "seconds": 5.123758800007636,
+    "nonfinite": false
+  },
+  {
+    "dataset": "arrhenius_like",
+    "fold": 0,
+    "test_nmse": 2.86180680308093e-08,
+    "seconds": 5.153187300020363,
+    "nonfinite": false
+  },
+  {
+    "dataset": "arrhenius_like",
+    "fold": 1,
+    "test_nmse": 5.2535936561028324e-09,
+    "seconds": 4.304593100008788,
+    "nonfinite": false
+  },
+  {
+    "dataset": "arrhenius_like",
+    "fold": 2,
+    "test_nmse": 6.632878999055442e-08,
+    "seconds": 4.91790149998269,
+    "nonfinite": false
+  },
+  {
+    "dataset": "arrhenius_like",
+    "fold": 3,
+    "test_nmse": 3.0528760395277007e-07,
+    "seconds": 4.9928688000072725,
+    "nonfinite": false
+  },
+  {
+    "dataset": "arrhenius_like",
+    "fold": 4,
+    "test_nmse": 1.6432102418112543e-08,
+    "seconds": 4.905790199991316,
+    "nonfinite": false
+  },
+  {
+    "dataset": "michaelis_menten",
+    "fold": 1,
+    "test_nmse": 6.981751992468441e-07,
+    "seconds": 4.8449322000087705,
+    "nonfinite": false
+  },
+  {
+    "dataset": "michaelis_menten",
+    "fold": 0,
+    "test_nmse": 5.836669771658461e-08,
+    "seconds": 4.961440799990669,
+    "nonfinite": false
+  },
+  {
+    "dataset": "michaelis_menten",
+    "fold": 2,
+    "test_nmse": 1.5920787787830237e-07,
+    "seconds": 5.029216199996881,
+    "nonfinite": false
+  },
+  {
+    "dataset": "michaelis_menten",
+    "fold": 3,
+    "test_nmse": 1.7051002025234245e-07,
+    "seconds": 4.922251500014681,
+    "nonfinite": false
+  },
+  {
+    "dataset": "michaelis_menten",
+    "fold": 4,
+    "test_nmse": 3.636534582717276e-08,
+    "seconds": 4.934551700018346,
+    "nonfinite": false
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "fold": 0,
+    "test_nmse": 1.251881577687876e-07,
+    "seconds": 5.179032599990023,
+    "nonfinite": false
+  },
+  {
+    "dataset": "multiplicative_power",
+    "fold": 0,
+    "test_nmse": 4.019160886350198e-06,
+    "seconds": 5.956566000008024,
+    "nonfinite": false
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "fold": 1,
+    "test_nmse": 1.0294848460704764e-07,
+    "seconds": 5.225260300008813,
+    "nonfinite": false
+  },
+  {
+    "dataset": "multiplicative_power",
+    "fold": 2,
+    "test_nmse": 4.2573202466270185e-06,
+    "seconds": 5.91022520000115,
+    "nonfinite": false
+  },
+  {
+    "dataset": "multiplicative_power",
+    "fold": 1,
+    "test_nmse": 1.9572633021862998e-06,
+    "seconds": 5.966601699998137,
+    "nonfinite": false
+  },
+  {
+    "dataset": "multiplicative_power",
+    "fold": 3,
+    "test_nmse": 2.4541832859829483e-06,
+    "seconds": 5.954440500005148,
+    "nonfinite": false
+  },
+  {
+    "dataset": "multiplicative_power",
+    "fold": 4,
+    "test_nmse": 5.794855030924449e-06,
+    "seconds": 6.003537499986123,
+    "nonfinite": false
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "fold": 2,
+    "test_nmse": 1.8412537841603813e-09,
+    "seconds": 4.493875099986326,
+    "nonfinite": false
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "fold": 3,
+    "test_nmse": 1.5742302746134816e-08,
+    "seconds": 5.4349712999828625,
+    "nonfinite": false
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "fold": 4,
+    "test_nmse": 9.08765728407302e-08,
+    "seconds": 5.471888600004604,
+    "nonfinite": false
+  },
+  {
+    "dataset": "damped_log_response",
+    "fold": 1,
+    "test_nmse": 1.2701295827688216e-07,
+    "seconds": 5.387527799990494,
+    "nonfinite": false
+  },
+  {
+    "dataset": "damped_log_response",
+    "fold": 0,
+    "test_nmse": 2.879005849069157e-09,
+    "seconds": 5.50928080000449,
+    "nonfinite": false
+  },
+  {
+    "dataset": "damped_log_response",
+    "fold": 2,
+    "test_nmse": 2.84265833107942e-07,
+    "seconds": 5.454963900003349,
+    "nonfinite": false
+  },
+  {
+    "dataset": "damped_log_response",
+    "fold": 3,
+    "test_nmse": 6.138092944582479e-08,
+    "seconds": 5.38369300001068,
+    "nonfinite": false
+  },
+  {
+    "dataset": "damped_log_response",
+    "fold": 4,
+    "test_nmse": 2.5920814368248546e-07,
+    "seconds": 5.570997099974193,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_saturation",
+    "fold": 0,
+    "test_nmse": 7.05826240466294e-08,
+    "seconds": 5.486418799991952,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_saturation",
+    "fold": 1,
+    "test_nmse": 5.524429410348385e-09,
+    "seconds": 4.1042834000254516,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_saturation",
+    "fold": 2,
+    "test_nmse": 7.011364206472348e-08,
+    "seconds": 4.979539899999509,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_saturation",
+    "fold": 4,
+    "test_nmse": 1.77636881101543e-08,
+    "seconds": 5.211241700017126,
+    "nonfinite": false
+  },
+  {
+    "dataset": "exp_saturation",
+    "fold": 3,
+    "test_nmse": 1.268523394762849e-08,
+    "seconds": 5.2204255999822635,
+    "nonfinite": false
+  },
+  {
+    "dataset": "two_var_decay",
+    "fold": 0,
+    "test_nmse": 2.6976478507136443e-06,
+    "seconds": 5.724997900018934,
+    "nonfinite": false
+  },
+  {
+    "dataset": "two_var_decay",
+    "fold": 1,
+    "test_nmse": 1.8787679480542473e-06,
+    "seconds": 5.757693099993048,
+    "nonfinite": false
+  },
+  {
+    "dataset": "two_var_decay",
+    "fold": 2,
+    "test_nmse": 4.124488455417789e-06,
+    "seconds": 5.877256400010083,
+    "nonfinite": false
+  },
+  {
+    "dataset": "two_var_decay",
+    "fold": 3,
+    "test_nmse": 1.9245838601742987e-06,
+    "seconds": 5.756805100012571,
+    "nonfinite": false
+  },
+  {
+    "dataset": "two_var_decay",
+    "fold": 4,
+    "test_nmse": 2.0359173865159574e-06,
+    "seconds": 5.672352099994896,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_quadratic",
+    "fold": 0,
+    "test_nmse": 3.3004288428060856e-07,
+    "seconds": 4.984548899985384,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_quadratic",
+    "fold": 1,
+    "test_nmse": 6.133924818633134e-07,
+    "seconds": 5.075706800009357,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_quadratic",
+    "fold": 2,
+    "test_nmse": 2.1594323081782422e-08,
+    "seconds": 5.1463315000000875,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_quadratic",
+    "fold": 3,
+    "test_nmse": 3.215568889814621e-08,
+    "seconds": 5.169347800023388,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_quadratic",
+    "fold": 4,
+    "test_nmse": 4.2420989009855407e-08,
+    "seconds": 5.1176310000009835,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "fold": 0,
+    "test_nmse": 1.060561021050382e-05,
+    "seconds": 5.823850000015227,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "fold": 1,
+    "test_nmse": 1.74364306998345e-05,
+    "seconds": 5.77985940000508,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "fold": 2,
+    "test_nmse": 9.223835314909967e-06,
+    "seconds": 5.6801590000104625,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine",
+    "fold": 0,
+    "test_nmse": 1.6927905140495707e-07,
+    "seconds": 5.083950100000948,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "fold": 3,
+    "test_nmse": 3.2221678643317148e-06,
+    "seconds": 5.698283100005938,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "fold": 4,
+    "test_nmse": 4.679808226705592e-06,
+    "seconds": 5.689119599992409,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine",
+    "fold": 1,
+    "test_nmse": 1.1166939189267006e-07,
+    "seconds": 5.028967600024771,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine",
+    "fold": 2,
+    "test_nmse": 1.9681519500206602e-07,
+    "seconds": 5.07238860000507,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine",
+    "fold": 3,
+    "test_nmse": 1.3078202469788436e-07,
+    "seconds": 5.1531695000012405,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine",
+    "fold": 4,
+    "test_nmse": 7.71754348799578e-08,
+    "seconds": 5.020054299995536,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "fold": 0,
+    "test_nmse": 0.00013718124359275697,
+    "seconds": 5.270692699996289,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "fold": 1,
+    "test_nmse": 6.723055623375414e-05,
+    "seconds": 5.309721700003138,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "fold": 2,
+    "test_nmse": 4.9363774130014555e-05,
+    "seconds": 5.227226000017254,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "fold": 3,
+    "test_nmse": 5.5786447527471e-05,
+    "seconds": 5.107309599989094,
+    "nonfinite": false
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "fold": 4,
+    "test_nmse": 4.26040027107049e-05,
+    "seconds": 5.110947499983013,
+    "nonfinite": false
+  }
+]

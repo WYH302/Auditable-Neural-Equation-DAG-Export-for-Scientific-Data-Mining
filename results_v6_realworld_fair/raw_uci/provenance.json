@@ -1,0 +1,26 @@
+{
+  "airfoil": {
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00291/airfoil_self_noise.dat",
+    "n": 1503,
+    "d": 5,
+    "sha256": "a80b68bfe6f2964959883df82b8d90645eb4a012fb9965a6ecb276f381b55005"
+  },
+  "yacht": {
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00243/yacht_hydrodynamics.data",
+    "n": 308,
+    "d": 6,
+    "sha256": "430d51aa53839b66c9168531dfefe7807afe2acc60b15d83366814c5d68ea459"
+  },
+  "ccpp": {
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00294/CCPP.zip",
+    "n": 9568,
+    "d": 4,
+    "sha256": "3eb5f932dec25b6c91b16dec125634b5c945c4225bdbc7589b20488ff8ee3a0f"
+  },
+  "energy_heat": {
+    "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00242/ENB2012_data.xlsx",
+    "n": 768,
+    "d": 8,
+    "sha256": "23b1caa92ed07eb15af3b9eb8c936bb145940d5640def5bdeb9fc8118f262d38"
+  }
+}

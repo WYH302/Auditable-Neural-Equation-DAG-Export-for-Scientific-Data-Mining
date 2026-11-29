@@ -1,0 +1,296 @@
+[
+  {
+    "dataset": "exp_decay",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 3.1555811226141982e-06,
+    "ood_nmse": 1.7471229161982504e-05
+  },
+  {
+    "dataset": "exp_decay",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 6.536436686287775e-06,
+    "ood_nmse": 0.0021231195574800982
+  },
+  {
+    "dataset": "exp_decay",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 3.4038404931913064e-06,
+    "ood_nmse": 0.01747324709893593
+  },
+  {
+    "dataset": "log_response",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 7.414376489421007e-06,
+    "ood_nmse": 0.002524774483641443
+  },
+  {
+    "dataset": "log_response",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.6317547333570437e-05,
+    "ood_nmse": 0.0009475289821583861
+  },
+  {
+    "dataset": "log_response",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.5708392580936203e-05,
+    "ood_nmse": 0.00010251905992566867
+  },
+  {
+    "dataset": "power_law",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.0911386846055199e-05,
+    "ood_nmse": 0.004533598230373202
+  },
+  {
+    "dataset": "power_law",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.7850876152403606e-05,
+    "ood_nmse": 0.07335011401488938
+  },
+  {
+    "dataset": "power_law",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 6.493846664933957e-06,
+    "ood_nmse": 0.005339084744423876
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 8.420426858917026e-06,
+    "ood_nmse": 0.005259449654947305
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.714150336557741e-05,
+    "ood_nmse": 0.0011972868932336954
+  },
+  {
+    "dataset": "arrhenius_like",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.2370129672592298e-05,
+    "ood_nmse": 0.009441043300255414
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.1956328245618852e-05,
+    "ood_nmse": 0.00011299561153273176
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 9.64357566827615e-06,
+    "ood_nmse": 0.00863455516082504
+  },
+  {
+    "dataset": "michaelis_menten",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 2.629598568774849e-05,
+    "ood_nmse": 0.003995724443178878
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 4.098306962612708e-05,
+    "ood_nmse": 0.006380855402170907
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 3.567433098930216e-05,
+    "ood_nmse": 0.003230551834410194
+  },
+  {
+    "dataset": "multiplicative_power",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 3.58764245536349e-05,
+    "ood_nmse": 0.0010357847318371814
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.2484890151083631e-05,
+    "ood_nmse": 7.30395700551223e-05
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.2540815772983753e-05,
+    "ood_nmse": 0.0180346389119387
+  },
+  {
+    "dataset": "mixed_exp_log",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.125113136590402e-05,
+    "ood_nmse": 0.0001970599699144214
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.59987855782064e-05,
+    "ood_nmse": 0.010247109497726174
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.1345465940261026e-05,
+    "ood_nmse": 0.00024939137174165375
+  },
+  {
+    "dataset": "damped_log_response",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 2.2135565309053113e-05,
+    "ood_nmse": 0.021238968612841323
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.3028997873255866e-05,
+    "ood_nmse": 0.0005281858496297561
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 4.214723700536952e-06,
+    "ood_nmse": 0.0005961975108459416
+  },
+  {
+    "dataset": "exp_saturation",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.53204634545145e-05,
+    "ood_nmse": 0.0002670303996774293
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 4.8841731776084006e-05,
+    "ood_nmse": 0.011167497504814028
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 4.269112841876457e-05,
+    "ood_nmse": 0.0008932128628769962
+  },
+  {
+    "dataset": "two_var_decay",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 3.7386622989171946e-05,
+    "ood_nmse": 0.013054996978919054
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.2187733741318853e-05,
+    "ood_nmse": 0.004561618182402613
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 9.152605595521716e-06,
+    "ood_nmse": 0.020795332817364103
+  },
+  {
+    "dataset": "control_quadratic",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.841706287006483e-05,
+    "ood_nmse": 0.002635313258919634
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 6.174723161011145e-05,
+    "ood_nmse": 0.07441767273323036
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 6.52812737927984e-05,
+    "ood_nmse": 0.062023251368019325
+  },
+  {
+    "dataset": "control_kinetic_energy",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 4.681687618601073e-05,
+    "ood_nmse": 0.08045633010927215
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 9.36677790585945e-06,
+    "ood_nmse": 0.2219654206993342
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 2.2552635106435752e-05,
+    "ood_nmse": 0.21101336758431388
+  },
+  {
+    "dataset": "control_sine",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 1.927250397043405e-05,
+    "ood_nmse": 0.04806299997660207
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 0,
+    "fixed_l2": 1e-05,
+    "test_nmse": 0.0001793072687718361,
+    "ood_nmse": 0.144613163416881
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 1,
+    "fixed_l2": 1e-05,
+    "test_nmse": 0.00022210708657020964,
+    "ood_nmse": 0.46060143796586855
+  },
+  {
+    "dataset": "control_sine_cosine",
+    "seed": 2,
+    "fixed_l2": 1e-05,
+    "test_nmse": 6.207414407259534e-05,
+    "ood_nmse": 0.04731179190663299
+  }
+]

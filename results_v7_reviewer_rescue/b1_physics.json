@@ -1,0 +1,722 @@
+[
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_1",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 8.538329671200292e-06,
+    "test_nmse": 8.054091480464272e-06,
+    "seconds": 11.876937500026543,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_10_7",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 2.8727122258999922e-05,
+    "test_nmse": 2.92160798376156e-05,
+    "seconds": 15.276999900001101,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_1",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 8.415713000820621e-06,
+    "test_nmse": 9.322132415741466e-06,
+    "seconds": 18.82308349997038,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_10_7",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 4.005094170646013e-05,
+    "test_nmse": 4.0867124018762504e-05,
+    "seconds": 17.458138399990276,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_1",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 7.122973281237361e-06,
+    "test_nmse": 7.015251450732691e-06,
+    "seconds": 18.329702399962116,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_2",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.0003156181694537215,
+    "test_nmse": 0.0006280313968297732,
+    "seconds": 19.186105599976145,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_10_7",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 2.7457293753851825e-05,
+    "test_nmse": 4.2206264280050625e-05,
+    "seconds": 20.43027350003831,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_2",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.0003307315823037267,
+    "test_nmse": 0.0003167663373964674,
+    "seconds": 18.856944900006056,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_4",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00016449482274395925,
+    "test_nmse": 0.00018134671485069308,
+    "seconds": 13.709172300004866,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_4",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00018283748960203433,
+    "test_nmse": 0.00013913643862260923,
+    "seconds": 14.000228300050367,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_10_9",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 5.08842130828857e-05,
+    "test_nmse": 4.06402072024486e-05,
+    "seconds": 14.675022799987346,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_4",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.0002154388600769286,
+    "test_nmse": 0.0001620451494545433,
+    "seconds": 14.700917499954812,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_10_9",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 9.055805358330134e-05,
+    "test_nmse": 9.056783951117251e-05,
+    "seconds": 9.274406899989117,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_10_9",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 5.763747151617584e-05,
+    "test_nmse": 5.5347256749348714e-05,
+    "seconds": 15.150429099972825,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_I_12_2",
+    "seed": 2,
+    "width": 2,
+    "val_nmse": 0.00021242009815322971,
+    "test_nmse": 0.003736385091078888,
+    "seconds": 11.761748599994462,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_27",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 8.017178304551791e-05,
+    "test_nmse": 9.116095798681009e-05,
+    "seconds": 17.114507200021762,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_28",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 1.257972445180884e-05,
+    "test_nmse": 1.3208573041894699e-05,
+    "seconds": 16.48054050002247,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_28",
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 1.4848922189015178e-05,
+    "test_nmse": 1.6487335462263382e-05,
+    "seconds": 10.201589900010731,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_28",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 1.519847298831241e-05,
+    "test_nmse": 1.2304227273021911e-05,
+    "seconds": 15.75474820000818,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_27",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 8.306279828788218e-05,
+    "test_nmse": 0.00011362567619002715,
+    "seconds": 16.797793999954592,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_11_27",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00010467076799440378,
+    "test_nmse": 0.00012947818795160806,
+    "seconds": 17.14486850000685,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_13_17",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.0012961577891822305,
+    "test_nmse": 0.0017633204201988357,
+    "seconds": 17.840164499997627,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_13_17",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.0004089530410033913,
+    "test_nmse": 0.00036352890232300587,
+    "seconds": 17.428266300004907,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_II_13_17",
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 0.0022511839232569946,
+    "test_nmse": 0.00048806012791934034,
+    "seconds": 12.229404699988663,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_12_43",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 6.4685113515673e-06,
+    "test_nmse": 7.698935491406772e-06,
+    "seconds": 9.865205099980813,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_12_43",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 8.689592215761074e-06,
+    "test_nmse": 8.607079203552466e-06,
+    "seconds": 14.960937299998477,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_10_19",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 9.17670566195704e-05,
+    "test_nmse": 5.570981686991131e-05,
+    "seconds": 17.92699900001753,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_10_19",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00017866635402920316,
+    "test_nmse": 0.0001661487094587897,
+    "seconds": 16.700024000019766,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_10_19",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 4.4724235772794965e-05,
+    "test_nmse": 4.2703954163861706e-05,
+    "seconds": 17.442132800002582,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_12_43",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 7.909484840978224e-06,
+    "test_nmse": 6.486781598144754e-06,
+    "seconds": 15.117318399949,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_13_18",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00012855860143259638,
+    "test_nmse": 0.0001736190009873084,
+    "seconds": 16.30002249998506,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_13_18",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 9.893664703359215e-05,
+    "test_nmse": 0.00019761021596043012,
+    "seconds": 17.436715000018012,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_15_12",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.08189983183612892,
+    "test_nmse": 0.07901888315290402,
+    "seconds": 12.096451000019442,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_15_12",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.07695748814176903,
+    "test_nmse": 0.07252725132593435,
+    "seconds": 14.324220500013325,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_13_18",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.00012439718342671015,
+    "test_nmse": 0.0001304132488160918,
+    "seconds": 16.241461500001606,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3t",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 1.997246802093289e-06,
+    "test_nmse": 2.3746034885324407e-06,
+    "seconds": 14.924675599962939,
+    "nonfinite": false
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "dataset_id": "feynman_III_15_12",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.1028327345617741,
+    "test_nmse": 0.0972823678272197,
+    "seconds": 15.246783300011884,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3t",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 1.3505185568126582e-06,
+    "test_nmse": 1.5890021663313171e-06,
+    "seconds": 11.488926599966362,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3t",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 3.1381014446489444e-06,
+    "test_nmse": 4.771063092576562e-06,
+    "seconds": 14.675238099996932,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3x",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00033930736330166453,
+    "test_nmse": 9.483123603844354e-05,
+    "seconds": 14.554546300030779,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3x",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00019561978794164424,
+    "test_nmse": 0.00010237323535231582,
+    "seconds": 14.541479600011371,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.15.3x",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.0002875559216914777,
+    "test_nmse": 0.0001253332149430228,
+    "seconds": 15.490325100021437,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.29.16",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.03731047997037125,
+    "test_nmse": 0.03303227788461012,
+    "seconds": 15.897676800028421,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.29.16",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.06384611248192151,
+    "test_nmse": 0.053790818608100734,
+    "seconds": 18.830922199995257,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-i.29.16",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.06966889136526419,
+    "test_nmse": 0.056946193889784426,
+    "seconds": 16.96797479997622,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.20",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.15533078286759935,
+    "test_nmse": 0.10992181321327099,
+    "seconds": 17.814484699978493,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.20",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.13177699391616784,
+    "test_nmse": 0.26665686220041906,
+    "seconds": 11.922901300014928,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.20",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.18426595145762914,
+    "test_nmse": 0.4861064262190757,
+    "seconds": 17.723788300005253,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.27",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 8.624754883043346e-20,
+    "test_nmse": 8.590089247288972e-20,
+    "seconds": 15.842308700026479,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.27",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 5.342052355639518e-20,
+    "test_nmse": 7.085587283260725e-20,
+    "seconds": 14.620821599964984,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.28",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 2.493159778114577e-05,
+    "test_nmse": 2.713767904310074e-05,
+    "seconds": 13.428391499968711,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.27",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 7.221198532051241e-20,
+    "test_nmse": 8.506362379550155e-20,
+    "seconds": 14.625264700036496,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.28",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 3.737480918532969e-05,
+    "test_nmse": 4.1220907350655224e-05,
+    "seconds": 13.355492100003175,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-ii.11.28",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 3.28963130419502e-05,
+    "test_nmse": 4.374443315199136e-05,
+    "seconds": 12.93294580001384,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.10.19",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 8.009430413297651e-38,
+    "test_nmse": 7.500249175132474e-38,
+    "seconds": 14.051505800045561,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.10.19",
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 8.403903635118394e-38,
+    "test_nmse": 6.432093563282967e-38,
+    "seconds": 10.49583240004722,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.4.33",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 1.0349126204598725e-32,
+    "test_nmse": 1.0788065998546426e-32,
+    "seconds": 7.316419099981431,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.10.19",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 1.0718242911963135e-37,
+    "test_nmse": 1.5732719688877246e-37,
+    "seconds": 13.318122999975458,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.21.20",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.03922392080266171,
+    "test_nmse": 0.08662289066134031,
+    "seconds": 10.016765700012911,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.4.33",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 9.989915251971806e-33,
+    "test_nmse": 1.0442384938915608e-32,
+    "seconds": 8.38488819997292,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.21.20",
+    "seed": 1,
+    "width": 2,
+    "val_nmse": 0.11332771678952407,
+    "test_nmse": 0.09686286860823509,
+    "seconds": 7.964107100036927,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.21.20",
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 0.1872324453387034,
+    "test_nmse": 0.2584079060923387,
+    "seconds": 9.460772300022654,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-iii.4.33",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 6.87612871800266e-33,
+    "test_nmse": 5.8779870593769475e-33,
+    "seconds": 11.444946900010109,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.1",
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 2.270947190354568e-08,
+    "test_nmse": 1.399558247002916e-06,
+    "seconds": 8.126416999963112,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.1",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 3.757202687624584e-06,
+    "test_nmse": 4.6060882967432915e-06,
+    "seconds": 7.529685300018173,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.1",
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 1.7253263181633516e-06,
+    "test_nmse": 2.8423877332495854e-06,
+    "seconds": 5.512594799976796,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.10",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 1.0185807262376466e-05,
+    "test_nmse": 1.0093947762884088e-05,
+    "seconds": 11.48865630000364,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.10",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 2.0826338942814367e-05,
+    "test_nmse": 2.824011277717279e-05,
+    "seconds": 11.954510600015055,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.10",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 9.942929987334635e-06,
+    "test_nmse": 9.153011413424954e-06,
+    "seconds": 11.13647420000052,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.11",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 6.115435762027946e-05,
+    "test_nmse": 5.098461971225026e-05,
+    "seconds": 11.499680300010368,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.11",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 7.468887730562181e-05,
+    "test_nmse": 4.085130911113153e-05,
+    "seconds": 9.43186459998833,
+    "nonfinite": false
+  },
+  {
+    "collection": "SRSD-hard",
+    "dataset_id": "feynman-bonus.11",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 4.916767115422969e-05,
+    "test_nmse": 2.6201599990703678e-05,
+    "seconds": 8.957261500007007,
+    "nonfinite": false
+  }
+]

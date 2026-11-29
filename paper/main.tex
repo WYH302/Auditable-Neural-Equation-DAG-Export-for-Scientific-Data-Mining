@@ -1,0 +1,621 @@
+\documentclass[10pt,journal,twoside]{IEEEtran}
+\hfuzz=0.8pt\vfuzz=2.0pt\hbadness=3000\vbadness=3000\tolerance=2000
+\usepackage[table]{xcolor}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{algorithm}
+\usepackage{placeins,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom\vbadness=10000
+\setcounter{dbltopnumber}{2}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\setlength{\abovecaptionskip}{4.0pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{7.0pt plus 2.0pt minus 2.0pt}
+\setlength{\floatsep}{6.0pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7.5pt plus 2.0pt minus 2.0pt}
+\setlength{\dblfloatsep}{6.0pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayskip}{5.0pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{5.0pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayshortskip}{3.0pt plus 1.0pt minus 1.0pt}
+\setlength{\belowdisplayshortskip}{3.0pt plus 1.0pt minus 1.0pt}
+\def\IEEEbibitemsep{0pt}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.85pt}
+\setlength{\lightrulewidth}{0.45pt}
+\definecolor{tblhead}{HTML}{F2F4F7}
+\definecolor{tblhi}{HTML}{EEF3F8}
+
+\newcolumntype{Y}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\hsize=#1\hsize\centering\arraybackslash}X}
+\newcolumntype{R}[1]{>{\hsize=#1\hsize\raggedleft\arraybackslash}X}
+\newenvironment{citemize}{\begin{list}{$\bullet$}{\setlength{\leftmargin}{1.15em}\setlength{\labelsep}{0.45em}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{3.0pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+\newcommand{\tstrut}{\rule{0pt}{1.75ex}\rule[-0.50ex]{0pt}{0pt}}
+\newcommand{\tul}[1]{\leavevmode\vbox{\hbox{#1}\kern0.5pt\hrule height 0.45pt}}
+\newcommand{\ieetbl}[3]{%
+  \centering\color{black}%
+  \caption{#1}\label{#2}%
+  \vspace{-4.0pt}%
+  {\color{black}\hbadness=10000\fontsize{7.4}{8.4}\selectfont\medmuskip=0.5mu\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.04}#3}%
+}
+\newcommand{\ieetblcol}[3]{%
+  \centering\color{black}%
+  \caption{#1}\label{#2}%
+  \vspace{-4.0pt}%
+  {\color{black}\hbadness=10000\fontsize{7.4}{8.4}\selectfont\medmuskip=0.4mu\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.04}#3}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\emlkan}{EML-KAN}
+\newcommand{\rbfkan}{RBF-KAN}
+\newcommand{\GitHubRepoURL}{\url{https://github.com/WYH302/Auditable-Neural-Equation-DAG-Export-for-Scientific-Data-Mining}}
+\setlength{\emergencystretch}{2.5em}
+\hypersetup{pdfauthor={Yonghao Wu and Wensheng Gan},pdftitle={Bounded Bilinear EML-KAN: Globally Lipschitz Exponential--Logarithmic Edge Networks for Auditable Scientific Regression}}
+\begin{document}
+\title{Bounded Bilinear EML-KAN: Globally Lipschitz Exponential--Logarithmic Edge Networks for Auditable Scientific Regression}
+
+\author{Yonghao~Wu and~Wensheng~Gan,~\IEEEmembership{Member,~IEEE}%
+\thanks{This research was supported in part by the National Natural Science Foundation of China (No.~62272196) and the Guangzhou Basic and Applied Basic Research Foundation (No.~2024A04J9971).\ \textit{(Corresponding author: Wensheng Gan.)}}%
+\thanks{Y.~Wu is with the School of Electronic Science and Engineering (School of Microelectronics), South China Normal University, Foshan, Guangdong, China (e-mail: yonghaowu369@gmail.com).}%
+\thanks{W.~Gan is with the College of Cyber Security, Jinan University, Guangzhou, China (e-mail: wsgan001@gmail.com).}%
+\thanks{Source code, cached benchmarks, and float64 verification archives are publicly released under the MIT License at \GitHubRepoURL.}}
+
+\markboth{Manuscript Submitted to IEEE Transactions on Neural Networks and Learning Systems}%
+{Wu and Gan: Bounded Bilinear EML-KAN: Globally Lipschitz Exponential--Logarithmic Edge Networks}
+
+\maketitle
+
+\begin{abstract}
+Scientific regression in physics and engineering demands continuous surrogates that suppress sensor noise, extrapolate safely beyond training bounds, scale efficiently on GPUs, and compile into bit-exact auditable graphs. Multilayer perceptrons (MLPs) extrapolate smoothly yet resist compact pruning, whereas grid-based Kolmogorov--Arnold Networks (KANs) inflate exported graphs, overfit noise, degrade outside knot support, and incur $O(N d w)$ activation overhead. Conversely, differentiable exponential--logarithmic (EML) circuits suffer domain singularities and multiplicative divergence. We resolve these failures through one unifying principle---smooth bounded-manifold closure---introducing Bounded Bilinear \emlkan{}. Closing exponential edges and pairwise bilinear nodes with one fifth-order $L_4$ algebraic saturation $\psi_\tau(u)=u/(1+(u/\tau)^4)^{1/4}$ alongside a sharp softplus-logarithm whose slope bound is independent of its safety floor guarantees global $C^\infty$ smoothness, a closed-form spectral Lipschitz certificate (504/504 verified), and zero-\texttt{tanh} bit-exact float64 CSE lowering ($E_\infty\le 3.97\times 10^{-15}$). Paired with variance-adaptive multiplicative conditioning across 9,364 float64 runs spanning eleven architectures and 52 benchmarks, \emlkan{} leads all neural models on 10\%-noise and Airfoil extrapolation, beats LipKAN across controlled, smooth aero-hydrodynamic OOD, and cross-coupled high-dimensional suites, compacts DAGs $2.8\times$--$4.6\times$ beyond pruned MLPs, and fuses into a branchless CUDA kernel matching FP32 cuBLAS MLP speed at one million points with $38.8\times$ lower VRAM.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Kolmogorov--Arnold networks, bounded algebraic closure, global Lipschitz bounds, scientific regression, neural operator-DAG compilation, physics-informed learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+
+\IEEEPARstart{D}{ata-driven} modeling in physics, fluid mechanics, power systems, and instrumentation increasingly demands continuous predictors combining noise resilience with verifiable numerical structure~\cite{karniadakis2021physics,rudin2019stop}. In safety-critical monitoring, aeroacoustics, and dynamical modeling, engineers must inspect learned responses~\cite{schmidt2009distilling,brunton2016discovering}, bound worst-case perturbation sensitivity~\cite{fazlyab2019lipsdp}, prevent out-of-distribution (OOD) divergence~\cite{defranca2025srbench}, and confirm bit-exact deployment equivalence~\cite{doshi2017rigorous}.
+
+Existing scientific regression paradigms split into two complementary families with distinct structural limits. Discrete symbolic regression searches compact expression trees via genetic programming (GP) such as Operon/PyOperon~\cite{burlacu2020operon}, PySR~\cite{cranmer2023pysr}, semantic GP~\cite{huang2024semantic,alhelali2024gp}, exhaustive enumeration~\cite{bartlett2024exhaustive}, symmetry reduction~\cite{udrescu2020ai}, or language-model synthesis~\cite{shojaee2025llmsr,shojaee2025llmsrbench}. Discrete GP recovers short 10--30 node formulas on clean 1D/2D laws, yet degrades sharply under high-dimensional coupling ($d \ge 6$) and noisy aerodynamics. Continuous neural surrogates avoid discrete search: multilayer perceptrons (MLPs) extrapolate smoothly~\cite{cybenko1989approximation,hornik1991approximation} yet resist compact pruning~\cite{lipton2018mythos}. Differentiable circuits such as Equation Learner (EQL)~\cite{martius2016extrapolation,sahoo2018learning,kim2021integration} and continuous Exp--Minus--Log (EML) compositions $\operatorname{eml}(u,v)=\exp(u)-\ln(v)$~\cite{sheffer1913set,odrzywolek2026eml} suffer exponential overflow, negative-log singularities, and unbounded multiplicative blowup. Kolmogorov--Arnold Networks (KANs)~\cite{liu2024kan,liu2025kan2} place learnable basis functions on edges---cubic B-splines~\cite{deboor1978practical}, Gaussian RBFs~\cite{li2024fastkan}, wavelets~\cite{bozorgasl2024wavkan}, Chebyshev polynomials~\cite{ss2024chebyshev}, or Pad\'e maps~\cite{aghaei2024rkan}---while LipKAN~\cite{li2025lipkan} adds Lip-layer scaling and additive $L_{1.5}$ regularization. However, localized grids inflate exported DAGs, overfit noise, and decay outside knot support, additive Lipschitz penalties induce clean-data bias floors, and KAN~2.0's unbounded products~\cite{liu2025kan2} sacrifice global Lipschitz stability.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure1_teaser_pareto.pdf}
+\caption{Motivation and neural DAG Pareto frontier. (a)~\texttt{mixed\_exp\_log} extrapolation ($[0.15,2.0]$ train vs.\ $[2.0,3.0]$ OOD): Raw EML overflows (\texttt{NaN}), \rbfkan{} decays toward zero, and B-spline/KAN~2.0 drift linearly, whereas \emlkan{} tracks ground truth. (b)~OOD fidelity vs.\ compiled CSE tokens across seven neural architectures (hollow: unpruned strict CSE, solid with arrows: pruned at $\epsilon_{\mathrm{prune}}=10^{-4}$).}
+\label{fig:teaser}
+\end{figure*}
+
+The shared failure of differentiable symbolic circuits and multiplicative KANs is a \emph{lack of global domain closure}: unconstrained $\exp(u)$, $\ln(v)$, and hidden products $h_{2r-1}h_{2r}$ exhibit diverging Jacobians whenever $v \le 0$ or $|u|,|h| \to \infty$, destabilizing second-order optimization and extrapolation. We resolve this bottleneck via smooth bounded-manifold closure, passing exponential branches and pairwise bilinear nodes through one fifth-order $L_4$ algebraic saturation $\psi_\tau(u) = u/(1+(u/\tau)^4)^{1/4}$, paired with a sharp softplus-logarithm whose derivative never exceeds $\beta$ regardless of safety floor $\delta$. Locally ($|u| \ll \tau$), $\psi_\tau$ matches the identity to fifth order ($\mathcal{O}(u^5/\tau^4)$) without transcendental \texttt{tanh} primitives. Globally, every edge and product stays strictly bounded, yielding a closed-form spectral Lipschitz certificate on $\mathbb{R}^d$ (Fig.~\ref{fig:teaser}). Rather than competing with discrete GP for 15-node formulas on clean 1D/2D benchmarks, Bounded Bilinear \emlkan{} operates as a \emph{globally Lipschitz continuous surrogate} whose three coupled modules stem from this closure: (1)~the \emph{Bounded Bilinear Operator-Edge Backbone} with decoupled $K$-component edges and $m=\lfloor w/2\rfloor$ saturated products $p_r = \psi_\rho(h_{2r-1})\psi_\rho(h_{2r})$, (2)~\emph{Variance-Adaptive Multiplicative Lipschitz Conditioning} driven by the certificate's edge-sensitivity terms, and (3)~\emph{Zero-\texttt{tanh} Affine-Absorbing Compilation and Branchless Execution}, lowering checkpoints into bit-exact IEEE-754 float64~\cite{ieee754_2019} DAGs while enabling branchless GPU fusion.
+
+Across 9,364 deterministic float64 runs spanning eleven architectures and 52 benchmarks plus native CUDA profiling, our contributions are fourfold:
+\begin{citemize}
+\item \textbf{Smooth bounded-manifold closure and real-domain theory:} We prove global $C^\infty$ closure with fifth-order local exactness (Theorem~\ref{thm:boundedness}), compact-domain uniform approximation in $\mathbb{R}_{\exp}$~\cite{wilkie1996model} (Corollary~\ref{cor:expressivity}), $\delta$-independent edge slope bounds with exact supremum $M_E(2.6)=4.3966$ (Theorem~\ref{thm:gradients}), and a closed-form global Lipschitz certificate $L_{\mathrm{net}}=\|\mathbf{G}^{(2)}\mathbf{B}_\rho\mathbf{G}^{(1)}\|_2$ verified on 504/504 checkpoints (Theorem~\ref{thm:lipschitz}).
+\item \textbf{Variance-adaptive multiplicative conditioning:} We prove an empirical-Bayes variance-scaling law (Proposition~\ref{prop:lipcond}) showing how multiplicative conditioning vanishes on noise-free manifolds yet scales damping with noise variance $\sigma^2$ under one universal $\lambda_{\mathrm{Lip}}=0.02$, avoiding the $82\times$ clean-data bias floor of fixed additive penalties.
+\item \textbf{Affine-absorbing DAG compilation and differential verification:} We establish complexity, zero-token folding invariance, and $\mathcal{O}(M)$ differential trace localization (Proposition~\ref{prop:complexity}, Algorithm~\ref{alg:emlkan}), achieving zero failures across 1,050 audited models ($E_\infty \le 3.97\times 10^{-15}$) while compacting pruned DAGs $2.8\times$--$4.6\times$ beyond pruned MLPs (23\%--43\% beyond affine-absorbed \rbfkan{}s).
+\item \textbf{Eleven-architecture and GPU-scaling validation:} Across controlled, noisy, published physics, real-world engineering, and unbiased high-D suites, \emlkan{} leads all neural baselines on 10\%-noise and NASA Airfoil OOD, ranks first overall on 1\%-noise laws and 8D--10D non-EML cross-coupled tests, and maps its periodic and discontinuous tabular scope limits. Removing knot branching and \texttt{tanh} enables a fused CUDA kernel accelerating 1M-point training $19.9\times$ with $38.8\times$ lower VRAM than eager PyTorch, matching FP32 cuBLAS MLP speed.
+\end{citemize}
+
+\section{Related Work}
+\label{sec:related}
+
+We organize prior literature along three axes summarized in Table~\ref{tab:taxonomy}.
+
+\subsection{Discrete Symbolic Regression and Differentiable Circuits}
+
+Classical law discovery used genetic programming~\cite{koza1992genetic}, Pareto fronts~\cite{schmidt2009distilling}, and sparse ODE/PDE library regression~\cite{brunton2016discovering,rudy2017data}. Modern discrete engines accelerate search via Operon/PyOperon~\cite{burlacu2020operon}, PySR~\cite{cranmer2023pysr}, symmetry reduction~\cite{udrescu2020ai}, exhaustive search~\cite{bartlett2024exhaustive}, semantic or feature-impact GP~\cite{huang2024semantic,alhelali2024gp}, reinforcement learning~\cite{petersen2021deep}, transformers~\cite{kamienny2022end,biggio2021neural}, hybrid pipelines~\cite{landajuela2022unified}, and LLMs~\cite{shojaee2025llmsr}, evaluated under SRBench/SRBench++/LLM-SRBench~\cite{la2021contemporary,defranca2025srbench,shojaee2025llmsrbench}. In parallel, PINNs~\cite{raissi2019physics,karniadakis2021physics,wang2025interpretable}, theory-guided models~\cite{karpatne2017theory,willard2022integrating}, and neural ODEs~\cite{chen2018neural} embed continuous priors. Equation Learner (EQL)~\cite{martius2016extrapolation,sahoo2018learning,kim2021integration} places elementary operators inside feedforward networks, while Odrzywo\l{}ek~\cite{odrzywolek2026eml} showed $\operatorname{eml}(u,v)=\exp(u)-\ln(v)$ generates all elementary functions over $\mathbb{C}$ via complex logarithms and arbitrary depth. Yet discrete GP scales poorly to noisy aerodynamics and coupled 6D--10D manifolds, whereas EQL and raw EML suffer domain singularities and unbounded blowup.
+
+\subsection{Kolmogorov--Arnold Networks and Lipschitz Generalization}
+
+Inspired by Kolmogorov--Arnold superposition~\cite{kolmogorov1957representation,arnold1957functions} and spline networks~\cite{igelnik2003kolmogorov}, KANs~\cite{liu2024kan} replace fixed node activations such as SiLU~\cite{elfwing2018sigmoid} with univariate edge bases using RBFs~\cite{li2024fastkan,abueidda2025deepokan}, wavelets~\cite{bozorgasl2024wavkan}, Chebyshev polynomials~\cite{ss2024chebyshev}, or Pad\'e rationals~\cite{aghaei2024rkan}. Applications span remote sensing~\cite{seydi2025kan}, PDE solvers (KINN)~\cite{wang2025kinn}, KAN-ODEs~\cite{koenig2024kanodes}, meta-learning~\cite{zhao2025metakan}, transformers (KAT)~\cite{yang2025kat}, reinforcement learning~\cite{islam2026kolmogorov}, and surveys~\cite{somvanshi2024survey}. KAN~2.0~\cite{liu2025kan2} adds multiplicative nodes while LipKAN~\cite{li2025lipkan} constrains complexity via Lip-layer scaling and additive $L_{1.5}$ penalties. Benchmarks~\cite{shukla2024comprehensive,yu2024kan,kiyani2025optimizing} confirm that L-BFGS~\cite{liu1989lbfgs,nocedal2006numerical} markedly outperforms Adam on smooth scientific KANs. Yet three obstacles remain: localized bases collapse outside knot support while bloating compiled graphs, fixed additive Lipschitz penalties trade clean accuracy for noise resilience, and unbounded products forfeit global derivative bounds.
+
+\subsection{Verifiable Deployment and Research Gap}
+
+High-stakes scientific deployment favors auditable numerical graphs matching the trained model identically~\cite{rudin2019stop,lipton2018mythos,doshi2017rigorous}. Post-hoc symbolic snapping~\cite{liu2024kan,cranmer2020discovering} breaks exact equivalence via approximate library fits, while LipSDP~\cite{fazlyab2019lipsdp} targets dense MLPs rather than transcendental edge DAGs, and piecewise knot lookups hinder branchless GPU fusion. Table~\ref{tab:taxonomy} summarizes the open gap resolved here: unifying L-BFGS-trainable bounded EML--bilinear edges, closed-form Lipschitz certification with variance-adaptive conditioning, bit-exact float64 DAG compaction, and branchless GPU execution under one algebraic closure operator.
+
+\begin{table*}[t]
+\ieetbl{Structural Comparison of Representative Scientific Regression Paradigms Across Five Theoretical and Compilation Properties}{tab:taxonomy}{%
+\begin{tabularx}{\textwidth}{Y{2.46}C{0.58}C{0.66}C{0.72}C{0.66}C{0.92}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Paradigm / Representative Works} & \textbf{2nd-Order L-BFGS} & \textbf{Global Lip.\ Cert.} & \textbf{Bounded Mult.\ Coupling} & \textbf{Noise-Adaptive Reg.} & \textbf{Float64 DAG Lowering}\\
+\midrule
+Dense MLP (SiLU)~\cite{hornik1991approximation,elfwing2018sigmoid,fazlyab2019lipsdp} & Yes & SDP / Spec. & No (implicit) & No (fixed $L_2$) & Exact (verbose) \\
+Discrete GP (PyOperon / PySR)~\cite{burlacu2020operon,cranmer2023pysr,alhelali2024gp} & No & No & No & No & Short tree \\
+Differentiable EQL / Raw EML~\cite{martius2016extrapolation,odrzywolek2026eml} & Unstable & No & No (unbounded) & No & Exact / \texttt{NaN} \\
+Extrinsic KANs (Spline/RBF/Wav/Cheby/rKAN)~\cite{liu2024kan,li2024fastkan,bozorgasl2024wavkan,ss2024chebyshev,aghaei2024rkan} & Yes & Partial & No (additive) & No & Exact (grid bloat) \\
+LipKAN (Lip Layer + $L_{1.5}$)~\cite{li2025lipkan} & Yes & Norm bound & No (additive) & No (fixed $L_{1.5}$) & Exact (grid bloat) \\
+KAN~2.0 (Mult.\ B-Spline)~\cite{liu2025kan2} & Yes & No & No (unbounded) & No & Exact (grid bloat) \\
+\rowcolor{tblhi}\tstrut\textbf{Bounded Bilinear \emlkan{} (Ours)} & \textbf{Yes} & \textbf{Closed-Form} & \textbf{Yes ($\psi_\rho$)} & \textbf{Yes (Prop.~\ref{prop:lipcond})} & \textbf{Compact Pruned CSE}\\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Methodology and Theoretical Analysis}
+\label{sec:method}
+
+We formalize the scientific regression problem (notation summary in Supplementary Table~S-I) and detail the three coupled modules of Bounded Bilinear \emlkan{} (Fig.~\ref{fig:architecture}) together with their theoretical guarantees and scope boundaries.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure2_architecture.pdf}
+\caption{Three-module Bounded Bilinear \emlkan{} architecture unified by fifth-order $L_4$ closure. (a)~Module~1: $dw$ Layer-1 edges and $m=\lfloor w/2\rfloor$ saturated bilinear nodes $p_r = \psi_\rho(h_{2r-1})\psi_\rho(h_{2r})$. (b)~Module~2: decoupled $K$-component $E_\tau$, $\delta$-independent $L_{\beta,\delta}$, linear bypass $w_0 z$, and variance-adaptive conditioning yielding $L_{\mathrm{net}}$ (Theorem~\ref{thm:lipschitz}). (c)~Module~3: constant-folded float64 DAG lowering, OLS affine-absorbing CSE pruning, and single-scan differential verification.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Problem Formulation}
+
+Let $\mathcal{X} \subset \mathbb{R}^d$ denote a physical input domain and $\mathcal{Y} \subset \mathbb{R}$ a scalar target governed by an unknown smooth law $f^\star : \mathcal{X} \to \mathcal{Y}$. Given a dataset $\mathcal{D} = \{(\mathbf{x}_n, y_n)\}_{n=1}^N$ of noisy observations $y_n = f^\star(\mathbf{x}_n) + \varepsilon_n$ ($\mathbb{E}[\varepsilon_n]=0$, $\operatorname{Var}(\varepsilon_n)=\sigma^2$), we seek a continuous predictor $f_{\boldsymbol{\theta}} : \mathbb{R}^d \to \mathbb{R}$ and a deterministic compiler $\mathcal{E}$ emitting a compact assignment DAG $\mathcal{G}_{\boldsymbol{\theta}}$ satisfying three criteria: accurate recovery on both $\mathcal{X}$ and shifted OOD regimes $\mathcal{X}_{\mathrm{ood}} \supset \mathcal{X}$, global $C^\infty$ smoothness and Lipschitz continuity on $\mathbb{R}^d$ with a computable certificate $L_{\mathrm{net}}(\boldsymbol{\theta})$, and IEEE-754 float64~\cite{ieee754_2019} numerical isomorphism between $\mathcal{G}_{\boldsymbol{\theta}}$ and $f_{\boldsymbol{\theta}}$ within $10^{-9}$.
+
+Inputs and targets are standardized strictly from training statistics $(\boldsymbol{\mu}_x, \mathbf{s}_x, \mu_y, s_y)$ as $\widetilde{\mathbf{x}} = (\mathbf{x} - \boldsymbol{\mu}_x) \oslash \mathbf{s}_x$ and $\hat{y} = s_y \hat{y}_{\mathrm{norm}}(\widetilde{\mathbf{x}}) + \mu_y$, where $\oslash$ denotes elementwise division. Unconstrained differentiable symbolic networks fail under this objective because $\exp(u) - \ln(v)$ violates domain closure whenever $v \le 0$ or $u \gg 1$, and unbounded hidden products $h_{2r-1}h_{2r}$ possess linearly diverging Jacobians $\|\nabla (h_{2r-1}h_{2r})\|_2 \to \infty$ as $\|\widetilde{\mathbf{x}}\|_2 \to \infty$.
+
+\subsection{Module 1: Bounded Bilinear Operator-Edge Backbone}
+
+To preserve elementary exponential--logarithmic expressivity while enforcing global smoothness and bounded Jacobians, each univariate edge $\phi_{ij}^{(\ell)} : \mathbb{R} \to \mathbb{R}$ sums a linear residual bypass with $K$ decoupled saturated exponential and logarithmic branches (Fig.~\ref{fig:architecture}(b)):
+\begin{align}
+ \phi_{ij}^{(\ell)}(z) &= w_{0,ij}^{(\ell)} z + \sum_{k=1}^{K} \Bigl( w_{ijk}^{(e,\ell)} E_\tau(u_{ijk}) - w_{ijk}^{(l,\ell)} L_{\beta,\delta}(v_{ijk}) \Bigr), \label{eq:edge}\\
+ u_{ijk} &= a_{ijk}^{(\ell)} z + b_{ijk}^{(\ell)}, \qquad v_{ijk} = c_{ijk}^{(\ell)} z + d_{ijk}^{(\ell)}, \label{eq:affine}
+\end{align}
+where the \emph{fifth-order $L_4$ saturated exponential} $E_\tau$ and \emph{sharp softplus-logarithm} $L_{\beta,\delta}$ are defined by
+\begin{align}
+ E_\tau(u) &= \exp\!\bigl(\psi_\tau(u)\bigr), \qquad \psi_\tau(u) = \frac{u}{\bigl(1 + (u/\tau)^4\bigr)^{1/4}}, \label{eq:bounded_exp}\\
+ L_{\beta,\delta}(v) &= \log\!\left(\frac{\operatorname{softplus}(\beta v)}{\beta} + \delta\right), \label{eq:bounded_log}
+\end{align}
+with $\operatorname{softplus}(s) = \log(1 + e^s)$~\cite{dugas2000incorporating} and fixed global constants $(K,\tau,\beta,\rho,\delta) = (2, 2.6, 4.0, 2.8, 10^{-5})$. Three design choices govern \eqref{eq:edge}--\eqref{eq:bounded_log}. First, decoupling amplitudes $w^{(e)}$ and $w^{(l)}$ enables Layer~1 to emit pure logarithmic coordinates $\log(c x_i + d)$ and Layer~2 to synthesize power-law products $\exp(\sum p_i \log x_i)$ without fragile cancellation. Second, the scalar fifth-order $L_4$ algebraic saturation map $\psi_\tau(u)$ removes every \texttt{tanh} transcendental call from compiled code while raising local Taylor agreement with the identity from third order ($\mathcal{O}(u^3/\tau^2)$ for $\tau\tanh(u/\tau)$) to fifth order ($\mathcal{O}(u^5/\tau^4)$), cutting local distortion by $9\times$ at $|u|=1$ and $36\times$ at $|u|=0.5$ (retaining linearity farther from the origin before saturating, which trades milder far-field damping against higher in-domain fidelity relative to \texttt{tanh}, quantified in Section~\ref{sec:experiments}-E). Third, omitting the $+1$ shift inside legacy $\log(1+\operatorname{softplus}(v))$ and sharpening by $\beta=4.0$ recovers exact $\log(v)$ on $v>0$ up to $\mathcal{O}(\beta^{-1}e^{-\beta v}+\delta)$.
+
+To represent multivariate products without KAN~2.0's unbounded Jacobian blowup, we apply the same scalar saturation $\psi_\rho$ to pairwise hidden channels with zero Layer-1 parameter overhead (Fig.~\ref{fig:architecture}(a)):
+\begin{align}
+ h_j^{(1)} &= b_j^{(1)} + \sum_{i=1}^d \phi_{ij}^{(1)}(\widetilde{x}_i), \qquad j = 1,\dots,w, \label{eq:layer1}\\
+ p_r &= \psi_\rho\!\bigl(h_{2r-1}^{(1)}\bigr)\cdot \psi_\rho\!\bigl(h_{2r}^{(1)}\bigr), \qquad r = 1,\dots,m=\lfloor w/2\rfloor, \label{eq:bilinear}\\
+ \hat{y}_{\mathrm{norm}} &= b_1^{(2)} + \sum_{q=1}^{w+m} \phi_{q1}^{(2)}\!\bigl(\widetilde{h}_q^{(1)}\bigr), \quad \widetilde{\mathbf{h}}^{(1)} = \bigl[(\mathbf{h}^{(1)})^\top,\, \mathbf{p}^\top\bigr]^\top. \label{eq:layer2}
+\end{align}
+Inside the calibrated region ($|h|\ll\rho$), expanding $\psi_\rho$ gives $p_r = h_{2r-1}^{(1)}h_{2r}^{(1)} + \mathcal{O}(\|\mathbf{h}^{(1)}\|^6/\rho^4)$ (relative error $\mathcal{O}(\|\mathbf{h}^{(1)}\|^4/\rho^4)$), whereas globally $\psi_\rho$ caps $|p_r| < \rho^2$. Four formal results follow directly.
+
+\begin{theorem}[Global $C^\infty$ Closure and Fifth-Order Local Exactness]
+\label{thm:boundedness}
+For any finite parameter vector $\boldsymbol{\theta}$, every operator in \eqref{eq:edge}--\eqref{eq:layer2} is globally $C^\infty$ and finite on $\mathbb{R}^d$, obeying $E_\tau(u) \in (e^{-\tau}, e^\tau)$, $L_{\beta,\delta}(v) \in (\log\delta, \infty)$, and $p_r \in (-\rho^2, \rho^2)$. Moreover, $\psi_\tau(u) = u - \frac{1}{4}\tau^{-4}u^5 + \mathcal{O}(u^9)$ matches the identity to fifth order at the origin, and $L_{\beta,\delta}(v) = \log(v + \delta + \beta^{-1}e^{-\beta v} + \mathcal{O}(e^{-2\beta v}))$ converges exponentially to $\log(v+\delta)$ for $v>0$.
+\end{theorem}
+
+\begin{IEEEproof}
+Because $1+(u/\tau)^4 \ge 1$ everywhere on $\mathbb{R}$, $(1+(u/\tau)^4)^{-1/4}$ is strictly positive and $C^\infty$, and $|u|/\tau < (1+(u/\tau)^4)^{1/4}$ implies $|\psi_\tau(u)| < \tau$, hence $e^{-\tau} < E_\tau(u) < e^\tau$ and $|p_r| < \rho^2$. Expanding $(1+s)^{-1/4} = 1 - \frac{1}{4}s + \mathcal{O}(s^2)$ at $s=(u/\tau)^4$ establishes fifth-order local exactness. Since $\operatorname{softplus}(\beta v) = \log(1+e^{\beta v}) > 0$ globally, $\beta^{-1}\operatorname{softplus}(\beta v)+\delta > \delta > 0$, making $L_{\beta,\delta} \in C^\infty(\mathbb{R})$ with $\beta^{-1}\log(1+e^{\beta v}) = v + \beta^{-1}\log(1+e^{-\beta v})$ for $v>0$. Finite sums and compositions preserve $C^\infty(\mathbb{R}^d)$.
+\end{IEEEproof}
+
+\begin{corollary}[Uniform Approximation of Positive-Domain Real EML--Bilinear Circuits on Compacta]
+\label{cor:expressivity}
+Let $f : \mathcal{K} \to \mathbb{R}$ be any function on a compact domain $\mathcal{K} \subset \mathbb{R}^d$ realized by a two-layer real-valued EML--bilinear circuit whose intermediate exponential arguments satisfy $|u| \le U < \infty$, logarithmic arguments satisfy $v \ge \eta > 0$, and multiplicative factors satisfy $|h| \le H < \infty$ on $\mathcal{K}$. Then the corresponding Bounded Bilinear \emlkan{} parameterization converges uniformly to $f$ on $\mathcal{K}$ as $\tau, \rho, \beta \to \infty$ and $\delta \to 0^+$.
+\end{corollary}
+
+\begin{IEEEproof}
+On $[-U, U]$, $|\psi_\tau(u) - u| \le \frac{1}{4}U^5\tau^{-4} \to 0$ uniformly as $\tau \to \infty$, so $E_\tau(u) \to \exp(u)$ uniformly by continuity of $\exp$ on $[-U, U]$. Identically, $\psi_\rho(h_1)\psi_\rho(h_2) \to h_1 h_2$ uniformly on $[-H, H]^2$ as $\rho \to \infty$. On $[\eta, V]$, $0 < \beta^{-1}\log(1+e^{-\beta v}) + \delta \le \beta^{-1}e^{-\beta \eta} + \delta \to 0$ uniformly as $\beta \to \infty$ and $\delta \to 0^+$, so $L_{\beta,\delta}(v) \to \log(v)$ uniformly. Because finite compositions of uniformly converging continuous maps on compact images converge uniformly, the network converges uniformly to $f$ on $\mathcal{K}$.
+\end{IEEEproof}
+
+\textbf{Scope Remark (o-Minimality):} Real positive-domain EML--bilinear circuits belong to the o-minimal structure $\mathbb{R}_{\exp}$~\cite{wilkie1996model}. Corollary~\ref{cor:expressivity} thus covers real positive-domain exponential, logarithmic, power, rational, and bilinear laws on compacta, whereas complex elementary completeness in Odrzywo\l{}ek~\cite{odrzywolek2026eml} relies on complex logarithms ($\ln(-1)=i\pi$) and arbitrary depth for periodic waves ($\sin,\cos$). Consistent with $\mathbb{R}_{\exp}$, real \emlkan{} is unsuited to multi-period oscillatory laws without a sinusoidal branch (confirmed in Section~\ref{sec:experiments}).
+
+\begin{theorem}[Tight $\delta$-Independent Global Edge Derivative Bounds]
+\label{thm:gradients}
+For all $(u, v) \in \mathbb{R}^2$ and any $\tau, \beta, \delta > 0$, the saturated branch derivatives obey
+\begin{align}
+ 0 < E'_\tau(u) &\le M_E(\tau) < e^\tau, \label{eq:exp_deriv_bound}\\
+ 0 < L'_{\beta,\delta}(v) &< \beta, \label{eq:log_deriv_bound}
+\end{align}
+where $M_E(\tau) = \sup_{u\in\mathbb{R}} E_\tau(u)(1+(u/\tau)^4)^{-5/4}$ and the logarithmic slope bound $\beta$ is strictly independent of $\delta$. Consequently, every edge satisfies $|(\phi_{ij}^{(\ell)})'(z)| \le G_{ji}^{(\ell)}$ on $\mathbb{R}$, with
+\begin{equation}
+ G_{ji}^{(\ell)} = \bigl|w_{0,ij}^{(\ell)}\bigr| + \sum_{k=1}^{K} \Bigl( M_E(\tau)\,\bigl|w_{ijk}^{(e,\ell)} a_{ijk}^{(\ell)}\bigr| + \beta\,\bigl|w_{ijk}^{(l,\ell)} c_{ijk}^{(\ell)}\bigr| \Bigr). \label{eq:edge_grad_bound}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Differentiating $\psi_\tau$ gives $\psi'_\tau(u) = (1+(u/\tau)^4)^{-5/4}$, which lies in $(0,1]$, so $E'_\tau(u) = E_\tau(u)\psi'_\tau(u)$ is strictly positive and bounded above by $M_E(\tau) < e^\tau$. For \eqref{eq:log_deriv_bound}, let $s = \beta v$ and define $f(s) = \ln(1+e^s) - \sigma(s)$ with the logistic sigmoid $\sigma(s) = e^s/(1+e^s)$. Because $\lim_{s\to-\infty}f(s)=0$ and $f'(s) = \sigma(s)^2 > 0$, we have $\ln(1+e^s) > \sigma(s)$ everywhere on $\mathbb{R}$. Differentiating \eqref{eq:bounded_log} yields
+\begin{equation}
+ 0 < L'_{\beta,\delta}(v) = \frac{\sigma(\beta v)}{\beta^{-1}\ln(1+e^{\beta v}) + \delta} < \frac{\sigma(\beta v)}{\beta^{-1}\sigma(\beta v)} = \beta. \label{eq:log_proof}
+\end{equation}
+Applying the chain rule and triangle inequality to \eqref{eq:edge} gives \eqref{eq:edge_grad_bound}.
+\end{IEEEproof}
+
+Unlike smoothed absolute logarithms $\log(|v|+\delta)$ whose slope spikes to $1/\delta = 10^5$, \eqref{eq:log_proof} caps the logarithmic slope at $\beta = 4.0$ for arbitrarily sharp $\delta = 10^{-5}$. At $\tau = 2.6$, solving $E'_{2.6}(u)$ numerically yields the exact global supremum $M_E(2.6) = 4.3966$ (attained at $u^\star \approx 2.0359$), tightening the naive $e^{2.6}=13.4637$ envelope by $3.06\times$.
+
+\begin{theorem}[Closed-Form Global Network Lipschitz Certificate]
+\label{thm:lipschitz}
+Let $\mathbf{G}^{(1)} \in \mathbb{R}_{\ge 0}^{w\times d}$ and $\mathbf{G}^{(2)} \in \mathbb{R}_{\ge 0}^{1\times(w+m)}$ be the nonnegative edge-sensitivity matrices defined entrywise by \eqref{eq:edge_grad_bound}, and define the bilinear propagation matrix
+\begin{equation}
+ \mathbf{B}_\rho = \begin{bmatrix} \mathbf{I}_w \\ \rho\, \mathbf{P}_{\mathrm{pair}} \end{bmatrix} \in \mathbb{R}_{\ge 0}^{(w+m)\times w}, \label{eq:brho}
+\end{equation}
+where row $r$ of $\mathbf{P}_{\mathrm{pair}} \in \{0,1\}^{m\times w}$ has ones in columns $2r-1$ and $2r$ and zeros elsewhere. Then $\hat{y}_{\mathrm{norm}}$ is globally Lipschitz on $\mathbb{R}^d$ with certificate
+\begin{equation}
+ \sup_{\widetilde{\mathbf{x}}\in\mathbb{R}^d} \bigl\|\nabla_{\widetilde{\mathbf{x}}} \hat{y}_{\mathrm{norm}}(\widetilde{\mathbf{x}})\bigr\|_2 \le L_{\mathrm{net}}(\boldsymbol{\theta}) = \bigl\|\mathbf{G}^{(2)} \mathbf{B}_\rho \mathbf{G}^{(1)}\bigr\|_2 < \infty, \label{eq:net_lip}
+\end{equation}
+and the physical predictor obeys $|f_{\boldsymbol{\theta}}(\mathbf{x}+\boldsymbol{\xi}) - f_{\boldsymbol{\theta}}(\mathbf{x})| \le s_y \|\mathbf{G}^{(2)} \mathbf{B}_\rho \mathbf{G}^{(1)}\operatorname{diag}(\mathbf{s}_x^{-1})\|_2 \|\boldsymbol{\xi}\|_2$ for all $\mathbf{x},\boldsymbol{\xi}\in\mathbb{R}^d$.
+\end{theorem}
+
+\begin{IEEEproof}
+Write $\Phi_{\mathrm{bi}}(\mathbf{h}) = [\mathbf{h}^\top, p_1,\dots,p_m]^\top$. Because $|\psi_\rho(u)| < \rho$ and $|\psi'_\rho(u)| \le 1$ on $\mathbb{R}$, both partial derivatives of each bilinear node $p_r = \psi_\rho(h_{2r-1})\psi_\rho(h_{2r})$ satisfy $|\partial p_r/\partial h_{2r-1}| < \rho$ and $|\partial p_r/\partial h_{2r}| < \rho$. The entrywise Jacobian therefore obeys $|\mathbf{J}_{\Phi_{\mathrm{bi}}}(\mathbf{h})| \le \mathbf{B}_\rho$. Composing the layer bounds $|\mathbf{J}_{\Phi^{(1)}}| \le \mathbf{G}^{(1)}$ and $|\mathbf{J}_{\Phi^{(2)}}| \le \mathbf{G}^{(2)}$ via the chain rule yields the componentwise gradient bound
+\begin{equation}
+ \bigl|\nabla_{\widetilde{\mathbf{x}}}\hat{y}_{\mathrm{norm}}(\widetilde{\mathbf{x}})^\top\bigr| \le \mathbf{G}^{(2)}\mathbf{B}_\rho \mathbf{G}^{(1)}. \label{eq:chain_bound}
+\end{equation}
+Monotonicity of the Euclidean norm on nonnegative vectors~\cite{horn2012matrix} implies \eqref{eq:net_lip}, and rescaling by $s_y$ and $\operatorname{diag}(\mathbf{s}_x^{-1})$ completes the proof.
+\end{IEEEproof}
+
+\subsection{Module 2: Variance-Adaptive Multiplicative Lipschitz Conditioning}
+
+Fixed additive penalties $\mathcal{L}_{\mathrm{MSE}} + \lambda \mathcal{R}$ (such as $L_2$ weight decay or LipKAN's additive $L_{1.5}$ penalty~\cite{li2025lipkan}) face an unavoidable bias--variance trade-off: a penalty large enough to damp 5\%--10\% sensor noise imposes a severe bias floor on noise-free manifolds, whereas a tiny $\lambda$ offers negligible noise protection. Guided directly by the edge-sensitivity products $|w^{(e)}a|$ and $|w^{(l)}c|$ in Theorem~\ref{thm:gradients}, we define
+\begin{align}
+ \mathcal{R}_{\mathrm{Lip}}(\boldsymbol{\theta}) &= \sum_{\ell=1}^2 \Bigl[ \operatorname{mean}\!\bigl((\mathbf{w}^{(e,\ell)} \odot \mathbf{a}^{(\ell)})^2\bigr) \nonumber\\
+ &\quad + \operatorname{mean}\!\bigl((\mathbf{w}^{(l,\ell)} \odot \mathbf{c}^{(\ell)})^2\bigr) \nonumber\\
+ &\quad + 0.25\operatorname{mean}\!\bigl((\mathbf{w}^{(e,\ell)})^2 + (\mathbf{w}^{(l,\ell)})^2\bigr) \nonumber\\
+ &\quad + 0.05\operatorname{mean}\!\bigl((\mathbf{a}^{(\ell)})^2 + (\mathbf{c}^{(\ell)})^2\bigr) \Bigr], \label{eq:rlip}
+\end{align}
+where $\odot$ denotes the Hadamard product, and minimize the smooth multiplicative objective with one universal constant $\lambda_{\mathrm{Lip}} = 0.02$:
+\begin{equation}
+ \mathcal{L}(\boldsymbol{\theta}) = \mathcal{L}_{\mathrm{MSE}}(\boldsymbol{\theta})\cdot\bigl(1 + \lambda_{\mathrm{Lip}}\mathcal{R}_{\mathrm{Lip}}(\boldsymbol{\theta})\bigr). \label{eq:loss}
+\end{equation}
+
+\begin{proposition}[Empirical-Bayes Variance-Scaling Law]
+\label{prop:lipcond}
+Every stationary point $\boldsymbol{\theta}^\star$ of \eqref{eq:loss} with $\mathcal{L}_{\mathrm{MSE}}(\boldsymbol{\theta}^\star) > 0$ satisfies
+\begin{equation}
+ \nabla_{\boldsymbol{\theta}} \mathcal{L}_{\mathrm{MSE}}(\boldsymbol{\theta}^\star) + \lambda_{\mathrm{eff}}(\boldsymbol{\theta}^\star)\,\nabla_{\boldsymbol{\theta}} \mathcal{R}_{\mathrm{Lip}}(\boldsymbol{\theta}^\star) = \mathbf{0}, \label{eq:stat_cond}
+\end{equation}
+with effective damping weight $\lambda_{\mathrm{eff}}(\boldsymbol{\theta}^\star) = \frac{\lambda_{\mathrm{Lip}}\mathcal{L}_{\mathrm{MSE}}(\boldsymbol{\theta}^\star)}{1 + \lambda_{\mathrm{Lip}}\mathcal{R}_{\mathrm{Lip}}(\boldsymbol{\theta}^\star)}$.
+\end{proposition}
+
+\begin{IEEEproof}
+Differentiating \eqref{eq:loss} via the product rule yields $(1+\lambda_{\mathrm{Lip}}\mathcal{R}_{\mathrm{Lip}})\nabla_{\boldsymbol{\theta}}\mathcal{L}_{\mathrm{MSE}} + \lambda_{\mathrm{Lip}}\mathcal{L}_{\mathrm{MSE}}\nabla_{\boldsymbol{\theta}}\mathcal{R}_{\mathrm{Lip}} = \mathbf{0}$. Dividing by $1+\lambda_{\mathrm{Lip}}\mathcal{R}_{\mathrm{Lip}} > 0$ produces \eqref{eq:stat_cond}.
+\end{IEEEproof}
+
+Proposition~\ref{prop:lipcond} adapts damping without noise-level tuning: on exact data ($\mathcal{L}_{\mathrm{MSE}} \to 10^{-8}$), $\lambda_{\mathrm{eff}} \to 10^{-10}$ vanishes without bias, whereas under variance $\sigma^2$ ($\mathcal{L}_{\mathrm{MSE}} \approx \sigma^2$), $\lambda_{\mathrm{eff}} \propto \sigma^2$ follows empirical-Bayes ridge scaling~\cite{mackay1992bayesian}. Here $\mathcal{R}_{\mathrm{Lip}}$ penalizes only nonlinear branch sensitivities while leaving $w_0$ and offsets $(b, d)$ unpenalized by $\mathcal{R}_{\mathrm{Lip}}$ so linear trends are preserved under noise (Theorem~\ref{thm:gradients} still includes $|w_0|$ in \eqref{eq:edge_grad_bound}, and $w_0$ retains $10^{-4}$ AdamW decay). Following variance-preserving KAN initialization~\cite{yang2025kat}, we set $w_0 \sim \mathcal{N}(0,(0.5/\sqrt{n_{\mathrm{in}}})^2)$ and $w^{(e)},w^{(l)} \sim \mathcal{N}(0,(0.18/\sqrt{n_{\mathrm{in}}K})^2)$ with $a \in [-0.60,0.60]$, $c \in [0.50,1.05]$, and $d \in [1.10,2.00]$, then train via one shared two-stage schedule~\cite{kiyani2025optimizing}: 300 cosine-annealed AdamW steps~\cite{loshchilov2019decoupled} plus 150 strong-Wolfe L-BFGS steps~\cite{liu1989lbfgs,nocedal2006numerical} with validation rollback.
+
+\subsection{Module 3: Affine-Absorbing DAG Compiler and Differential Equivalence Check}
+
+Post-hoc symbolic snapping replaces trained edges with approximate library matches that break exact checkpoint equivalence. Instead, our compiler $\mathcal{E}$ lowers $(A,\boldsymbol{\theta})$ deterministically from PyTorch~\cite{paszke2019pytorch} into a topologically sorted SymPy CSE~\cite{aho2006compilers,meurer2017sympy} assignment DAG $\mathcal{G}_{A,\boldsymbol{\theta}}$ in two certified tiers (Fig.~\ref{fig:architecture}(c), Algorithm~\ref{alg:emlkan}).
+
+In \emph{Tier~1 (Constant-Folded Isomorphic Lowering)}, input standardization $(x_i - \mu_{x,i})/s_{x,i}$ is algebraically folded into Layer-1 affine parameters and target rescaling $(s_y, \mu_y)$ is folded into Layer~2 using 17-digit IEEE-754 float64 literals~\cite{ieee754_2019,aho2006compilers}. Because $\psi_\tau$ and $\psi_\rho$ rely solely on algebraic roots and $\operatorname{softplus}(s)$ maps to overflow-safe $\operatorname{logaddexp}(0, s)$ (matched with PyTorch \texttt{threshold=40.0} so $e^{-40} < 10^{-17}$), the compiled DAG contains zero \texttt{tanh} calls and zero piecewise knot branches---the same branchless algebraic structure that enables direct GPU Special Function Unit (SFU) kernel fusion in Section~\ref{sec:experiments}-E. Numerical equivalence is verified on probe batch $\mathbf{X} \in \mathbb{R}^{n\times d}$ via
+\begin{align}
+ E_\infty(\mathbf{X}) &= \max_{1 \le r \le n}\bigl|f_{A,\boldsymbol{\theta}}(\mathbf{x}_r) - \mathcal{G}_{A,\boldsymbol{\theta}}(\mathbf{x}_r)\bigr| \nonumber\\
+ &\le 10^{-9}\max\!\bigl(1,\; \max_{1\le r\le n} |f_{A,\boldsymbol{\theta}}(\mathbf{x}_r)|\bigr). \label{eq:iso}
+\end{align}
+
+In \emph{Tier~2 (Leak-Free Affine-Absorbing Certified Pruning)}, naively deleting a weakly curved exponential or logarithmic branch injects a constant and linear slope residual. Before pruning any branch $g_{ijk}(z_i)$, the compiler fits its exact 1D OLS line $c_0 + c_1 z_i$ on $\mathbf{X}_{\mathrm{train}}$, ranks branches by nonlinear residual standard deviation $\operatorname{std}(g_{ijk}(z_i) - c_0 - c_1 z_i)$, and absorbs $(c_0, c_1)$ directly into the existing node bias $b_j$ and linear bypass $w_{0,ij}$ at \emph{zero extra CSE token cost}. Candidate removals and 25 masked L-BFGS polish steps are accepted strictly under validation tolerance ($\le 0.5\,\epsilon_{\mathrm{prune}}$) with zero test leakage, then certified on held-out test data.
+
+\begin{proposition}[Complexity, Folding Invariance, and Differential Trace Localization]
+\label{prop:complexity}
+For a two-layer Bounded Bilinear \emlkan{} with input dimension $d$, hidden width $w$, and $K$ components, three properties hold. First, parameter count is $(6K+1)(dw + w + \lfloor w/2\rfloor) + w + 1 = \mathcal{O}(Kdw)$ and per-sample inference requires $\mathcal{O}(Kdw)$ elementary operations (versus $\mathcal{O}((G+k)dw)$ for B-spline/LipKAN/KAN~2.0 and $\mathcal{O}(Gdw)$ for \rbfkan{}). Second, folding standardization into Layer~1 and absorbing pruned branch OLS lines into $(b_j, w_{0,ij})$ preserves exact arithmetic identity while adding zero symbolic tokens. Third, during deployment regression testing of a serialized target graph $\widetilde{\mathcal{G}}$ against the PyTorch-verified reference DAG $\mathcal{G}=[s_1,\dots,s_M]$, any single-statement serialization corruption $\widetilde{s}_{k^\star} \neq s_{k^\star}$ detectable above $\epsilon_{\mathrm{aud}}$ on probe batch $\mathbf{X}$ is localized at its exact topological index $k^\star$ in at most $M = \mathcal{O}(Kdw)$ statement evaluations.
+\end{proposition}
+
+\begin{IEEEproof}
+Layer~1 contains $dw$ edges and Layer~2 contains $w + \lfloor w/2\rfloor$ edges, each with $6K+1$ parameters and $\mathcal{O}(K)$ operations, plus $w+1$ biases and $\lfloor w/2\rfloor$ bilinear products. Absorbing $(c_0, c_1)$ updates only scalar literals inside existing terms of \eqref{eq:edge}, proving zero-token folding invariance. Because $\mathcal{G}$ and $\widetilde{\mathcal{G}}$ are topologically ordered and identical prior to $k^\star$, the earliest index violating $\max_r |v_{k,r} - \widetilde{v}_{k,r}| > \epsilon_{\mathrm{aud}}$ is necessarily $k^\star$, found in at most $M$ evaluations.
+\end{IEEEproof}
+
+\begin{algorithm*}[t]
+\caption{Bounded Bilinear \emlkan{} Forward Pass, Affine-Absorbing DAG Compilation, and Differential Trace Check}
+\label{alg:emlkan}
+{\color{black}\fontsize{7.5}{8.8}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}r@{\hspace{4pt}}X@{}}
+\toprule
+\multicolumn{2}{@{}p{\textwidth}@{}}{\raggedright\textbf{Input:} Checkpoint $(A,\boldsymbol{\theta})$, stats $(\boldsymbol{\mu}_x,\mathbf{s}_x,\mu_y,s_y)$, splits $(\mathbf{X}_{\mathrm{train}},\mathbf{X}_{\mathrm{val}})$, probe $\mathbf{X}\in\mathbb{R}^{n\times d}$, $(K,\tau,\beta,\rho,\delta)=(2,2.6,4.0,2.8,10^{-5})$, $\epsilon_{\mathrm{aud}}=10^{-9}$, $\epsilon_{\mathrm{prune}}$.}\\
+\multicolumn{2}{@{}p{\textwidth}@{}}{\raggedright\textbf{Output:} Reference DAG $\mathcal{G}_{A,\boldsymbol{\theta}}$, pruned DAG $\mathcal{G}^{\mathrm{pr}}_{A,\boldsymbol{\theta}}$, global Lipschitz bound $L_{\mathrm{net}}$, and differential verification report for $\widetilde{\mathcal{G}}$.}\\
+\midrule
+ & $\triangleright$ \textbf{Phase 1 (Module 1): Bounded Bilinear Forward Pass \& Closed-Form Theorem~\ref{thm:lipschitz} Certificate} \\
+1: & $\widetilde{\mathbf{x}} \leftarrow (\mathbf{x}-\boldsymbol{\mu}_x)\oslash \mathbf{s}_x$; \\
+2: & Compute hidden vector $\mathbf{h}^{(1)} \in \mathbb{R}^w$ via \eqref{eq:edge} and \eqref{eq:layer1}, and bounded bilinear vector $\mathbf{p} \in \mathbb{R}^m$ via $p_r \leftarrow \psi_\rho(h_{2r-1}^{(1)})\psi_\rho(h_{2r}^{(1)})$; \\
+3: & Form $\widetilde{\mathbf{h}}^{(1)} \leftarrow [(\mathbf{h}^{(1)})^\top, \mathbf{p}^\top]^\top$ and evaluate $\hat{y} \leftarrow s_y\bigl(b_1^{(2)} + \sum_{q=1}^{w+m}\phi_{q1}^{(2)}(\widetilde{h}_q^{(1)})\bigr)+\mu_y$; \\
+4: & Assemble $\mathbf{G}^{(1)}, \mathbf{G}^{(2)}$ via \eqref{eq:edge_grad_bound} with $M_E(2.6)=4.3966$ and certify $L_{\mathrm{net}} \leftarrow \|\mathbf{G}^{(2)}\mathbf{B}_\rho \mathbf{G}^{(1)}\|_2$; \\
+ & $\triangleright$ \textbf{Phase 2 (Module 3): Constant-Folded Float64 Lowering \& Leak-Free Affine-Absorbing Pruning} \\
+5: & Fold $(\boldsymbol{\mu}_x,\mathbf{s}_x)$ into Layer~1 and $(s_y,\mu_y)$ into Layer~2 as 17-digit float64 literals, lower to zero-\texttt{tanh} CSE DAG $\mathcal{G}_{A,\boldsymbol{\theta}}$, and assert \eqref{eq:iso}; \\
+6: & \textbf{for} each nonlinear branch $b = (e/l,k,i,j)$ \textbf{do} fit 1D OLS line $(c_0,c_1)$ on $\mathbf{X}_{\mathrm{train}}$ and compute residual $\sigma_{\mathrm{res}}(b)$; \textbf{end for}; \\
+7: & Sort active branches in ascending order of $\sigma_{\mathrm{res}}(b)$ into list $\mathcal{B}$; \\
+8: & \textbf{for} each branch $b \in \mathcal{B}$ \textbf{do} tentatively mask $b$, absorb $(c_0,c_1)$ into $(b_j,w_{0,ij})$, and accept \textbf{if} $\mathrm{NMSE}_{\mathrm{val}} \le 0.5\,\epsilon_{\mathrm{prune}}$ \textbf{else} revert; \textbf{end for}; \\
+9: & Execute 25 masked L-BFGS polish steps (accepted strictly on $\mathbf{X}_{\mathrm{val}}$) and lower via SymPy CSE to obtain $\mathcal{G}^{\mathrm{pr}}_{A,\boldsymbol{\theta}}$; \\
+ & $\triangleright$ \textbf{Phase 3 (Module 3): Deployment Differential Trace Verification ($\widetilde{\mathcal{G}}$ vs.\ Reference $\mathcal{G}$)} \\
+10: & \textbf{for} $k = 1,\dots,M$ \textbf{do} evaluate $\mathbf{v}_k \leftarrow \mathrm{Eval}(s_k;\mathbf{X})$ and $\widetilde{\mathbf{v}}_k \leftarrow \mathrm{Eval}(\widetilde{s}_k;\mathbf{X})$; \textbf{if} $\max_r|v_{k,r}-\widetilde{v}_{k,r}| > \epsilon_{\mathrm{aud}}$ \textbf{then} flag $k$, re-emit $s_k$, \textbf{break}; \textbf{end if}; \textbf{end for}; \\
+11: & \textbf{return} $\mathcal{G}_{A,\boldsymbol{\theta}}$, $\mathcal{G}^{\mathrm{pr}}_{A,\boldsymbol{\theta}}$, $L_{\mathrm{net}}$, and verification report; \\
+\bottomrule
+\end{tabularx}}
+\end{algorithm*}
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+
+We evaluate Bounded Bilinear \emlkan{} across 9,364 deterministic IEEE-754 float64 runs spanning eleven architectures and 52 benchmarks alongside RTX~3090 profiling.
+
+\subsection{Experimental Protocol, Eleven Baselines, and Compute Footprint}
+
+Our benchmark suite spans five tiers. (1)~Fourteen controlled analytical laws across five functional families (Supplementary Appendix~A) use 1,200/800/1,000 train/val/test samples on $[0.15,2.0]^d$ plus 1,000 OOD samples on $[0.05,3.0]^d$, evaluated clean, under 1\%/5\%/10\% Gaussian sensor noise on train/val targets, and via 5-fold CV. (2)~Twenty-four published physics laws ($d\in\{2,3,4\}$) from Feynman-PMLB (commit \texttt{7c1f4bd}~\cite{olson2017pmlb,pmlb2026feynman}) and SRSD-hard~\cite{matsubara2024rethinking} use 8,000/1,000/1,000 splits across 3 seeds. (3)~Four real-world UCI engineering datasets---NASA Airfoil ($d=5, N=1{,}503$)~\cite{brooks1989airfoil}, Delft Yacht ($d=6, N=308$)~\cite{gerritsma1981yacht}, CCPP ($d=4, N=9{,}568$)~\cite{tufekci2014ccpp}, and Building Thermal Energy ($d=8, N=768$)~\cite{tsanas2012energy}---use 5-fold CV and extreme-regime OOD splits holding out the top 15\% ($\ge q_{85}$) of each primary driver. (4)~Coupled 2D--10D EML transport laws are tested clean and at 5\% noise. (5)~Five non-EML-native high-D benchmarks comprise Friedman-1~\cite{friedman1991multivariate} at $d\in\{5,10\}$ (five distractors at $d=10$, $[0,1]^d$ vs.\ $[-0.1,1.1]^d$) and an opposite-index rational--polynomial system at $d\in\{6,8,10\}$. Error is measured by normalized mean squared error (NMSE):
+\begin{equation}
+ \mathrm{NMSE}(\mathbf{y}, \hat{\mathbf{y}}) = \frac{\sum_{n=1}^{N} (\hat{y}_n - y_n)^2}{\sum_{n=1}^{N} (y_n - \bar{y})^2} = 1 - R^2. \label{eq:nmse}
+\end{equation}
+
+Following parameter-fair KAN protocols~\cite{yu2024kan,kiyani2025optimizing}, all ten neural baselines share identical splits, validation selection, and one float64 schedule: 300 cosine AdamW steps (lr $3\times 10^{-3}$, decay $10^{-4}$, clip $1.0$) plus 150 strong-Wolfe L-BFGS steps~\cite{liu1989lbfgs,nocedal2006numerical} (100 steps on 2,048-point subsets when $N>2{,}000$). The neural lineup comprises a two-hidden-layer SiLU MLP ($w\in\{4,8,16\}$ controlled / $\{16,32\}$ real-world)~\cite{elfwing2018sigmoid}, cubic BSpline-KAN ($G=8,k=3$)~\cite{liu2024kan}, KAN~2.0 ($m=\lfloor w/2\rfloor$ unbounded products)~\cite{liu2025kan2}, LipKAN (Lip-layer scaling + additive $L_{1.5}$, $\lambda_{1.5}=10^{-4}$)~\cite{li2025lipkan}, degree-8 Cheby-KAN~\cite{ss2024chebyshev}, 16-center \rbfkan{}~\cite{li2024fastkan}, 4-wavelet Wav-KAN~\cite{bozorgasl2024wavkan}, Pad\'e $[4/4]$ rKAN~\cite{aghaei2024rkan}, EQL ($[\mathrm{id},\sin,\cos,\times]$)~\cite{martius2016extrapolation}, and Bounded Bilinear \emlkan{} with fixed $(K,\tau,\beta,\rho,\delta,\lambda_{\mathrm{Lip}})=(2,2.6,4.0,2.8,10^{-5},0.02)$. As eleventh baseline, PyOperon~0.6.1~\cite{burlacu2020operon} (SRBench++ leading C++ GP~\cite{defranca2025srbench}, operators $\{+,-,\times,\div,\exp,\log,\sin,\cos,\sqrt{\cdot},(\cdot)^2\}$, pop.\ 400, Levenberg--Marquardt tuning, Pareto validation) reports tree length and strict recovery ($\mathrm{NMSE}_{\mathrm{test}}\le 10^{-7}$, $\mathrm{NMSE}_{\mathrm{ood}}\le 10^{-4}$). All float64 runs used an AMD Ryzen~7 5700X (64~GB RAM, Python~3.12, PyTorch~2.12.1, SymPy~1.14.0). At $d=1,w=4$, \emlkan{} uses 135 parameters (1.05~KB) and 510 FLOPs/sample---$2.4\times$ fewer parameters and 28\% fewer FLOPs than MLP ($w=16$, 704 FLOPs), $2.5\times$ fewer than \rbfkan{} (1,264), and $4.6\times$ fewer with $3.7\times$ higher CPU throughput than BSpline-KAN (759k vs.\ 203k samples/s, Supplementary Table~S-X).
+
+\subsection{Controlled Accuracy, Sensor Noise, and Paradigm Contrast vs.\ Discrete GP}
+
+Tables~\ref{tab:best} and~\ref{tab:noise} and Figs.~\ref{fig:qualitative} and~\ref{fig:ablation}(a)--(b) contrast all eleven architectures across clean laws, wider-domain OOD extrapolation, and 1\%--10\% Gaussian sensor noise (paired two-sided Wilcoxon tests~\cite{wilcoxon1945individual}, full statistics in Supplementary Appendix~B).
+
+On clean low-dimensional laws (Table~\ref{tab:best}), discrete PyOperon confirms why GP symbolic regression remains the reference paradigm for clean 1D/2D closed-form discovery, achieving 33/42 (78.6\%) strict functional recovery with 18-node trees ($4.01\times 10^{-11}$ test / $5.84\times 10^{-7}$ OOD, with 41/42 finite OOD runs). Among the ten continuous neural models, Bounded Bilinear \emlkan{} attains $2.70\times 10^{-8}$ median test NMSE---outperforming MLP by $10.2\times$ ($p=1.0\times 10^{-4}$), BSpline-KAN by $6.1\times$, KAN~2.0 by $21.4\times$, EQL by $28.4\times$, and LipKAN by $82\times$ ($2.22\times 10^{-6}$, $p=7.5\times 10^{-6}$). Two mechanisms drive this separation: fifth-order $L_4$ closure preserves near-exact local exponential, logarithmic, and power-law curvature inside $[0.15,2.0]^d$ (Theorem~\ref{thm:boundedness}), whereas LipKAN's fixed additive $L_{1.5}$ penalty imposes a clean-data bias floor that Proposition~\ref{prop:lipcond}'s vanishing multiplicative weight $\lambda_{\mathrm{eff}}\to 10^{-10}$ eliminates. Beyond the training boundary ($[2.0,3.0]^d$), localized spline, RBF, and wavelet bases lose support and decay toward linear or zero tails ($8.87\times 10^{-2}$--$1.52\times 10^{-1}$ OOD, Fig.~\ref{fig:qualitative}), and LipKAN remains at $2.46\times 10^{-2}$. By contrast, \emlkan{}'s globally monotone saturated edges and bounded bilinear nodes anchor extrapolation at $8.66\times 10^{-4}$---leading all eight KAN families by $9.6\times$--$176\times$ ($28.4\times$ ahead of LipKAN, $p=1.1\times 10^{-3}$, and $176\times$ ahead of KAN~2.0, $p=9.9\times 10^{-9}$) while statistically matching MLP ($6.36\times 10^{-4}$, $p=0.233$).
+
+\begin{table*}[t]
+\ieetbl{Eleven-Architecture Controlled Benchmark Comparison Across 42 Validation-Selected Instances Per Model (Best Overall in \textbf{Bold}, Best Continuous Neural \underline{Underlined} Where Discrete GP Leads)}{tab:best}{%
+\begin{tabularx}{\textwidth}{Y{1.38}R{0.90}R{0.90}R{1.30}R{0.76}R{0.76}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Clean Test NMSE} & \textbf{Clean OOD NMSE} & \textbf{Wilcoxon $p$ (Te / OOD)} & \textbf{Strict / Tree} & \textbf{Pruned $10^{-4}$}\\
+\midrule
+MLP (SiLU) & $2.75\times10^{-7}$ & \tul{$6.36\times10^{-4}$} & $1.0\times10^{-4}$ / $0.233$ & 1,810 & 1,687 \\
+BSpline-KAN & $1.66\times10^{-7}$ & $8.87\times10^{-2}$ & $7.4\times10^{-3}$ / $2.1\times10^{-6}$ & 4,523 & --- \\
+KAN~2.0 (Mult.\ BSpline) & $5.78\times10^{-7}$ & $1.52\times10^{-1}$ & $5.1\times10^{-3}$ / $9.9\times10^{-9}$ & --- & --- \\
+LipKAN (NeurIPS'25) & $2.22\times10^{-6}$ & $2.46\times10^{-2}$ & $7.5\times10^{-6}$ / $1.1\times10^{-3}$ & --- & --- \\
+Cheby-KAN & $3.67\times10^{-7}$ & $1.44\times10^{-1}$ & $1.2\times10^{-5}$ / $1.1\times10^{-7}$ & 819 & --- \\
+\rbfkan{} & \tul{$2.33\times10^{-8}$} & $1.33\times10^{-1}$ & $0.684$ / $6.0\times10^{-6}$ & 1,476 & \tul{797} \\
+Wav-KAN & $8.85\times10^{-8}$ & $1.23\times10^{-1}$ & $3.4\times10^{-4}$ / $9.1\times10^{-7}$ & 1,994 & --- \\
+rKAN (Pad\'e) & $3.12\times10^{-8}$ & $8.33\times10^{-3}$ & $0.512$ / $0.027$ & \tul{471} & --- \\
+EQL (Symbolic Circuit) & $7.66\times10^{-7}$ & $2.08\times10^{-3}$ & $5.6\times10^{-3}$ / $0.135$ & --- & --- \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & $2.70\times10^{-8}$ & $8.66\times10^{-4}$ & --- & 2,139 & \textbf{611} \\
+\midrule
+PyOperon (GP-SR, 33/42 rec.) & \mbox{\textbf{\boldmath$4.01\times10^{-11}$}} & \mbox{\textbf{\boldmath$5.84\times10^{-7\dagger}$}} & $0.046$ / $4.9\times10^{-3}$ & \textbf{18} (tree) & --- \\
+\bottomrule
+\multicolumn{6}{@{}p{\textwidth}@{}}{\scriptsize\vspace{1pt}Strict / Tree column reports unpruned CSE tokens (or GP tree nodes). Pruned $10^{-4}$ reports validation-gated pruned CSE tokens (Table~\ref{tab:fairprune}). $^\dagger$41/42 finite OOD (one run diverged).}
+\end{tabularx}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure3_qualitative_zoom.pdf}
+\caption{Seven-architecture qualitative comparison with hard-edge OOD zoom-ins ($x_1\in[2.25,2.95]$, seed~0, float64). (a)~Clean \texttt{mixed\_exp\_log}: \emlkan{} attains $2.92\times 10^{-4}$ OOD NMSE ($452\times$ below \rbfkan{}, $172\times$ below KAN~2.0). (b)~Clean \texttt{arrhenius\_like}: $4.81\times 10^{-5}$ OOD ($726\times$ below \rbfkan{}, $580\times$ below KAN~2.0). (c)~10\%-noise \texttt{damped\_log\_response}: $3.09\times 10^{-3}$ OOD ($3.0\times$ below MLP, $41\times$ below KAN~2.0).}
+\label{fig:qualitative}
+\end{figure*}
+
+Under Gaussian sensor noise (Table~\ref{tab:noise}, Fig.~\ref{fig:ablation}(a)--(b)), PyOperon's strict symbolic recovery falls from 33/42 (clean) to 3/42 (1\%) and 0/42 (5\%--10\%), though its compact 22-node 1D/2D trees retain strong OOD extrapolation ($8.61\times 10^{-5}$--$9.83\times 10^{-4}$). Among continuous neural models, localized spline, RBF, and wavelet grids interpolate high-frequency target noise inside individual knot cells and amplify boundary-cell slope jitter outside $[0.15,2.0]^d$. In contrast, \emlkan{}'s globally smooth monotone branches and Proposition~\ref{prop:lipcond}'s variance-scaled damping automatically tighten edge slopes as $\sigma^2$ rises:
+\begin{citemize}
+\item \textbf{1\% sensor noise:} \emlkan{} achieves the lowest clean test NMSE across all eleven architectures ($6.05\times 10^{-7}$), edging PyOperon ($6.19\times 10^{-7}$) while significantly outperforming MLP ($8.14\times 10^{-7}$, $p=0.031$), LipKAN ($3.22\times 10^{-6}$, $5.3\times$, $p=1.8\times 10^{-5}$), KAN~2.0 ($3.0\times$), and every other KAN ($p \le 5.1\times 10^{-3}$), and reducing OOD error $13.5\times$--$136\times$ relative to all seven competing KANs ($14.5\times$ vs.\ LipKAN).
+\item \textbf{5\% and 10\% sensor noise:} \emlkan{} outperforms all seven competing KAN families across every test and OOD metric ($1.24\times$--$5.3\times$ lower test error and $4.1\times$--$50\times$ lower OOD error across LipKAN, KAN~2.0, BSpline, RBF, Cheby, Wav, and rKAN, with $p \le 3.6\times 10^{-3}$ on all test comparisons), and ranks first among all ten neural models on 10\%-noise OOD ($5.90\times 10^{-3}$ vs.\ MLP $6.71\times 10^{-3}$, $p=0.039$, EQL $1.27\times 10^{-2}$, LipKAN $2.41\times 10^{-2}$, and KAN~2.0 $1.18\times 10^{-1}$).
+\end{citemize}
+
+\begin{table*}[t]
+\ieetbl{Eleven-Architecture Gaussian Sensor Noise Robustness (42 Task--Seed Pairs/Level, Scored on Clean Ground Truth, Best \textbf{Bold}, Best Neural \underline{Underlined} Where GP Leads, 10\% Wilcoxon $p$ vs.\ \emlkan{})}{tab:noise}{%
+\begin{tabularx}{\textwidth}{Y{1.42}R{0.84}R{0.84}R{0.84}R{0.84}R{0.84}R{0.84}R{1.54}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{1\% Test} & \textbf{1\% OOD} & \textbf{5\% Test} & \textbf{5\% OOD} & \textbf{10\% Test} & \textbf{10\% OOD} & \textbf{10\% $p$ (Te / OOD)}\\
+\midrule
+MLP (SiLU) & $8.14\times10^{-7}$ & \tul{$9.95\times10^{-4}$} & \tul{$1.52\times10^{-5}$} & \tul{$1.52\times10^{-3}$} & \tul{$5.24\times10^{-5}$} & $6.71\times10^{-3}$ & $0.359$ / $0.039$ \\
+BSpline-KAN & $1.28\times10^{-6}$ & $7.18\times10^{-2}$ & $2.53\times10^{-5}$ & $1.14\times10^{-1}$ & $1.00\times10^{-4}$ & $9.87\times10^{-2}$ & $2.2\times10^{-7}$ / $3.3\times10^{-7}$ \\
+KAN~2.0 (Mult.) & $1.82\times10^{-6}$ & $6.76\times10^{-2}$ & $2.79\times10^{-5}$ & $9.61\times10^{-2}$ & $1.51\times10^{-4}$ & $1.18\times10^{-1}$ & $4.6\times10^{-13}$ / $9.3\times10^{-10}$ \\
+LipKAN (NeurIPS'25) & $3.22\times10^{-6}$ & $1.97\times10^{-2}$ & $2.30\times10^{-5}$ & $2.53\times10^{-2}$ & $6.81\times10^{-5}$ & $2.41\times10^{-2}$ & $3.6\times10^{-3}$ / $0.074$ \\
+Cheby-KAN & $2.84\times10^{-6}$ & $1.85\times10^{-1}$ & $5.66\times10^{-5}$ & $2.14\times10^{-1}$ & $2.83\times10^{-4}$ & $2.95\times10^{-1}$ & $4.6\times10^{-13}$ / $4.0\times10^{-9}$ \\
+\rbfkan{} & $1.82\times10^{-6}$ & $1.10\times10^{-1}$ & $3.18\times10^{-5}$ & $8.90\times10^{-2}$ & $1.12\times10^{-4}$ & $1.06\times10^{-1}$ & $4.6\times10^{-13}$ / $4.4\times10^{-6}$ \\
+Wav-KAN & $1.22\times10^{-6}$ & $1.26\times10^{-1}$ & $2.39\times10^{-5}$ & $1.99\times10^{-1}$ & $1.02\times10^{-4}$ & $1.98\times10^{-1}$ & $2.6\times10^{-8}$ / $6.4\times10^{-8}$ \\
+rKAN (Pad\'e) & $9.95\times10^{-7}$ & $1.83\times10^{-2}$ & $2.08\times10^{-5}$ & $3.69\times10^{-2}$ & $7.65\times10^{-5}$ & $3.91\times10^{-2}$ & $1.8\times10^{-6}$ / $1.8\times10^{-3}$ \\
+EQL (Symbolic) & $2.17\times10^{-6}$ & $2.18\times10^{-3}$ & $1.78\times10^{-5}$ & $5.51\times10^{-3}$ & $5.38\times10^{-5}$ & $1.27\times10^{-2}$ & $0.941$ / $0.102$ \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & \mbox{\textbf{\boldmath$6.05\times10^{-7}$}} & $1.36\times10^{-3}$ & $1.68\times10^{-5}$ & $5.66\times10^{-3}$ & $5.50\times10^{-5}$ & \tul{$5.90\times10^{-3}$} & --- \\
+\midrule
+PyOperon (GP-SR)$^\dagger$ & \tul{$6.19\times10^{-7}$} & \mbox{\textbf{\boldmath$8.61\times10^{-5}$}} & \mbox{\textbf{\boldmath$1.14\times10^{-5}$}} & \mbox{\textbf{\boldmath$9.03\times10^{-4}$}} & \mbox{\textbf{\boldmath$4.39\times10^{-5}$}} & \mbox{\textbf{\boldmath$9.83\times10^{-4}$}} & $0.911$ / $1.3\times10^{-3}$ \\
+\bottomrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\scriptsize\vspace{1pt}$^\dagger$PyOperon strict symbolic recovery drops from 33/42 (0\%) to 3/42 (1\%) and 0/42 (5\%--10\%), with 22-node median trees.}
+\end{tabularx}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure4_noise_ablation.pdf}
+\caption{Sensor-noise robustness and width-4 ablation ($n=42$/setting). (a)~In-domain clean test NMSE across 0\%--10\% noise (\emlkan{} ranks first overall at 1\% noise). (b)~Wider-domain OOD error (\emlkan{} leads all neural baselines at 10\% noise). (c)~Width-4 clean ablation across 12 variants (504 runs), showing Raw EML's 0/42 finite divergence.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Published Physics Laws and Real-World Engineering Measurements}
+
+Table~\ref{tab:physics9} and Fig.~\ref{fig:physics}(a) evaluate all eleven architectures across the 24 published multi-variable physics laws (2,232 runs total, per-equation tables in Supplementary Appendix~C). On Feynman-PMLB, \emlkan{} reaches $7.30\times 10^{-5}$ median test NMSE ($R^2=0.99993$) and ties for first in $10^{-3}$ feasibility (33/36 = 91.7\%), outperforming PyOperon by $94\times$ ($6.85\times 10^{-3}$, 12/36 feasibility and 8/36 recovery, $p=8.0\times 10^{-7}$), EQL by $4.2\times$ ($p=0.021$), MLP by $2.5\times$ ($p=1.0\times 10^{-6}$), Cheby-KAN ($2.5\times$), Wav-KAN ($2.9\times$), and rKAN ($p=9.3\times 10^{-4}$), while matching LipKAN ($1.02\times 10^{-4}$, $p=0.135$), BSpline-KAN ($p=0.489$), and KAN~2.0 ($p=0.252$). This sharp reversal relative to PyOperon reflects a fundamental scaling mechanism: multi-variable Feynman equations couple 3--4 continuous factors through ratios, square roots, and exponentials where discrete GP suffers combinatorial tree search bottlenecks, whereas \emlkan{} composes Layer-1 logarithmic coordinates with Layer-2 saturated exponentials and bilinear products directly via continuous L-BFGS. On SRSD-hard, \emlkan{} attains $8.96\times 10^{-5}$ (24/36 feasibility), outperforming \rbfkan{} ($2.0\times$, $p=3.3\times 10^{-3}$), Cheby-KAN ($3.8\times$), MLP, and Wav-KAN, while trailing EQL ($8.19\times 10^{-6}$, built-in $\sin/\cos$ library) and LipKAN ($2.67\times 10^{-5}$, $3.36\times$ lower median NMSE, 27/36 feasibility, $p=0.119$). This gap empirically confirms Corollary~\ref{cor:expressivity}'s o-minimality boundary: SRSD-hard contains multi-period trigonometric waveforms that lie outside the real exponential--algebraic class $\mathbb{R}_{\exp}$ without an explicit oscillatory edge branch.
+
+\begin{table*}[t]
+\ieetbl{Complete Eleven-Architecture Evaluation on 24 Published Multi-Variable Physics Benchmarks (F($10^{-3}$/$10^{-4}$) Counts Validation $\mathrm{NMSE}\le 10^{-3}$ and $10^{-4}$ Out of 36 Instances, Best in \textbf{Bold}, Second-Best \underline{Underlined})}{tab:physics9}{%
+\begin{tabularx}{\textwidth}{Y{1.66}R{0.94}C{0.86}R{0.86}R{0.94}C{0.86}R{0.88}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Feyn.\ NMSE} & \textbf{Feyn.\ F($10^{-3}$/$10^{-4}$)} & \textbf{Feyn.\ $p$} & \textbf{SRSD NMSE} & \textbf{SRSD F($10^{-3}$/$10^{-4}$)} & \textbf{SRSD $p$}\\
+\midrule
+MLP (SiLU) & $1.84\times10^{-4}$ & 30 / 13 & $1.0\times10^{-6}$ & $1.14\times10^{-4}$ & 24 / 17 & $0.684$ \\
+BSpline-KAN & \tul{$6.73\times10^{-5}$} & \textbf{33} / 21 & $0.489$ & $8.39\times10^{-5}$ & 23 / 19 & $0.499$ \\
+KAN~2.0 (Mult.\ BSpline) & $7.59\times10^{-5}$ & \textbf{33} / \textbf{22} & $0.252$ & $6.99\times10^{-5}$ & 23 / 19 & $0.883$ \\
+LipKAN (NeurIPS'25) & $1.02\times10^{-4}$ & 31 / 20 & $0.135$ & \tul{$2.67\times10^{-5}$} & \textbf{27} / \textbf{24} & $0.119$ \\
+Cheby-KAN & $1.84\times10^{-4}$ & 29 / 14 & $2.6\times10^{-3}$ & $3.44\times10^{-4}$ & 21 / 15 & $7.8\times10^{-5}$ \\
+\rbfkan{} & \mbox{\textbf{\boldmath$5.52\times10^{-5}$}} & 31 / \textbf{22} & $0.056$ & $1.79\times10^{-4}$ & 21 / 16 & $3.3\times10^{-3}$ \\
+Wav-KAN & $2.10\times10^{-4}$ & 31 / 12 & $8.2\times10^{-4}$ & $1.35\times10^{-4}$ & 21 / 16 & $0.388$ \\
+rKAN (Pad\'e) & $8.27\times10^{-5}$ & 31 / 19 & $9.3\times10^{-4}$ & $7.68\times10^{-5}$ & 24 / 20 & $0.209$ \\
+EQL (Symbolic Circuit) & $3.09\times10^{-4}$ & 22 / 17 & $0.021$ & \mbox{\textbf{\boldmath$8.19\times10^{-6}$}} & 24 / \textbf{24} & $0.636$ \\
+PyOperon (GP-SR)$^\dagger$ & $6.85\times10^{-3}$ & 12 / 11 & $8.0\times10^{-7}$ & $8.15\times10^{-5}$ & 21 / 19 & $0.152$ \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & $7.30\times10^{-5}$ & \textbf{33} / 20 & --- & $8.96\times10^{-5}$ & 24 / 19 & --- \\
+\bottomrule
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize\vspace{1pt}$^\dagger$PyOperon achieves 8/36 (Feynman-PMLB, median 19 nodes) and 13/36 (SRSD-hard, median 20 nodes) strict functional recovery.}
+\end{tabularx}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure5_physics_audit.pdf}
+\caption{Published physics comparison and float64 verification. (a)~Median test NMSE across 11 architectures on Feynman-PMLB and SRSD-hard, ordered by geometric mean. (b)~Worst-case checkpoint--DAG discrepancy $E_\infty$ across 1,050 models (zero failures above $10^{-9}$) and zero post-localization error across 36 injected faults.}
+\label{fig:physics}
+\end{figure*}
+
+Turning from analytical benchmarks to noisy physical measurements, Table~\ref{tab:realworld} and Fig.~\ref{fig:realworld} reveal a clear structural separation between smooth physical extrapolation and discontinuous tabular shifts:
+\begin{citemize}
+\item \textbf{Smooth physical OOD extrapolation and functional discovery:} On NASA Airfoil ($\mathrm{Freq} \ge q_{85}$), turbulent trailing-edge attenuation follows smooth power-law and bilinear boundary-layer coupling ($\delta^\star \cdot f$). \emlkan{} matches this structure directly, ranking first overall across all eleven models at $0.270$ OOD NMSE ($3.58$~dB RMSE)---beating MLP $1.93\times$, rKAN $1.95\times$, LipKAN $3.9\times$ ($1.055$), PyOperon $8.3\times$ ($2.233$, CV $R^2=0.6500$), KAN~2.0 $12.6\times$ ($3.405$), and \rbfkan{} $33.7\times$, while avoiding EQL's $180{,}000\times$ blowup ($4.86\times 10^4$). On Delft Yacht ($Fr \ge q_{85}$), \emlkan{} leads all eight KANs ($0.488$ OOD, beating LipKAN $1.053$ by $2.2\times$, KAN~2.0 $1.235$ by $2.5\times$, and PyOperon $2.171$ by $4.4\times$). Its pruned graph (59.2\% branches removed, $R^2=0.994$) isolates Froude number $Fr$ ($\sigma=13.06$) as the dominant wave-drag driver---$5.3\times$--$93\times$ stronger than hull geometry covariates (Fig.~\ref{fig:realworld}(b)--(c)).
+\item \textbf{In-domain capacity and discontinuous tabular boundaries:} Across 5-fold CV, \emlkan{} reaches $R^2=0.9149$--$0.9977$ (matching MLP on CCPP $0.9417$ vs.\ $0.9412$) while trailing higher-capacity splines, LipKAN (all four CV scores and CCPP/Energy OOD), and $w=32$ MLP on Airfoil ($0.9149$ vs.\ BSpline $0.9361$) and Yacht ($0.9977$ vs.\ MLP $0.9987$), reflecting the global Lipschitz restriction of $K=2$ edges at $w\in\{4,8\}$. On Building Thermal Energy OOD, \emlkan{} fails at $2.042$ ($R^2=-1.04$, $1.70\times$ behind LipKAN $1.200$, alongside EQL $8.570$), whereas Wav-KAN ($0.085$), PyOperon ($0.174$), and MLP ($0.256$) extrapolate cleanly because exact collinearity among compactness, surface, and roof area coupled to binary \texttt{Overall Height} $\in \{3.5, 7.0\}$ creates a piecewise-discontinuous shift unsuited to smooth global extrapolation.
+\end{citemize}
+
+\begin{table*}[t]
+\ieetbl{Eleven-Architecture Evaluation on Four Real-World UCI Datasets: 5-Fold CV ($R^2$) and Extreme-Regime OOD NMSE ($\ge q_{85}$ Held Out, 3 Seeds, Best \textbf{Bold}, Second \underline{Underlined})}{tab:realworld}{%
+\begin{tabularx}{\textwidth}{Y{1.64}C{0.86}C{0.86}C{0.86}C{0.86}R{0.98}R{0.98}R{0.98}R{0.98}}
+\toprule
+\rowcolor{tblhead}\tstrut & \multicolumn{4}{c}{\textbf{5-Fold In-Domain CV (Median $R^2$)}} & \multicolumn{4}{c}{\textbf{Physical Extreme-Regime OOD (Median NMSE)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Airfoil} & \textbf{Yacht} & \textbf{CCPP} & \textbf{Energy} & \textbf{Airfoil} & \textbf{Yacht} & \textbf{CCPP} & \textbf{Energy}\\
+\midrule
+MLP (SiLU) & 0.9172 & 0.9987 & 0.9412 & 0.9974 & \tul{$0.522$} & \tul{$0.194$} & \tul{$0.069$} & $0.256$ \\
+BSpline-KAN & \textbf{0.9361} & 0.9983 & 0.9436 & 0.9977 & $2.309$ & $1.215$ & $0.095$ & $0.840$ \\
+KAN~2.0 (Mult.) & \tul{0.9359} & 0.9978 & 0.9440 & 0.9978 & $3.405$ & $1.235$ & $0.078$ & $0.667$ \\
+LipKAN (NeurIPS'25) & 0.9299 & 0.9980 & 0.9442 & 0.9976 & $1.055$ & $1.053$ & $0.092$ & $1.200$ \\
+Cheby-KAN & 0.9182 & 0.9886 & 0.9430 & 0.9974 & $1.263$ & $1.770$ & $0.128$ & $1.130$ \\
+\rbfkan{} & 0.9320 & 0.9944 & 0.9433 & \textbf{0.9982} & $9.104$ & $1.863$ & $0.071$ & $0.413$ \\
+Wav-KAN & 0.9325 & \textbf{0.9990} & \tul{0.9443} & \tul{0.9979} & $3.811$ & $2.232$ & $0.093$ & \mbox{\textbf{\boldmath$0.085$}} \\
+rKAN (Pad\'e) & 0.9208 & \textbf{0.9990} & \textbf{0.9447} & 0.9978 & $0.525$ & $1.099$ & $0.091$ & $0.328$ \\
+EQL (Symbolic) & 0.9077 & 0.9979 & 0.9414 & 0.9970 & $4.86\times10^4$ & \mbox{\textbf{\boldmath$0.130$}} & \mbox{\textbf{\boldmath$0.063$}} & $8.570$ \\
+PyOperon (GP-SR) & 0.6500 & 0.9938 & 0.9364 & 0.9668 & $2.233$ & $2.171$ & $0.091$ & \tul{$0.174$} \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & 0.9149 & 0.9977 & 0.9417 & 0.9972 & \mbox{\textbf{\boldmath$0.270$}} & $0.488$ & $0.095$ & $2.042$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure6_realworld_discovery.pdf}
+\caption{Real-world UCI validation and functional inspection. (a)~Extreme-regime OOD NMSE across four datasets (broken axis \texttt{//} marks EQL's $4.86\times 10^4$ Airfoil blowup), contrasting \emlkan{}'s Airfoil lead ($0.270$) with Energy OOD ($2.042$). (b)~Pruned Delft Yacht edge ($R^2=0.994$, 59.2\% pruned) isolating Froude wave drag. (c)~NASA Airfoil bilinear acoustic surface ($R^2=0.912$).}
+\label{fig:realworld}
+\end{figure*}
+
+\subsection{High-Dimensional Scaling, Certified Compaction, and Float64 Verification}
+
+To test whether bounded bilinear composition generalizes beyond exponential--logarithmic structures and resists irrelevant covariates as dimension grows, we evaluate eight architectures ($w=\max(4,d)$ for KANs and EQL vs.\ capacity-matched MLP $w=32$) across both a coupled 2D--10D exponential--logarithmic transport law (Supplementary Table~S-XIII) and two non-EML-native multivariate systems (Table~\ref{tab:unbiased_hd}, Fig.~\ref{fig:compaction_scaling}(c), full grid in Supplementary Table~S-XV):
+\begin{align}
+ f_{\mathrm{cross},d}(\mathbf{x}) &= \frac{1}{\sqrt{d}} \sum_{k=1}^{d/2} \left( \frac{1.2}{0.6 + x_k x_{d+1-k}} + \frac{0.5\, x_k^2}{x_{d+1-k} + 0.4} \right), \label{eq:unbiased_cross}\\
+ f_{\mathrm{Fried}}(\mathbf{x}) &= 10\sin(\pi x_1 x_2) + 20(x_3-0.5)^2 + 10x_4 + 5x_5, \label{eq:friedman}
+\end{align}
+where \eqref{eq:unbiased_cross} couples distant pairs $(x_k, x_{d+1-k})$ through rational--polynomial terms without $\exp$ or $\log$ primitives, and \eqref{eq:friedman} is Friedman-1~\cite{friedman1991multivariate} padded with five pure distractor covariates at $d=10$. Because Layer~1 mixes all $d$ standardized inputs into every hidden channel $h_j^{(1)}$ before bounded pairwise products $p_r$ are formed via \eqref{eq:bilinear}, \emlkan{} captures arbitrary non-adjacent cross-couplings without suffering KAN~2.0's unbounded Jacobian blowup. Consequently, on \eqref{eq:unbiased_cross} at $d\in\{8,10\}$ (both Clean and 5\% noise), \emlkan{} ranks first overall on test error ($9.01\times 10^{-4}$ and $2.13\times 10^{-3}$ clean, $1.24\times 10^{-3}$ and $2.61\times 10^{-3}$ noisy, beating MLP by $2.4\times$--$5.0\times$, LipKAN by $1.7\times$--$2.2\times$, KAN~2.0 by $1.6\times$--$2.3\times$, and PyOperon by $116\times$--$290\times$) and first among all KAN and symbolic models on OOD ($7.76$--$9.79\times 10^{-2}$, $1.7\times$--$1.8\times$ ahead of LipKAN and $4.9\times$--$6.7\times$ ahead of KAN~2.0, behind only MLP's $3.57$--$3.71\times 10^{-2}$). On 10D noisy Friedman-1, variance-adaptive conditioning suppresses the five distractor covariates to achieve the lowest test NMSE overall ($5.91\times 10^{-4}$ vs.\ LipKAN $6.55\times 10^{-4}$, EQL $6.63\times 10^{-4}$, MLP $9.48\times 10^{-4}$, and PyOperon $1.53\times 10^{-1}$), while trailing EQL, MLP, and LipKAN ($3.67\times 10^{-3}$, $1.53\times$ ahead) on Friedman-1 OOD due to its periodic sine term. On the 10D coupled transport law (Supplementary Table~S-XIII), \emlkan{} outperforms KAN~2.0 by $15.3\times$--$21.5\times$ on OOD, LipKAN by $2.2\times$--$2.3\times$, and PyOperon by $11.4\times$--$380\times$.
+
+\begin{table*}[t]
+\ieetbl{Non-EML-Native High-Dimensional Scaling Across Eight Architectures (3 Seeds, $w_{\mathrm{KAN}}=\max(4,d)$ vs.\ MLP $w=32$, \eqref{eq:unbiased_cross} and 10D Friedman-1 \eqref{eq:friedman}, Best \textbf{Bold}, Second \underline{Underlined})}{tab:unbiased_hd}{%
+\setlength{\tabcolsep}{1.8pt}%
+\begin{tabularx}{\textwidth}{Y{1.96}R{0.88}R{0.88}R{0.88}R{0.88}R{0.88}R{0.88}R{0.88}R{0.88}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{High-D Benchmark} & \textbf{MLP} & \textbf{BSpline} & \textbf{KAN~2.0} & \textbf{LipKAN} & \textbf{RBF} & \textbf{EQL} & \textbf{PyOperon} & \textbf{\emlkan{}}\\
+\midrule
+Cross-Rat.\ $d=8$ Clean (Te) & $4.52\times10^{-3}$ & \tul{$1.62\times10^{-3}$} & $1.71\times10^{-3}$ & $1.94\times10^{-3}$ & $2.77\times10^{-3}$ & $5.05\times10^{-3}$ & $2.61\times10^{-1}$ & \mbox{\textbf{\boldmath$9.01\times10^{-4}$}} \\
+Cross-Rat.\ $d=10$ Clean (Te) & $5.03\times10^{-3}$ & $3.85\times10^{-3}$ & \tul{$3.43\times10^{-3}$} & $4.04\times10^{-3}$ & $6.64\times10^{-3}$ & $7.89\times10^{-3}$ & $2.55\times10^{-1}$ & \mbox{\textbf{\boldmath$2.13\times10^{-3}$}} \\
+Cross-Rat.\ $d=10$ Clean (OOD) & \mbox{\textbf{\boldmath$3.57\times10^{-2}$}} & $3.84\times10^{-1}$ & $4.67\times10^{-1}$ & $1.68\times10^{-1}$ & $5.17\times10^{-1}$ & $1.06\times10^{-1}$ & $9.11\times10^{-1}$ & \tul{$9.48\times10^{-2}$} \\
+\midrule
+Cross-Rat.\ $d=8$ 5\%N (Te) & $5.24\times10^{-3}$ & \tul{$2.32\times10^{-3}$} & $2.88\times10^{-3}$ & $2.63\times10^{-3}$ & $4.54\times10^{-3}$ & $5.65\times10^{-3}$ & $2.64\times10^{-1}$ & \mbox{\textbf{\boldmath$1.24\times10^{-3}$}} \\
+Cross-Rat.\ $d=10$ 5\%N (Te) & $6.14\times10^{-3}$ & $6.55\times10^{-3}$ & $4.71\times10^{-3}$ & \tul{$4.47\times10^{-3}$} & $1.43\times10^{-2}$ & $9.39\times10^{-3}$ & $3.02\times10^{-1}$ & \mbox{\textbf{\boldmath$2.61\times10^{-3}$}} \\
+Cross-Rat.\ $d=10$ 5\%N (OOD) & \mbox{\textbf{\boldmath$3.59\times10^{-2}$}} & $3.99\times10^{-1}$ & $5.01\times10^{-1}$ & $1.73\times10^{-1}$ & $4.85\times10^{-1}$ & $1.25\times10^{-1}$ & $1.23\times10^{0}$ & \tul{$9.79\times10^{-2}$} \\
+\midrule
+Friedman-1 $d=10$ 5\%N (Te) & $9.48\times10^{-4}$ & $8.24\times10^{-4}$ & $1.27\times10^{-3}$ & \tul{$6.55\times10^{-4}$} & $4.88\times10^{-3}$ & $6.63\times10^{-4}$ & $1.53\times10^{-1}$ & \mbox{\textbf{\boldmath$5.91\times10^{-4}$}} \\
+Friedman-1 $d=10$ 5\%N (OOD) & \tul{$2.74\times10^{-3}$} & $5.42\times10^{-3}$ & $6.95\times10^{-3}$ & $3.67\times10^{-3}$ & $2.33\times10^{-2}$ & \mbox{\textbf{\boldmath$2.70\times10^{-3}$}} & $2.75\times10^{-1}$ & $5.62\times10^{-3}$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+Table~\ref{tab:fairprune} and Fig.~\ref{fig:compaction_scaling}(a) apply identical leak-free validation-gated pruning ($\le 0.5\,\epsilon_{\mathrm{prune}}$) and 25-step masked L-BFGS polish to MLP (hidden neurons) and \rbfkan{} (RBF centers with identical OLS affine absorption) across all 42 controlled checkpoints. Unpruned \emlkan{} (\texttt{Strict (0)}, 2,139 tokens) is larger than unpruned MLP (1,810) and \rbfkan{} (1,476) because every edge expands $2K=4$ branches plus bilinear products. Under pruning, however, each MLP neuron entangles all coordinates via SiLU and allows only 0\%--15.6\% removal (1,687--1,125 tokens), whereas \emlkan{} absorbs weakly curved univariate branches into $(b_j, w_{0,ij})$ at zero token cost (Proposition~\ref{prop:complexity}), cutting 57.5\%--94.8\% of branches to 611, 319, and 244 tokens---$2.8\times$--$4.6\times$ smaller than pruned MLPs and 23.3\%--43.2\% smaller than affine-absorbed \rbfkan{}s with 100\% held-out pass rate across 210 prunings ($\max \mathrm{NMSE}_{\mathrm{cert}} \le 8.06\times 10^{-6}$ at $10^{-4}$). All 1,050 float64 audited graphs remain bit-exact (Fig.~\ref{fig:physics}(b), Supplementary Table~S-XI: zero failures above $10^{-9}$, $E_\infty \le 3.97\times 10^{-15}$ for \emlkan{}, $\le 8.08\times 10^{-15}$ across baselines) with 36/36 localized serialization faults.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure7_compaction_scaling.pdf}
+\caption{Certified compaction, Lipschitz audit, and high-D OOD scaling. (a)~Validation-gated pruning curves (Table~\ref{tab:fairprune}): $2.8\times$--$4.6\times$ smaller than pruned MLPs and 23\%--43\% smaller than affine-absorbed \rbfkan{}s. (b)~$\tau$ sensitivity (left) and Theorem~\ref{thm:lipschitz} bound $L_{\mathrm{net}}$ vs.\ empirical $\max\|\nabla f\|_2$ (right, 504/504 verified). (c)~5\%-noise OOD NMSE on \eqref{eq:unbiased_cross} across $d\in\{6,8,10\}$.}
+\label{fig:compaction_scaling}
+\end{figure*}
+
+\begin{table}[t]
+\ieetblcol{Matched Validation-Gated Pruning Across 42 Checkpoints (100\% Pass Rate, Best \textbf{Bold})}{tab:fairprune}{%
+\begin{tabularx}{\columnwidth}{Y{0.76}R{0.94}R{1.02}R{1.14}R{1.14}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Ceiling} & \textbf{Pruned MLP} & \textbf{Pruned RBF$^\star$} & \textbf{\emlkan{} (Ours)} & \textbf{EML Max Err.}\\
+\midrule
+$10^{-2}$ & 1,125 & 383 & \textbf{244} (94.8\%) & $5.92\times10^{-4}$ \\
+$10^{-3}$ & 1,482 & 562 & \textbf{319} (80.0\%) & $8.69\times10^{-5}$ \\
+\rowcolor{tblhi}\tstrut$10^{-4}$ & 1,687 & 797 & \textbf{611} (57.5\%) & $8.06\times10^{-6}$ \\
+$10^{-5}$ & --- & --- & 1,036 (34.9\%) & $2.08\times10^{-6}$ \\
+$10^{-6}$ & --- & --- & 1,377 (22.5\%) & $5.16\times10^{-7}$ \\
+Strict ($0$) & 1,810 & \textbf{1,476} & 2,139 (0.0\%) & $2.43\times10^{-15}$ \\
+\bottomrule
+\multicolumn{5}{@{}p{\columnwidth}@{}}{\scriptsize\vspace{1pt}$^\star$\rbfkan{} granted identical OLS affine absorption into \texttt{(base\_weight, bias)}.}
+\end{tabularx}}
+\end{table}
+
+\subsection{Mechanistic Ablations, Certificate Audit, and GPU Kernel Scaling}
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}(c) isolate each architectural and conditioning component at fixed width $w=4$ across 15 variants (630 float64 runs), directly confirming the mathematical mechanisms established in Section~\ref{sec:method}. Unstabilized Raw EML diverges on 42/42 runs (100\% \texttt{NaN}) when strong-Wolfe L-BFGS trial steps cross $v \le 0$ or exponential overflow. Replacing $L_{\beta,\delta}$ with non-smooth $\log(|v|+\delta)$ prevents crashes yet stalls quasi-Newton convergence by $110\times$ due to its $1/\delta=10^5$ derivative spike, directly validating Theorem~\ref{thm:gradients}'s $\delta$-independent slope bound $L'_{\beta,\delta}<\beta$. Removing Stage-2 L-BFGS degrades accuracy $11{,}300\times$ because first-order updates poorly resolve ill-conditioned exponential--logarithmic curvature, while removing bounded bilinear cross-nodes or the linear bypass $w_0$ degrades error $3.1\times$--$3.2\times$, reverting to shifted $\log(1+\operatorname{softplus}(v))$ worsens both test and OOD error $1.9\times$, and removing exponential saturation degrades OOD $2.2\times$. Confirming Proposition~\ref{prop:lipcond}, multiplicative Lipschitz conditioning outperforms both unregularized training and fixed additive $L_2$ ($10^{-5}$) simultaneously on clean data ($1.02\times 10^{-7}$ vs.\ $1.40\times 10^{-7}$ and $1.51\times 10^{-7}$) and under 5\% sensor noise ($1.43\times 10^{-5}$ / $4.44\times 10^{-3}$ OOD vs.\ $1.55\times 10^{-5}$ / $5.09\times 10^{-3}$ unregularized and $1.59\times 10^{-5}$ / $5.30\times 10^{-3}$ additive $L_2$).
+
+\textbf{3rd-Order $\tanh$ vs.\ 5th-Order $L_4$ Saturation Trade-Off:} Table~\ref{tab:ablation} and a dedicated 0\%--10\% noise sweep (336 runs, Supplementary Table~S-XIV) quantify the exact design trade-off of $\psi_\tau$: substituting third-order $\tau\tanh(u/\tau)$ degrades clean in-domain accuracy by $2.5\times$ ($2.59\times 10^{-7}$ vs.\ $1.02\times 10^{-7}$) due to $\mathcal{O}(u^3/\tau^2)$ curvature bias and injects transcendental \texttt{tanh} calls into every exponential and bilinear node, yet its earlier saturation damps far-field OOD trajectories more aggressively ($8.09\times 10^{-4}$ vs.\ $1.18\times 10^{-3}$ clean, and $1.31\times 10^{-3}$--$1.24\times 10^{-2}$ vs.\ $3.39\times 10^{-3}$--$1.28\times 10^{-2}$ across 1\%--10\% noise). Practitioners prioritizing zero-\texttt{tanh} algebraic DAGs and clean fidelity should select $\psi_\tau$, whereas lower $\tau$ or $\tau\tanh(u/\tau)$ strengthens OOD damping when clean precision is secondary.
+
+\begin{table}[t]
+\ieetblcol{15-Variant Ablation at Width $w=4$ (42 Runs/Variant = 630 Runs, Best Per Regime \textbf{Bold})}{tab:ablation}{%
+\begin{tabularx}{\columnwidth}{Y{1.78}C{0.46}R{0.88}R{0.88}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Variant ($w=4$)} & \textbf{Fin.} & \textbf{Test NMSE} & \textbf{OOD NMSE}\\
+\midrule
+Raw EML ($\exp-\log$) & 0/42 & \texttt{NaN} & \texttt{NaN} \\
+AdamW Only (no L-BFGS) & 42/42 & $1.15\times10^{-3}$ & $5.56\times10^{-2}$ \\
+Non-smooth $\log(|v|+\delta)$ & 42/42 & $1.11\times10^{-5}$ & $7.62\times10^{-3}$ \\
+No Linear Bypass ($w_0\equiv 0$) & 42/42 & $3.24\times10^{-7}$ & $2.40\times10^{-3}$ \\
+No Bounded Bilinear Nodes & 42/42 & $3.13\times10^{-7}$ & $1.37\times10^{-3}$ \\
+3rd-Order $\tau\tanh(u/\tau)$ & 42/42 & $2.59\times10^{-7}$ & \mbox{\textbf{\boldmath$8.09\times10^{-4}$}} \\
+Legacy $\log(1+\mathrm{sp}+\delta)$ & 42/42 & $1.93\times10^{-7}$ & $2.24\times10^{-3}$ \\
+Unbounded $\exp(u)$ only & 42/42 & $1.92\times10^{-7}$ & $2.63\times10^{-3}$ \\
+Single Term ($K=1$) & 42/42 & $1.77\times10^{-7}$ & $1.54\times10^{-3}$ \\
+Fixed Additive $L_2$ ($10^{-5}$) & 42/42 & $1.51\times10^{-7}$ & $1.40\times10^{-3}$ \\
+No Lip.\ Cond.\ ($\lambda=0$) & 42/42 & $1.40\times10^{-7}$ & $1.42\times10^{-3}$ \\
+\rowcolor{tblhi}\tstrut\textbf{Full \emlkan{} (clean)} & \textbf{42/42} & \mbox{\textbf{\boldmath$1.02\times10^{-7}$}} & \tul{$1.18\times10^{-3}$} \\
+\midrule
+Fixed Additive $L_2$ (5\% noise) & 42/42 & $1.59\times10^{-5}$ & $5.30\times10^{-3}$ \\
+No Lip.\ Cond.\ (5\% noise) & 42/42 & $1.55\times10^{-5}$ & $5.09\times10^{-3}$ \\
+\rowcolor{tblhi}\tstrut\textbf{Full \emlkan{} (5\% noise)} & \textbf{42/42} & \mbox{\textbf{\boldmath$1.43\times10^{-5}$}} & \mbox{\textbf{\boldmath$4.44\times10^{-3}$}} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Sensitivity and Theorem 3 Certificate Audit:} Fig.~\ref{fig:compaction_scaling}(b) and Supplementary Table~S-XII sweep ten perturbations of $(\tau,\beta,\rho,\lambda_{\mathrm{Lip}})$ (420 runs) alongside 84 clean and 10\%-noise checkpoints (504 models total). Across $\tau \in [2.0,4.0]$, $\beta \in [2.0,6.0]$, $\rho \in [2.0,4.0]$, and $\lambda_{\mathrm{Lip}} \in [0.005,0.05]$, clean test NMSE stays tightly clustered in $[9.94\times 10^{-8}, 2.22\times 10^{-7}]$ and OOD in $[1.14\times 10^{-3}, 1.76\times 10^{-3}]$. Theorem~\ref{thm:lipschitz} holds across all 504/504 checkpoints (100\%). Substituting the exact supremum $M_E(2.6)=4.3966$ into \eqref{eq:net_lip} tightens the median certificate at default settings from $115.0$ (under the naive $e^{2.6}=13.46$ bound) to $L_{\mathrm{net}}=35.2$ ($3.26\times$ tighter), while remaining $9.9\times$--$39.8\times$ above local in-domain empirical gradients ($13.7\times$ at default: $35.2$ vs.\ $2.56$), matching the expected conservatism of worst-case global spectral bounds over $\mathbb{R}^d$~\cite{fazlyab2019lipsdp,li2025lipkan}.
+
+\textbf{Branchless GPU-Fused CUDA Scalability:} Eliminating piecewise knot intervals and \texttt{tanh} yields a direct GPU payoff over spline KANs, which incur warp-divergent knot lookups and $O(N D_{\mathrm{in}} D_{\mathrm{out}})$ 3-D activation bloat. Every \emlkan{} edge evaluates strictly through branchless NVIDIA SFU primitives (\texttt{rsqrtf}, \texttt{sqrtf}, \texttt{expf}, \texttt{log1pf}), enabling NVRTC CUDA~C++ kernels with shared-memory tiling, warp-shuffle input gradients, and zero-spill parameter recomputation (matching FP32 PyTorch autograd within $\le 1.03\times 10^{-6}$ across eleven unit tests with zero 3-D intermediates). On RTX~3090 (24~GB, TF32 off, Table~\ref{tab:gpu_main}), Flash-\emlkan{} trains $1{,}048{,}576$ points in 13.67--13.82~ms (382--745~MB)---accelerating eager \emlkan{} $19.6\times$--$19.9\times$ ($19.9\times$--$38.8\times$ less VRAM), beating BSpline-KAN/LipKAN $18.0\times$--$18.2\times$ ($17.4\times$--$34.0\times$ less VRAM), matching FP32 cuBLAS MLP ($13.60$~ms) with $1.8\times$--$3.5\times$ less VRAM, and cutting $128\times 128$ VRAM $297\times$ ($41.5$~MB vs.\ $12.3$~GB). Supplementary Appendix~G (Tables~S-XVI--S-XVII) details $256^2$ GEMM trade-offs, a $1.05\text{M}$-node 2-D PDE solver ($9.03$~ms vs.\ $14.27$~ms MLP), and a 4-layer Transformer FFN test ($188.4$~MB vs.\ eager OOM).
+
+\begin{table}[t]
+\ieetblcol{RTX~3090 Scalability: 1M Collocation (\texttt{4$\to$32$\to$1}) and Wide \texttt{128$^2$} (\texttt{N=8,192}, TF32 Off)}{tab:gpu_main}{%
+\begin{tabularx}{\columnwidth}{Y{1.86}R{0.58}R{0.66}R{0.76}R{1.14}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture (Prec.)} & \textbf{1M Fwd} & \textbf{1M F+B} & \textbf{1M MB} & \textbf{128$^2$ F+B / MB}\\
+\midrule
+\rowcolor{tblhi}\tstrut\textbf{Flash-\emlkan{} (FP32)} & 2.83 & 13.82 & 745.1 & 5.84 / 42.8 \\
+\rowcolor{tblhi}\tstrut\textbf{Flash-\emlkan{} (BF16)} & 2.97 & 13.67 & \textbf{382.1} & 5.93 / \textbf{41.5} \\
+Eager \emlkan{} (FP32) & 86.64 & 271.40 & 14,821.1 & 177.20 / 12,313.9 \\
+BSpline-KAN (FP32) & 99.57 & 249.36 & 12,985.1 & 7.85 / 394.2 \\
+LipKAN (FP32) & 97.13 & 247.69 & 12,985.1 & 8.11 / 394.5 \\
+\rbfkan{} (FP32) & 19.52 & 54.92 & 4,517.1 & 1.94 / 158.2 \\
+MLP cuBLAS (FP32) & 7.66 & 13.60 & 1,321.2 & 0.18 / 45.2 \\
+MLP cuBLAS (BF16) & \textbf{1.45} & \textbf{5.07} & 670.1 & \textbf{0.14} / 43.2 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+One unifying geometric design, fifth-order $L_4$ closure paired with a $\delta$-independent softplus-logarithm, simultaneously resolves the optimization singularities, OOD divergence, graph bloat, and GPU memory bottlenecks dividing continuous scientific regression. Across 9,364 float64 runs (11 architectures, 52 benchmarks) and RTX~3090 profiling, distinct regimes emerge cleanly. Discrete GP (PyOperon) leads 15--30 node exact discovery on clean 1D/2D laws yet degrades under multi-variable Feynman physics ($94\times$), noisy aeroacoustics ($8.3\times$), and 5D--10D coupling ($100\times$--$380\times$). Localized spline/RBF KANs excel in-domain yet amplify noise and collapse outside knot support. Fixed additive Lipschitz regularization (LipKAN) mitigates KAN OOD blowup and retains advantages on periodic SRSD-hard waveforms and discontinuous tabular shifts yet imposes an $82\times$ clean bias floor, while unbounded multiplicative circuits (KAN~2.0, EQL) diverge under extreme shifts. Bounded Bilinear \emlkan{} unifies noise-resilient regression, safe physical extrapolation, certified float64 DAG compaction ($2.8\times$--$4.6\times$ smaller than pruned MLPs), and branchless GPU fusion matching FP32 cuBLAS MLP speed at one million points.
+
+\textbf{Operating Scope and Future Work:} Guided by $\mathbb{R}_{\exp}$ o-minimality and our empirical failure analysis, four extensions merit study: (i)~appending a bounded phase-modulated sinusoidal branch for multi-period wave laws, (ii)~combining bounded sub-models with piecewise gating for discontinuous tabular regimes such as Building Thermal Energy OOD, (iii)~tightening Theorem~\ref{thm:lipschitz}'s $10\times$--$40\times$ global spectral gap via interval propagation or LipSDP~\cite{fazlyab2019lipsdp}, and (iv)~extending our branchless CUDA kernel (Table~\ref{tab:gpu_main}, Supplementary Appendix~G) with second-order derivatives for neural PDEs and KAN-ODEs~\cite{koenig2024kanodes,wang2025kinn}.
+
+\section*{Acknowledgment and Declarations}
+{\sloppy\parskip=1.2pt
+\textbf{Funding \& Competing Interests:} Supported in part by the National Natural Science Foundation of China (No.~62272196) and the Guangzhou Basic and Applied Basic Research Foundation (No.~2024A04J9971). The authors declare no competing financial or non-financial interests.
+
+\textbf{Data and Code Availability:} Source code, all ten baselines, cached UCI datasets with SHA-256 provenance, matched pruning scripts, and float64 archives across all 9,364 runs are released under the MIT License at \GitHubRepoURL.
+
+\textbf{Declaration of AI-Assisted Technologies:} Artificial intelligence tools were only used for language translation and grammatical polishing during the preparation of this manuscript. All scientific concepts, mathematical derivations, code implementations, experimental protocols, and conclusions are the original work of the authors, who thoroughly verified and assume full responsibility for the content.
+\par}
+
+\IEEEtriggeratref{66}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\vskip -1.0\baselineskip plus -1fil
+\begin{IEEEbiographynophoto}{Yonghao Wu}
+is with the School of Electronic Science and Engineering (School of Microelectronics), South China Normal University, Foshan, Guangdong, China. His research interests include scientific machine learning, interpretable Kolmogorov--Arnold networks, verifiable symbolic compilation, and physics-informed modeling.
+\end{IEEEbiographynophoto}
+\vskip -1.5\baselineskip plus -1fil
+\begin{IEEEbiographynophoto}{Wensheng Gan}
+(Member, IEEE) received the B.S. degree in computer science from South China Normal University, Guangzhou, China, in 2013, and the Ph.D. degree in computer science and technology from the Harbin Institute of Technology (Shenzhen), China, in 2019. He was a Visiting Scholar with the University of Illinois Chicago, Chicago, IL, USA, from 2017 to 2019. He is currently an Associate Professor with the College of Cyber Security, Jinan University, Guangzhou, China. His research interests include data mining, artificial intelligence, big data analytics, and cybersecurity.
+\end{IEEEbiographynophoto}
+
+\end{document}

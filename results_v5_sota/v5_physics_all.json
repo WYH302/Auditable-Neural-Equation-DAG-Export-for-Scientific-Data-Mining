@@ -1,0 +1,3170 @@
+[
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_1",
+    "dataset_id": "feynman_I_12_1",
+    "dim": 2,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 3.4715183208382167e-06,
+    "test_nmse": 3.858471313936956e-06,
+    "test_r2": 0.9999961415286861,
+    "seconds": 4.2862016999861225,
+    "nonfinite": false,
+    "raw_tokens": 4733,
+    "cse_tokens": 2926,
+    "norm_err": 5.903601784199346e-16,
+    "pruned_1e4_tokens": 1576,
+    "pruned_1e4_pct": 50.892857142857146,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.2257906987683237e-05,
+        "test_nmse": 1.3454539787452653e-05,
+        "test_r2": 0.9999865454602126,
+        "seconds": 3.1060952999978326,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.199336942910253e-06,
+        "test_nmse": 3.58041193581245e-06,
+        "test_r2": 0.9999964195880642,
+        "seconds": 3.524305800005095,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.4715183208382167e-06,
+        "test_nmse": 3.858471313936956e-06,
+        "test_r2": 0.9999961415286861,
+        "seconds": 4.2862016999861225,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_1",
+    "dataset_id": "feynman_I_12_1",
+    "dim": 2,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 1.8153360258372331e-06,
+    "test_nmse": 1.6388754869900448e-06,
+    "test_r2": 0.999998361124513,
+    "seconds": 4.207748400018318,
+    "nonfinite": false,
+    "raw_tokens": 4726,
+    "cse_tokens": 2924,
+    "norm_err": 5.134776523858061e-16,
+    "pruned_1e4_tokens": 1607,
+    "pruned_1e4_pct": 50.0,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.0661192404494909e-05,
+        "test_nmse": 8.83030842161722e-06,
+        "test_r2": 0.9999911696915784,
+        "seconds": 3.1825691000267398,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 3.1776595702290197e-06,
+        "test_nmse": 3.3499090822758338e-06,
+        "test_r2": 0.9999966500909178,
+        "seconds": 3.448070499987807,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.8153360258372331e-06,
+        "test_nmse": 1.6388754869900448e-06,
+        "test_r2": 0.999998361124513,
+        "seconds": 4.207748400018318,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_1",
+    "dataset_id": "feynman_I_12_1",
+    "dim": 2,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 9.330372548417636e-06,
+    "test_nmse": 8.46115289381428e-06,
+    "test_r2": 0.9999915388471062,
+    "seconds": 4.232754800003022,
+    "nonfinite": false,
+    "raw_tokens": 4732,
+    "cse_tokens": 2925,
+    "norm_err": 5.864718834427591e-16,
+    "pruned_1e4_tokens": 1653,
+    "pruned_1e4_pct": 48.214285714285715,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 9.485104297332757e-06,
+        "test_nmse": 1.184661185025753e-05,
+        "test_r2": 0.9999881533881497,
+        "seconds": 3.141628600016702,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 9.344064828879519e-06,
+        "test_nmse": 9.243991342746875e-06,
+        "test_r2": 0.9999907560086573,
+        "seconds": 3.4735585999733303,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 9.330372548417636e-06,
+        "test_nmse": 8.46115289381428e-06,
+        "test_r2": 0.9999915388471062,
+        "seconds": 4.232754800003022,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_2",
+    "dataset_id": "feynman_I_12_2",
+    "dim": 4,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.00012219046196889073,
+    "test_nmse": 0.00011008126075823161,
+    "test_r2": 0.9998899187392418,
+    "seconds": 3.863897300005192,
+    "nonfinite": false,
+    "raw_tokens": 3637,
+    "cse_tokens": 2249,
+    "norm_err": 7.982066735875307e-16,
+    "pruned_1e4_tokens": 1473,
+    "pruned_1e4_pct": 37.5,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0003108864781120269,
+        "test_nmse": 0.00028158466874461576,
+        "test_r2": 0.9997184153312554,
+        "seconds": 3.3883272999955807,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00012219046196889073,
+        "test_nmse": 0.00011008126075823161,
+        "test_r2": 0.9998899187392418,
+        "seconds": 3.863897300005192,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0001465251167832502,
+        "test_nmse": 0.00011072544963521838,
+        "test_r2": 0.9998892745503648,
+        "seconds": 4.8445125999860466,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_10_7",
+    "dataset_id": "feynman_I_10_7",
+    "dim": 3,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 2.9142030987688984e-05,
+    "test_nmse": 3.418525749563613e-05,
+    "test_r2": 0.9999658147425043,
+    "seconds": 4.543592400004854,
+    "nonfinite": false,
+    "raw_tokens": 6029,
+    "cse_tokens": 3711,
+    "norm_err": 5.773133951816748e-16,
+    "pruned_1e4_tokens": 1633,
+    "pruned_1e4_pct": 61.80555555555556,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00014116639775591175,
+        "test_nmse": 0.0001685841458801906,
+        "test_r2": 0.9998314158541198,
+        "seconds": 3.2825709999888204,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 8.968034145662961e-05,
+        "test_nmse": 9.424008685008347e-05,
+        "test_r2": 0.9999057599131499,
+        "seconds": 3.7036267000075895,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.9142030987688984e-05,
+        "test_nmse": 3.418525749563613e-05,
+        "test_r2": 0.9999658147425043,
+        "seconds": 4.543592400004854,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_10_7",
+    "dataset_id": "feynman_I_10_7",
+    "dim": 3,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 1.769927895418905e-05,
+    "test_nmse": 2.185214519114928e-05,
+    "test_r2": 0.9999781478548089,
+    "seconds": 4.60825200000545,
+    "nonfinite": false,
+    "raw_tokens": 6013,
+    "cse_tokens": 3711,
+    "norm_err": 5.804821061743487e-16,
+    "pruned_1e4_tokens": 1707,
+    "pruned_1e4_pct": 59.02777777777778,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0003415509960042268,
+        "test_nmse": 0.0005029643127535449,
+        "test_r2": 0.9994970356872465,
+        "seconds": 3.3788316999853123,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.372812201508448e-05,
+        "test_nmse": 5.839256731815318e-05,
+        "test_r2": 0.9999416074326819,
+        "seconds": 3.8115309000131674,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.769927895418905e-05,
+        "test_nmse": 2.185214519114928e-05,
+        "test_r2": 0.9999781478548089,
+        "seconds": 4.60825200000545,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_10_7",
+    "dataset_id": "feynman_I_10_7",
+    "dim": 3,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 2.014014095332223e-05,
+    "test_nmse": 1.8074079485783397e-05,
+    "test_r2": 0.9999819259205143,
+    "seconds": 4.514257899980294,
+    "nonfinite": false,
+    "raw_tokens": 6028,
+    "cse_tokens": 3708,
+    "norm_err": 4.690179590632688e-16,
+    "pruned_1e4_tokens": 2136,
+    "pruned_1e4_pct": 46.52777777777778,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00020696708971059788,
+        "test_nmse": 0.0001903247206882808,
+        "test_r2": 0.9998096752793117,
+        "seconds": 3.264840699994238,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 7.312384411178192e-05,
+        "test_nmse": 6.760144435235757e-05,
+        "test_r2": 0.9999323985556476,
+        "seconds": 3.922946500009857,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.014014095332223e-05,
+        "test_nmse": 1.8074079485783397e-05,
+        "test_r2": 0.9999819259205143,
+        "seconds": 4.514257899980294,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_2",
+    "dataset_id": "feynman_I_12_2",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00016521825651403814,
+    "test_nmse": 0.0002474194678746997,
+    "test_r2": 0.9997525805321253,
+    "seconds": 4.8724983999854885,
+    "nonfinite": false,
+    "raw_tokens": 7281,
+    "cse_tokens": 4495,
+    "norm_err": 7.870837751864284e-16,
+    "pruned_1e4_tokens": 2534,
+    "pruned_1e4_pct": 47.15909090909091,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0005566637072364116,
+        "test_nmse": 0.00042055749616496426,
+        "test_r2": 0.999579442503835,
+        "seconds": 3.5005295000155456,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00020824032189367827,
+        "test_nmse": 0.00022613560581074397,
+        "test_r2": 0.9997738643941892,
+        "seconds": 3.9120451000053436,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00016521825651403814,
+        "test_nmse": 0.0002474194678746997,
+        "test_r2": 0.9997525805321253,
+        "seconds": 4.8724983999854885,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_10_9",
+    "dataset_id": "feynman_II_10_9",
+    "dim": 3,
+    "seed": 1,
+    "width": 2,
+    "val_nmse": 4.6197221196164045e-05,
+    "test_nmse": 4.823395847737483e-05,
+    "test_r2": 0.9999517660415226,
+    "seconds": 3.5427022999792825,
+    "nonfinite": false,
+    "raw_tokens": 1504,
+    "cse_tokens": 931,
+    "norm_err": 2.538496475693217e-16,
+    "pruned_1e4_tokens": 552,
+    "pruned_1e4_pct": 44.44444444444444,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 4.6197221196164045e-05,
+        "test_nmse": 4.823395847737483e-05,
+        "test_r2": 0.9999517660415226,
+        "seconds": 3.5427022999792825,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.6780837172201424e-05,
+        "test_nmse": 4.849815082897489e-05,
+        "test_r2": 0.999951501849171,
+        "seconds": 3.9895146999915596,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 4.704866495337141e-05,
+        "test_nmse": 4.7306124245907444e-05,
+        "test_r2": 0.9999526938757541,
+        "seconds": 4.562513600016246,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_4",
+    "dataset_id": "feynman_I_12_4",
+    "dim": 3,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 9.42800528703176e-05,
+    "test_nmse": 9.102975636536914e-05,
+    "test_r2": 0.9999089702436347,
+    "seconds": 3.9529246000165585,
+    "nonfinite": false,
+    "raw_tokens": 2994,
+    "cse_tokens": 1858,
+    "norm_err": 5.991062511464758e-16,
+    "pruned_1e4_tokens": 1291,
+    "pruned_1e4_pct": 33.333333333333336,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00031216615834637616,
+        "test_nmse": 0.00027822031062222486,
+        "test_r2": 0.9997217796893778,
+        "seconds": 3.4437625000136904,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 9.42800528703176e-05,
+        "test_nmse": 9.102975636536914e-05,
+        "test_r2": 0.9999089702436347,
+        "seconds": 3.9529246000165585,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0001680200364290185,
+        "test_nmse": 0.00015842356003596832,
+        "test_r2": 0.9998415764399641,
+        "seconds": 4.435095199994976,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_4",
+    "dataset_id": "feynman_I_12_4",
+    "dim": 3,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 5.406917761710801e-05,
+    "test_nmse": 5.155874538545403e-05,
+    "test_r2": 0.9999484412546146,
+    "seconds": 4.328596600011224,
+    "nonfinite": false,
+    "raw_tokens": 6014,
+    "cse_tokens": 3709,
+    "norm_err": 1.1157348907427682e-15,
+    "pruned_1e4_tokens": 1726,
+    "pruned_1e4_pct": 58.333333333333336,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0001017138833434165,
+        "test_nmse": 0.00010576482350388525,
+        "test_r2": 0.9998942351764961,
+        "seconds": 3.608939099998679,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00013856787849650154,
+        "test_nmse": 0.0001404720550452484,
+        "test_r2": 0.9998595279449548,
+        "seconds": 3.90895250000176,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 5.406917761710801e-05,
+        "test_nmse": 5.155874538545403e-05,
+        "test_r2": 0.9999484412546146,
+        "seconds": 4.328596600011224,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_10_9",
+    "dataset_id": "feynman_II_10_9",
+    "dim": 3,
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 4.5564078673311626e-05,
+    "test_nmse": 5.30402069764086e-05,
+    "test_r2": 0.9999469597930236,
+    "seconds": 3.905574499978684,
+    "nonfinite": false,
+    "raw_tokens": 3009,
+    "cse_tokens": 1857,
+    "norm_err": 5.401649321510476e-16,
+    "pruned_1e4_tokens": 994,
+    "pruned_1e4_pct": 51.388888888888886,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 6.72299805537294e-05,
+        "test_nmse": 6.802855486916372e-05,
+        "test_r2": 0.9999319714451308,
+        "seconds": 3.5213434000033885,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.5564078673311626e-05,
+        "test_nmse": 5.30402069764086e-05,
+        "test_r2": 0.9999469597930236,
+        "seconds": 3.905574499978684,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 6.060648934902539e-05,
+        "test_nmse": 6.144902975089626e-05,
+        "test_r2": 0.9999385509702491,
+        "seconds": 4.452754099998856,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_4",
+    "dataset_id": "feynman_I_12_4",
+    "dim": 3,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 8.743736731615069e-05,
+    "test_nmse": 7.993997079736765e-05,
+    "test_r2": 0.9999200600292026,
+    "seconds": 4.370463400002336,
+    "nonfinite": false,
+    "raw_tokens": 6001,
+    "cse_tokens": 3711,
+    "norm_err": 8.722471334536672e-16,
+    "pruned_1e4_tokens": 2306,
+    "pruned_1e4_pct": 40.97222222222222,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0003082862972164492,
+        "test_nmse": 0.00029093245523277664,
+        "test_r2": 0.9997090675447672,
+        "seconds": 3.6832405000168364,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00010932906764510169,
+        "test_nmse": 0.00010451002101691304,
+        "test_r2": 0.999895489978983,
+        "seconds": 3.913989299995592,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 8.743736731615069e-05,
+        "test_nmse": 7.993997079736765e-05,
+        "test_r2": 0.9999200600292026,
+        "seconds": 4.370463400002336,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_10_9",
+    "dataset_id": "feynman_II_10_9",
+    "dim": 3,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 2.3018125044930013e-05,
+    "test_nmse": 2.1786548184524623e-05,
+    "test_r2": 0.9999782134518155,
+    "seconds": 3.8913426999934018,
+    "nonfinite": false,
+    "raw_tokens": 3003,
+    "cse_tokens": 1858,
+    "norm_err": 3.7551872668142667e-16,
+    "pruned_1e4_tokens": 1243,
+    "pruned_1e4_pct": 36.111111111111114,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.6648381185946844e-05,
+        "test_nmse": 2.467841489972844e-05,
+        "test_r2": 0.9999753215851003,
+        "seconds": 3.580627299990738,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.3018125044930013e-05,
+        "test_nmse": 2.1786548184524623e-05,
+        "test_r2": 0.9999782134518155,
+        "seconds": 3.8913426999934018,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 6.217623749165629e-05,
+        "test_nmse": 4.8469980198291545e-05,
+        "test_r2": 0.9999515300198017,
+        "seconds": 4.530379899981199,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_I_12_2",
+    "dataset_id": "feynman_I_12_2",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.00014113736184295333,
+    "test_nmse": 0.0015844269087033505,
+    "test_r2": 0.9984155730912967,
+    "seconds": 4.704180100001395,
+    "nonfinite": false,
+    "raw_tokens": 7294,
+    "cse_tokens": 4494,
+    "norm_err": 8.262311596247672e-16,
+    "pruned_1e4_tokens": 2259,
+    "pruned_1e4_pct": 54.54545454545455,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00032436587517067423,
+        "test_nmse": 0.0013236959121230385,
+        "test_r2": 0.998676304087877,
+        "seconds": 3.840482300001895,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0003215864751850305,
+        "test_nmse": 0.00251787278558826,
+        "test_r2": 0.9974821272144118,
+        "seconds": 4.087209799996344,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00014113736184295333,
+        "test_nmse": 0.0015844269087033505,
+        "test_r2": 0.9984155730912967,
+        "seconds": 4.704180100001395,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_27",
+    "dataset_id": "feynman_II_11_27",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00019783621209894944,
+    "test_nmse": 0.00019554958746371414,
+    "test_r2": 0.9998044504125363,
+    "seconds": 5.2846139000030234,
+    "nonfinite": false,
+    "raw_tokens": 7280,
+    "cse_tokens": 4495,
+    "norm_err": 1.5827551452884269e-15,
+    "pruned_1e4_tokens": 2509,
+    "pruned_1e4_pct": 48.29545454545455,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0005319158273143662,
+        "test_nmse": 0.00043617308530985894,
+        "test_r2": 0.9995638269146901,
+        "seconds": 3.608419500000309,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0002840429358301006,
+        "test_nmse": 0.0002565879347602253,
+        "test_r2": 0.9997434120652398,
+        "seconds": 4.081598499993561,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00019783621209894944,
+        "test_nmse": 0.00019554958746371414,
+        "test_r2": 0.9998044504125363,
+        "seconds": 5.2846139000030234,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_28",
+    "dataset_id": "feynman_II_11_28",
+    "dim": 2,
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 7.140734429129009e-06,
+    "test_nmse": 8.955883540981683e-06,
+    "test_r2": 0.999991044116459,
+    "seconds": 3.518995199992787,
+    "nonfinite": false,
+    "raw_tokens": 2358,
+    "cse_tokens": 1463,
+    "norm_err": 3.758761930542494e-16,
+    "pruned_1e4_tokens": 712,
+    "pruned_1e4_pct": 55.357142857142854,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 3.087087710219575e-05,
+        "test_nmse": 3.624701260660354e-05,
+        "test_r2": 0.9999637529873934,
+        "seconds": 3.3323500999831595,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 7.140734429129009e-06,
+        "test_nmse": 8.955883540981683e-06,
+        "test_r2": 0.999991044116459,
+        "seconds": 3.518995199992787,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 8.17316595289329e-06,
+        "test_nmse": 6.43133814852798e-06,
+        "test_r2": 0.9999935686618515,
+        "seconds": 4.140330599999288,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_28",
+    "dataset_id": "feynman_II_11_28",
+    "dim": 2,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 2.0421267851524556e-05,
+    "test_nmse": 1.7104310612324616e-05,
+    "test_r2": 0.9999828956893877,
+    "seconds": 4.069790400011698,
+    "nonfinite": false,
+    "raw_tokens": 4709,
+    "cse_tokens": 2925,
+    "norm_err": 5.606431420452783e-16,
+    "pruned_1e4_tokens": 1721,
+    "pruned_1e4_pct": 46.42857142857143,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 3.472944558749837e-05,
+        "test_nmse": 3.506513310994541e-05,
+        "test_r2": 0.9999649348668901,
+        "seconds": 3.2901673000014853,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 3.8333964009330485e-05,
+        "test_nmse": 3.636752269939536e-05,
+        "test_r2": 0.9999636324773006,
+        "seconds": 3.537929400015855,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.0421267851524556e-05,
+        "test_nmse": 1.7104310612324616e-05,
+        "test_r2": 0.9999828956893877,
+        "seconds": 4.069790400011698,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_28",
+    "dataset_id": "feynman_II_11_28",
+    "dim": 2,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 4.250671537440454e-06,
+    "test_nmse": 4.5847366442586244e-06,
+    "test_r2": 0.9999954152633558,
+    "seconds": 4.259966899990104,
+    "nonfinite": false,
+    "raw_tokens": 4700,
+    "cse_tokens": 2925,
+    "norm_err": 3.6411796517767e-16,
+    "pruned_1e4_tokens": 1655,
+    "pruned_1e4_pct": 47.32142857142857,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 3.5782825487039954e-05,
+        "test_nmse": 3.690557007302464e-05,
+        "test_r2": 0.9999630944299269,
+        "seconds": 3.3747840999858454,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 1.0170237825303143e-05,
+        "test_nmse": 1.0734625221367664e-05,
+        "test_r2": 0.9999892653747786,
+        "seconds": 3.548425400018459,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 4.250671537440454e-06,
+        "test_nmse": 4.5847366442586244e-06,
+        "test_r2": 0.9999954152633558,
+        "seconds": 4.259966899990104,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_13_17",
+    "dataset_id": "feynman_II_13_17",
+    "dim": 4,
+    "seed": 1,
+    "width": 2,
+    "val_nmse": 0.00014530158949239942,
+    "test_nmse": 0.0001688563479149395,
+    "test_r2": 0.999831143652085,
+    "seconds": 3.6326016999955755,
+    "nonfinite": false,
+    "raw_tokens": 1815,
+    "cse_tokens": 1124,
+    "norm_err": 3.862809813662067e-16,
+    "pruned_1e4_tokens": 969,
+    "pruned_1e4_pct": 13.636363636363637,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00014530158949239942,
+        "test_nmse": 0.0001688563479149395,
+        "test_r2": 0.999831143652085,
+        "seconds": 3.6326016999955755,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0002610814322431127,
+        "test_nmse": 8.352547544376769e-05,
+        "test_r2": 0.9999164745245562,
+        "seconds": 4.084838200011291,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0002193315573003005,
+        "test_nmse": 0.0002553250056136147,
+        "test_r2": 0.9997446749943864,
+        "seconds": 5.01470369999879,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_27",
+    "dataset_id": "feynman_II_11_27",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00018978285243334043,
+    "test_nmse": 0.00019044361428279614,
+    "test_r2": 0.9998095563857172,
+    "seconds": 4.896635199984303,
+    "nonfinite": false,
+    "raw_tokens": 7295,
+    "cse_tokens": 4494,
+    "norm_err": 6.644702241611943e-16,
+    "pruned_1e4_tokens": 2472,
+    "pruned_1e4_pct": 48.86363636363637,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0002668471002379001,
+        "test_nmse": 0.0002424717763345446,
+        "test_r2": 0.9997575282236655,
+        "seconds": 3.725547200010624,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0003156166913529076,
+        "test_nmse": 0.00028772626502588826,
+        "test_r2": 0.9997122737349741,
+        "seconds": 3.9653591999958735,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00018978285243334043,
+        "test_nmse": 0.00019044361428279614,
+        "test_r2": 0.9998095563857172,
+        "seconds": 4.896635199984303,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_11_27",
+    "dataset_id": "feynman_II_11_27",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.00012813186829261906,
+    "test_nmse": 0.00014724820856584536,
+    "test_r2": 0.9998527517914342,
+    "seconds": 4.9389687000075355,
+    "nonfinite": false,
+    "raw_tokens": 7289,
+    "cse_tokens": 4493,
+    "norm_err": 1.0937731016634535e-15,
+    "pruned_1e4_tokens": 2609,
+    "pruned_1e4_pct": 45.45454545454545,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00039210676201398265,
+        "test_nmse": 0.000549256283508218,
+        "test_r2": 0.9994507437164918,
+        "seconds": 3.579577299999073,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0002863512889958866,
+        "test_nmse": 0.00032120657061369577,
+        "test_r2": 0.9996787934293863,
+        "seconds": 3.9609345000062604,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00012813186829261906,
+        "test_nmse": 0.00014724820856584536,
+        "test_r2": 0.9998527517914342,
+        "seconds": 4.9389687000075355,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_13_17",
+    "dataset_id": "feynman_II_13_17",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.000302576487556685,
+    "test_nmse": 0.0006284647588015787,
+    "test_r2": 0.9993715352411984,
+    "seconds": 4.962318399979267,
+    "nonfinite": false,
+    "raw_tokens": 7283,
+    "cse_tokens": 4495,
+    "norm_err": 2.9313927344167726e-16,
+    "pruned_1e4_tokens": 2466,
+    "pruned_1e4_pct": 48.29545454545455,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0004462214728413959,
+        "test_nmse": 0.0008403435928531985,
+        "test_r2": 0.9991596564071468,
+        "seconds": 3.612932699994417,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0011323146870011057,
+        "test_nmse": 0.0017179238127268527,
+        "test_r2": 0.9982820761872732,
+        "seconds": 3.9690997000143398,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.000302576487556685,
+        "test_nmse": 0.0006284647588015787,
+        "test_r2": 0.9993715352411984,
+        "seconds": 4.962318399979267,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_II_13_17",
+    "dataset_id": "feynman_II_13_17",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.0003140072316731894,
+    "test_nmse": 0.00016640868045650594,
+    "test_r2": 0.9998335913195435,
+    "seconds": 5.013458500005072,
+    "nonfinite": false,
+    "raw_tokens": 7279,
+    "cse_tokens": 4492,
+    "norm_err": 8.127245422624621e-16,
+    "pruned_1e4_tokens": 3027,
+    "pruned_1e4_pct": 34.65909090909091,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0004492488491928509,
+        "test_nmse": 0.0002018905482777667,
+        "test_r2": 0.9997981094517222,
+        "seconds": 3.4763673999987077,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.001966566728762813,
+        "test_nmse": 0.0011361634921655374,
+        "test_r2": 0.9988638365078345,
+        "seconds": 4.375463300006231,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0003140072316731894,
+        "test_nmse": 0.00016640868045650594,
+        "test_r2": 0.9998335913195435,
+        "seconds": 5.013458500005072,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_10_19",
+    "dataset_id": "feynman_III_10_19",
+    "dim": 4,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 5.782887314116449e-05,
+    "test_nmse": 6.601036710801356e-05,
+    "test_r2": 0.999933989632892,
+    "seconds": 4.774376900022617,
+    "nonfinite": false,
+    "raw_tokens": 3655,
+    "cse_tokens": 2248,
+    "norm_err": 5.253397038473979e-16,
+    "pruned_1e4_tokens": 1656,
+    "pruned_1e4_pct": 29.545454545454547,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00022669439629806478,
+        "test_nmse": 0.0002506113867623125,
+        "test_r2": 0.9997493886132377,
+        "seconds": 4.014056599989999,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 5.782887314116449e-05,
+        "test_nmse": 6.601036710801356e-05,
+        "test_r2": 0.999933989632892,
+        "seconds": 4.774376900022617,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 8.634365372828869e-05,
+        "test_nmse": 8.066651843192585e-05,
+        "test_r2": 0.999919333481568,
+        "seconds": 5.88846879999619,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_10_19",
+    "dataset_id": "feynman_III_10_19",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00014250549426789963,
+    "test_nmse": 0.00010442264393639784,
+    "test_r2": 0.9998955773560636,
+    "seconds": 5.901165300019784,
+    "nonfinite": false,
+    "raw_tokens": 7302,
+    "cse_tokens": 4495,
+    "norm_err": 5.468742166355178e-16,
+    "pruned_1e4_tokens": 2166,
+    "pruned_1e4_pct": 56.81818181818182,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00031176970018062316,
+        "test_nmse": 0.0002760091402892833,
+        "test_r2": 0.9997239908597108,
+        "seconds": 3.959299199981615,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00022894071217200546,
+        "test_nmse": 0.0002497801430232831,
+        "test_r2": 0.9997502198569768,
+        "seconds": 4.353196799987927,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00014250549426789963,
+        "test_nmse": 0.00010442264393639784,
+        "test_r2": 0.9998955773560636,
+        "seconds": 5.901165300019784,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_12_43",
+    "dataset_id": "feynman_III_12_43",
+    "dim": 2,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 7.908834555539062e-06,
+    "test_nmse": 8.344054584210443e-06,
+    "test_r2": 0.9999916559454158,
+    "seconds": 4.773545700008981,
+    "nonfinite": false,
+    "raw_tokens": 2368,
+    "cse_tokens": 1464,
+    "norm_err": 5.728727724788663e-16,
+    "pruned_1e4_tokens": 843,
+    "pruned_1e4_pct": 46.42857142857143,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.3762073346426319e-05,
+        "test_nmse": 9.87052385990577e-06,
+        "test_r2": 0.9999901294761401,
+        "seconds": 3.6255929000035394,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 7.908834555539062e-06,
+        "test_nmse": 8.344054584210443e-06,
+        "test_r2": 0.9999916559454158,
+        "seconds": 4.773545700008981,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 9.146290691798532e-06,
+        "test_nmse": 8.73861877108509e-06,
+        "test_r2": 0.999991261381229,
+        "seconds": 5.13561430000118,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_12_43",
+    "dataset_id": "feynman_III_12_43",
+    "dim": 2,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 2.174712152562713e-06,
+    "test_nmse": 2.1228698358452347e-06,
+    "test_r2": 0.9999978771301642,
+    "seconds": 5.063388999988092,
+    "nonfinite": false,
+    "raw_tokens": 4728,
+    "cse_tokens": 2926,
+    "norm_err": 6.954994266879389e-16,
+    "pruned_1e4_tokens": 1482,
+    "pruned_1e4_pct": 54.464285714285715,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 8.490529812282816e-06,
+        "test_nmse": 8.71261684624022e-06,
+        "test_r2": 0.9999912873831538,
+        "seconds": 3.6071745000081137,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 3.1727804844808986e-06,
+        "test_nmse": 3.0451145536364644e-06,
+        "test_r2": 0.9999969548854464,
+        "seconds": 4.714068300003419,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.174712152562713e-06,
+        "test_nmse": 2.1228698358452347e-06,
+        "test_r2": 0.9999978771301642,
+        "seconds": 5.063388999988092,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_12_43",
+    "dataset_id": "feynman_III_12_43",
+    "dim": 2,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 2.273880328725311e-06,
+    "test_nmse": 1.7006127440827883e-06,
+    "test_r2": 0.9999982993872559,
+    "seconds": 5.190137600002345,
+    "nonfinite": false,
+    "raw_tokens": 4724,
+    "cse_tokens": 2924,
+    "norm_err": 5.614617790956638e-16,
+    "pruned_1e4_tokens": 1622,
+    "pruned_1e4_pct": 49.107142857142854,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 8.040629927155273e-06,
+        "test_nmse": 7.057125569951328e-06,
+        "test_r2": 0.9999929428744301,
+        "seconds": 3.5944069999968633,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.674900058683198e-06,
+        "test_nmse": 2.289552595026417e-06,
+        "test_r2": 0.9999977104474049,
+        "seconds": 4.820757400011644,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.273880328725311e-06,
+        "test_nmse": 1.7006127440827883e-06,
+        "test_r2": 0.9999982993872559,
+        "seconds": 5.190137600002345,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_10_19",
+    "dataset_id": "feynman_III_10_19",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00015773444892740852,
+    "test_nmse": 0.000167321471100231,
+    "test_r2": 0.9998326785288998,
+    "seconds": 5.9727865000022575,
+    "nonfinite": false,
+    "raw_tokens": 7309,
+    "cse_tokens": 4494,
+    "norm_err": 7.647607784339716e-16,
+    "pruned_1e4_tokens": 2863,
+    "pruned_1e4_pct": 39.20454545454545,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00017664451146003792,
+        "test_nmse": 0.00019183936661682936,
+        "test_r2": 0.9998081606333832,
+        "seconds": 4.1213582000054885,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0002146728642773854,
+        "test_nmse": 0.0002261457879350672,
+        "test_r2": 0.9997738542120649,
+        "seconds": 4.536456200003158,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00015773444892740852,
+        "test_nmse": 0.000167321471100231,
+        "test_r2": 0.9998326785288998,
+        "seconds": 5.9727865000022575,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_13_18",
+    "dataset_id": "feynman_III_13_18",
+    "dim": 4,
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 0.000139670428092084,
+    "test_nmse": 9.573696994561472e-05,
+    "test_r2": 0.9999042630300544,
+    "seconds": 3.9654126000241376,
+    "nonfinite": false,
+    "raw_tokens": 1823,
+    "cse_tokens": 1126,
+    "norm_err": 1.880965562513299e-15,
+    "pruned_1e4_tokens": 790,
+    "pruned_1e4_pct": 34.09090909090909,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.000139670428092084,
+        "test_nmse": 9.573696994561472e-05,
+        "test_r2": 0.9999042630300544,
+        "seconds": 3.9654126000241376,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0001807088328532309,
+        "test_nmse": 0.00017864062948767754,
+        "test_r2": 0.9998213593705123,
+        "seconds": 5.404422100022202,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00019012013294609345,
+        "test_nmse": 0.00015556444629886702,
+        "test_r2": 0.9998444355537012,
+        "seconds": 6.0425007000158075,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_13_18",
+    "dataset_id": "feynman_III_13_18",
+    "dim": 4,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.00010759195534383448,
+    "test_nmse": 0.0002350286813387708,
+    "test_r2": 0.9997649713186613,
+    "seconds": 5.381971599999815,
+    "nonfinite": false,
+    "raw_tokens": 3644,
+    "cse_tokens": 2249,
+    "norm_err": 8.421757924223849e-16,
+    "pruned_1e4_tokens": 1164,
+    "pruned_1e4_pct": 52.27272727272727,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00032726644705702193,
+        "test_nmse": 0.0006182965124834596,
+        "test_r2": 0.9993817034875165,
+        "seconds": 5.018256800016388,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00010759195534383448,
+        "test_nmse": 0.0002350286813387708,
+        "test_r2": 0.9997649713186613,
+        "seconds": 5.381971599999815,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00012512398188672832,
+        "test_nmse": 0.00017840150735602553,
+        "test_r2": 0.999821598492644,
+        "seconds": 5.465575800015358,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_15_12",
+    "dataset_id": "feynman_III_15_12",
+    "dim": 3,
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.10635752604428511,
+    "test_nmse": 0.10026972091495459,
+    "test_r2": 0.8997302790850454,
+    "seconds": 4.817062599991914,
+    "nonfinite": false,
+    "raw_tokens": 3014,
+    "cse_tokens": 1857,
+    "norm_err": 3.2338750883394033e-15,
+    "pruned_1e4_tokens": 1710,
+    "pruned_1e4_pct": 9.722222222222221,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.2271090178205221,
+        "test_nmse": 0.2262612505358407,
+        "test_r2": 0.7737387494641593,
+        "seconds": 4.357873500004644,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.10635752604428511,
+        "test_nmse": 0.10026972091495459,
+        "test_r2": 0.8997302790850454,
+        "seconds": 4.817062599991914,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.20516975686143588,
+        "test_nmse": 0.20142346647395978,
+        "test_r2": 0.7985765335260402,
+        "seconds": 5.289638300018851,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_13_18",
+    "dataset_id": "feynman_III_13_18",
+    "dim": 4,
+    "seed": 2,
+    "width": 2,
+    "val_nmse": 5.1941043359445296e-05,
+    "test_nmse": 6.117066263808064e-05,
+    "test_r2": 0.9999388293373619,
+    "seconds": 4.562113699998008,
+    "nonfinite": false,
+    "raw_tokens": 1826,
+    "cse_tokens": 1127,
+    "norm_err": 3.8237975171518197e-16,
+    "pruned_1e4_tokens": 946,
+    "pruned_1e4_pct": 18.181818181818183,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 5.1941043359445296e-05,
+        "test_nmse": 6.117066263808064e-05,
+        "test_r2": 0.9999388293373619,
+        "seconds": 4.562113699998008,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0001968257652790877,
+        "test_nmse": 0.00022658645482140748,
+        "test_r2": 0.9997734135451786,
+        "seconds": 4.94155220000539,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 9.310217074280296e-05,
+        "test_nmse": 0.000109800389295039,
+        "test_r2": 0.9998901996107049,
+        "seconds": 5.600364800018724,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_15_12",
+    "dataset_id": "feynman_III_15_12",
+    "dim": 3,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.11253184637116968,
+    "test_nmse": 0.10587861154773309,
+    "test_r2": 0.894121388452267,
+    "seconds": 4.814624699996784,
+    "nonfinite": false,
+    "raw_tokens": 3009,
+    "cse_tokens": 1855,
+    "norm_err": 3.967949400401092e-15,
+    "pruned_1e4_tokens": 1404,
+    "pruned_1e4_pct": 26.38888888888889,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.20639189599399171,
+        "test_nmse": 0.20612791023582594,
+        "test_r2": 0.793872089764174,
+        "seconds": 4.365749799995683,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.11253184637116968,
+        "test_nmse": 0.10587861154773309,
+        "test_r2": 0.894121388452267,
+        "seconds": 4.814624699996784,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.24667276873692515,
+        "test_nmse": 0.25683737506830323,
+        "test_r2": 0.7431626249316967,
+        "seconds": 5.309388599998783,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "Feynman-PMLB",
+    "key": "pmlb__feynman_III_15_12",
+    "dataset_id": "feynman_III_15_12",
+    "dim": 3,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 0.20149627009916254,
+    "test_nmse": 0.17645146434981773,
+    "test_r2": 0.8235485356501823,
+    "seconds": 4.760041200002888,
+    "nonfinite": false,
+    "raw_tokens": 3016,
+    "cse_tokens": 1858,
+    "norm_err": 2.450843571852267e-15,
+    "pruned_1e4_tokens": 1590,
+    "pruned_1e4_pct": 16.666666666666668,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.26139050076576087,
+        "test_nmse": 0.24539873059388345,
+        "test_r2": 0.7546012694061166,
+        "seconds": 4.421407599991653,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.20149627009916254,
+        "test_nmse": 0.17645146434981773,
+        "test_r2": 0.8235485356501823,
+        "seconds": 4.760041200002888,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.2182116609666236,
+        "test_nmse": 0.1931989961319902,
+        "test_r2": 0.8068010038680098,
+        "seconds": 5.331816300022183,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3t",
+    "dataset_id": "feynman-i.15.3t",
+    "dim": 3,
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 3.197837600907168e-06,
+    "test_nmse": 3.844467946769662e-06,
+    "test_r2": 0.9999961555320532,
+    "seconds": 4.314718300011009,
+    "nonfinite": false,
+    "raw_tokens": 1486,
+    "cse_tokens": 931,
+    "norm_err": 5.437534900472255e-16,
+    "pruned_1e4_tokens": 816,
+    "pruned_1e4_pct": 13.88888888888889,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 3.197837600907168e-06,
+        "test_nmse": 3.844467946769662e-06,
+        "test_r2": 0.9999961555320532,
+        "seconds": 4.314718300011009,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 1.7133970181378696e-05,
+        "test_nmse": 1.6802841068134764e-05,
+        "test_r2": 0.9999831971589319,
+        "seconds": 4.742127100005746,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.29705031097647e-05,
+        "test_nmse": 1.122102714205762e-05,
+        "test_r2": 0.999988778972858,
+        "seconds": 5.280926300009014,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3t",
+    "dataset_id": "feynman-i.15.3t",
+    "dim": 3,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 2.3943447411284675e-06,
+    "test_nmse": 2.826372757052297e-06,
+    "test_r2": 0.9999971736272429,
+    "seconds": 4.767449500010116,
+    "nonfinite": false,
+    "raw_tokens": 2979,
+    "cse_tokens": 1862,
+    "norm_err": 4.0781447703614865e-16,
+    "pruned_1e4_tokens": 1065,
+    "pruned_1e4_pct": 47.22222222222222,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.9661302551066032e-05,
+        "test_nmse": 2.1916149731940942e-05,
+        "test_r2": 0.9999780838502681,
+        "seconds": 4.30523009999888,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.3943447411284675e-06,
+        "test_nmse": 2.826372757052297e-06,
+        "test_r2": 0.9999971736272429,
+        "seconds": 4.767449500010116,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.8375037851623606e-05,
+        "test_nmse": 1.906577365064536e-05,
+        "test_r2": 0.9999809342263494,
+        "seconds": 5.192158799996832,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3t",
+    "dataset_id": "feynman-i.15.3t",
+    "dim": 3,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 5.528982702132571e-06,
+    "test_nmse": 5.864165440267535e-06,
+    "test_r2": 0.9999941358345598,
+    "seconds": 5.368188300024485,
+    "nonfinite": false,
+    "raw_tokens": 5986,
+    "cse_tokens": 3726,
+    "norm_err": 6.794042635681378e-16,
+    "pruned_1e4_tokens": 1557,
+    "pruned_1e4_pct": 63.19444444444444,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.874330067418111e-05,
+        "test_nmse": 1.9742175882076175e-05,
+        "test_r2": 0.9999802578241179,
+        "seconds": 4.362095299991779,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.191114031475022e-05,
+        "test_nmse": 2.723576082172828e-05,
+        "test_r2": 0.9999727642391782,
+        "seconds": 4.8522655999986455,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 5.528982702132571e-06,
+        "test_nmse": 5.864165440267535e-06,
+        "test_r2": 0.9999941358345598,
+        "seconds": 5.368188300024485,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3x",
+    "dataset_id": "feynman-i.15.3x",
+    "dim": 3,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.00026618849629795574,
+    "test_nmse": 0.0001082700074191445,
+    "test_r2": 0.9998917299925808,
+    "seconds": 5.037829799985047,
+    "nonfinite": false,
+    "raw_tokens": 5985,
+    "cse_tokens": 3727,
+    "norm_err": 9.03414863826411e-16,
+    "pruned_1e4_tokens": 2666,
+    "pruned_1e4_pct": 30.555555555555557,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00104335290925416,
+        "test_nmse": 0.0009733215822863132,
+        "test_r2": 0.9990266784177136,
+        "seconds": 4.3829087000049185,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.001131510172319399,
+        "test_nmse": 0.00047195218749109517,
+        "test_r2": 0.9995280478125089,
+        "seconds": 4.942827699996997,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00026618849629795574,
+        "test_nmse": 0.0001082700074191445,
+        "test_r2": 0.9998917299925808,
+        "seconds": 5.037829799985047,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.20",
+    "dataset_id": "feynman-ii.11.20",
+    "dim": 4,
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 0.17893054155196614,
+    "test_nmse": 0.1873952035629073,
+    "test_r2": 0.8126047964370927,
+    "seconds": 4.46745340002235,
+    "nonfinite": false,
+    "raw_tokens": 1821,
+    "cse_tokens": 1129,
+    "norm_err": 2.494628559912497e-15,
+    "pruned_1e4_tokens": 1035,
+    "pruned_1e4_pct": 9.090909090909092,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.17893054155196614,
+        "test_nmse": 0.1873952035629073,
+        "test_r2": 0.8126047964370927,
+        "seconds": 4.46745340002235,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.3494575149601804,
+        "test_nmse": 0.17257464368629583,
+        "test_r2": 0.8274253563137042,
+        "seconds": 4.834870200022124,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.4700365469173164,
+        "test_nmse": 0.31959678097208294,
+        "test_r2": 0.680403219027917,
+        "seconds": 5.31039420000161,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3x",
+    "dataset_id": "feynman-i.15.3x",
+    "dim": 3,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00025826719532893056,
+    "test_nmse": 0.00012498581635170036,
+    "test_r2": 0.9998750141836483,
+    "seconds": 5.077168299991172,
+    "nonfinite": false,
+    "raw_tokens": 5980,
+    "cse_tokens": 3725,
+    "norm_err": 6.527195800779013e-16,
+    "pruned_1e4_tokens": 2630,
+    "pruned_1e4_pct": 32.638888888888886,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0007137635307563487,
+        "test_nmse": 0.000719406291813478,
+        "test_r2": 0.9992805937081866,
+        "seconds": 4.2263418000075035,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0003867888937305454,
+        "test_nmse": 0.00025273588879586533,
+        "test_r2": 0.9997472641112042,
+        "seconds": 4.752266399998916,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00025826719532893056,
+        "test_nmse": 0.00012498581635170036,
+        "test_r2": 0.9998750141836483,
+        "seconds": 5.077168299991172,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.15.3x",
+    "dataset_id": "feynman-i.15.3x",
+    "dim": 3,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.0002767247482280074,
+    "test_nmse": 8.172622683017825e-05,
+    "test_r2": 0.9999182737731698,
+    "seconds": 5.142356900003506,
+    "nonfinite": false,
+    "raw_tokens": 5977,
+    "cse_tokens": 3729,
+    "norm_err": 5.59256688204093e-16,
+    "pruned_1e4_tokens": 2829,
+    "pruned_1e4_pct": 26.38888888888889,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0009520397211019379,
+        "test_nmse": 0.000928942655606134,
+        "test_r2": 0.9990710573443938,
+        "seconds": 4.181149300013203,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0003136462069585366,
+        "test_nmse": 0.00011393990289091497,
+        "test_r2": 0.9998860600971091,
+        "seconds": 4.778034299990395,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0002767247482280074,
+        "test_nmse": 8.172622683017825e-05,
+        "test_r2": 0.9999182737731698,
+        "seconds": 5.142356900003506,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.29.16",
+    "dataset_id": "feynman-i.29.16",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.03509252709188066,
+    "test_nmse": 0.03475541852819036,
+    "test_r2": 0.9652445814718096,
+    "seconds": 5.472631599986926,
+    "nonfinite": false,
+    "raw_tokens": 7247,
+    "cse_tokens": 4497,
+    "norm_err": 8.333402060083119e-16,
+    "pruned_1e4_tokens": 2962,
+    "pruned_1e4_pct": 38.06818181818182,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.1508548207542031,
+        "test_nmse": 0.14197798502219205,
+        "test_r2": 0.858022014977808,
+        "seconds": 4.285196899989387,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.05370890319252794,
+        "test_nmse": 0.05170254003328614,
+        "test_r2": 0.9482974599667139,
+        "seconds": 4.938699899998028,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.03509252709188066,
+        "test_nmse": 0.03475541852819036,
+        "test_r2": 0.9652445814718096,
+        "seconds": 5.472631599986926,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.29.16",
+    "dataset_id": "feynman-i.29.16",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.032550310586994625,
+    "test_nmse": 0.0395992749321373,
+    "test_r2": 0.9604007250678627,
+    "seconds": 5.366621099994518,
+    "nonfinite": false,
+    "raw_tokens": 7267,
+    "cse_tokens": 4495,
+    "norm_err": 9.699372058250417e-16,
+    "pruned_1e4_tokens": 2913,
+    "pruned_1e4_pct": 38.63636363636363,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.15333886883890527,
+        "test_nmse": 0.1489535881577412,
+        "test_r2": 0.8510464118422588,
+        "seconds": 4.367870899994159,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.037430812178124294,
+        "test_nmse": 0.03971306959850012,
+        "test_r2": 0.9602869304014999,
+        "seconds": 5.082344299997203,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.032550310586994625,
+        "test_nmse": 0.0395992749321373,
+        "test_r2": 0.9604007250678627,
+        "seconds": 5.366621099994518,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.20",
+    "dataset_id": "feynman-ii.11.20",
+    "dim": 4,
+    "seed": 1,
+    "width": 2,
+    "val_nmse": 0.1894923016605042,
+    "test_nmse": 0.397965524446702,
+    "test_r2": 0.602034475553298,
+    "seconds": 4.5162493999814615,
+    "nonfinite": false,
+    "raw_tokens": 1818,
+    "cse_tokens": 1130,
+    "norm_err": 2.9987202856788364e-15,
+    "pruned_1e4_tokens": 1035,
+    "pruned_1e4_pct": 9.090909090909092,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.1894923016605042,
+        "test_nmse": 0.397965524446702,
+        "test_r2": 0.602034475553298,
+        "seconds": 4.5162493999814615,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.2133701923874635,
+        "test_nmse": 0.3111896238677493,
+        "test_r2": 0.6888103761322507,
+        "seconds": 4.897090600017691,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.4792701866032185,
+        "test_nmse": 0.3372509632404002,
+        "test_r2": 0.6627490367595998,
+        "seconds": 5.644032200012589,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-i.29.16",
+    "dataset_id": "feynman-i.29.16",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.03042114219540431,
+    "test_nmse": 0.030179550571798937,
+    "test_r2": 0.9698204494282011,
+    "seconds": 5.480301599978702,
+    "nonfinite": false,
+    "raw_tokens": 7270,
+    "cse_tokens": 4495,
+    "norm_err": 1.1721736708623612e-15,
+    "pruned_1e4_tokens": 3390,
+    "pruned_1e4_pct": 27.272727272727273,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.1517785586969778,
+        "test_nmse": 0.1496497752936138,
+        "test_r2": 0.8503502247063862,
+        "seconds": 4.483533599996008,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.13644162682751498,
+        "test_nmse": 0.12886698739532554,
+        "test_r2": 0.8711330126046745,
+        "seconds": 5.013216899998952,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.03042114219540431,
+        "test_nmse": 0.030179550571798937,
+        "test_r2": 0.9698204494282011,
+        "seconds": 5.480301599978702,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.20",
+    "dataset_id": "feynman-ii.11.20",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.23229317348792633,
+    "test_nmse": 0.44209125231768404,
+    "test_r2": 0.5579087476823159,
+    "seconds": 5.34376690001227,
+    "nonfinite": false,
+    "raw_tokens": 7230,
+    "cse_tokens": 4513,
+    "norm_err": 1.1558351842152516e-15,
+    "pruned_1e4_tokens": 3670,
+    "pruned_1e4_pct": 21.022727272727273,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.7641789660797502,
+        "test_nmse": 0.7482398807508387,
+        "test_r2": 0.2517601192491613,
+        "seconds": 4.447479199996451,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.6761396047419184,
+        "test_nmse": 0.8474311290954551,
+        "test_r2": 0.15256887090454485,
+        "seconds": 5.224296100001084,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.23229317348792633,
+        "test_nmse": 0.44209125231768404,
+        "test_r2": 0.5579087476823159,
+        "seconds": 5.34376690001227,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.27",
+    "dataset_id": "feynman-ii.11.27",
+    "dim": 3,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 6.893015061745082e-05,
+    "test_nmse": 0.00011416123130021143,
+    "test_r2": 0.9998858387686997,
+    "seconds": 4.3188210999942385,
+    "nonfinite": false,
+    "raw_tokens": 2999,
+    "cse_tokens": 1858,
+    "norm_err": 1.208475906465908e-15,
+    "pruned_1e4_tokens": 1590,
+    "pruned_1e4_pct": 16.666666666666668,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00024304140424629848,
+        "test_nmse": 0.0003001591826156512,
+        "test_r2": 0.9996998408173844,
+        "seconds": 4.422374600020703,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 6.893015061745082e-05,
+        "test_nmse": 0.00011416123130021143,
+        "test_r2": 0.9998858387686997,
+        "seconds": 4.3188210999942385,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 8.868253346666234e-05,
+        "test_nmse": 0.00016929737139327803,
+        "test_r2": 0.9998307026286067,
+        "seconds": 4.727043299993966,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.28",
+    "dataset_id": "feynman-ii.11.28",
+    "dim": 2,
+    "seed": 2,
+    "width": 2,
+    "val_nmse": 2.6637385144905097e-05,
+    "test_nmse": 2.4880603555456907e-05,
+    "test_r2": 0.9999751193964446,
+    "seconds": 4.104790499986848,
+    "nonfinite": false,
+    "raw_tokens": 1175,
+    "cse_tokens": 735,
+    "norm_err": 2.2204443595498623e-16,
+    "pruned_1e4_tokens": 499,
+    "pruned_1e4_pct": 35.714285714285715,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.6637385144905097e-05,
+        "test_nmse": 2.4880603555456907e-05,
+        "test_r2": 0.9999751193964446,
+        "seconds": 4.104790499986848,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.6999067920234475e-05,
+        "test_nmse": 4.962627117805057e-05,
+        "test_r2": 0.9999503737288219,
+        "seconds": 4.05410059998394,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.304528582263489e-05,
+        "test_nmse": 3.963677233426527e-05,
+        "test_r2": 0.9999603632276657,
+        "seconds": 4.703237100009574,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.27",
+    "dataset_id": "feynman-ii.11.27",
+    "dim": 3,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 9.466949994065808e-05,
+    "test_nmse": 0.00013058963274373064,
+    "test_r2": 0.9998694103672563,
+    "seconds": 4.594819999998435,
+    "nonfinite": false,
+    "raw_tokens": 5976,
+    "cse_tokens": 3715,
+    "norm_err": 2.971060336327984e-16,
+    "pruned_1e4_tokens": 2672,
+    "pruned_1e4_pct": 31.944444444444443,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0005086722915478903,
+        "test_nmse": 0.0007640584075130166,
+        "test_r2": 0.999235941592487,
+        "seconds": 4.634665000019595,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00012315334992862848,
+        "test_nmse": 0.00016191518513333065,
+        "test_r2": 0.9998380848148667,
+        "seconds": 4.39252610001131,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 9.466949994065808e-05,
+        "test_nmse": 0.00013058963274373064,
+        "test_r2": 0.9998694103672563,
+        "seconds": 4.594819999998435,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.28",
+    "dataset_id": "feynman-ii.11.28",
+    "dim": 2,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 2.4959674079435925e-05,
+    "test_nmse": 2.1670709031749594e-05,
+    "test_r2": 0.9999783292909683,
+    "seconds": 3.9246909000212327,
+    "nonfinite": false,
+    "raw_tokens": 2353,
+    "cse_tokens": 1462,
+    "norm_err": 2.2204443548147634e-16,
+    "pruned_1e4_tokens": 855,
+    "pruned_1e4_pct": 46.42857142857143,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 4.328011504082511e-05,
+        "test_nmse": 4.638653218773198e-05,
+        "test_r2": 0.9999536134678123,
+        "seconds": 4.149076800007606,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.4959674079435925e-05,
+        "test_nmse": 2.1670709031749594e-05,
+        "test_r2": 0.9999783292909683,
+        "seconds": 3.9246909000212327,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.0487577187520856e-05,
+        "test_nmse": 2.9176063989180525e-05,
+        "test_r2": 0.9999708239360108,
+        "seconds": 4.612993899994763,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.27",
+    "dataset_id": "feynman-ii.11.27",
+    "dim": 3,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 5.2817567127403103e-05,
+    "test_nmse": 6.637620774330219e-05,
+    "test_r2": 0.9999336237922567,
+    "seconds": 4.721344500023406,
+    "nonfinite": false,
+    "raw_tokens": 5960,
+    "cse_tokens": 3710,
+    "norm_err": 7.716422698284919e-16,
+    "pruned_1e4_tokens": 2658,
+    "pruned_1e4_pct": 31.944444444444443,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0002090077779407017,
+        "test_nmse": 0.00029167437301725225,
+        "test_r2": 0.9997083256269828,
+        "seconds": 4.484527900000103,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 8.475238179188934e-05,
+        "test_nmse": 0.00016787845390237594,
+        "test_r2": 0.9998321215460976,
+        "seconds": 4.4122494000184815,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 5.2817567127403103e-05,
+        "test_nmse": 6.637620774330219e-05,
+        "test_r2": 0.9999336237922567,
+        "seconds": 4.721344500023406,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-ii.11.28",
+    "dataset_id": "feynman-ii.11.28",
+    "dim": 2,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 9.820398428630643e-06,
+    "test_nmse": 1.1549196396057693e-05,
+    "test_r2": 0.999988450803604,
+    "seconds": 4.518378499982646,
+    "nonfinite": false,
+    "raw_tokens": 4705,
+    "cse_tokens": 2928,
+    "norm_err": 2.2204443563046927e-16,
+    "pruned_1e4_tokens": 1536,
+    "pruned_1e4_pct": 53.57142857142857,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 4.8484009142338286e-05,
+        "test_nmse": 6.074359310089887e-05,
+        "test_r2": 0.9999392564068991,
+        "seconds": 4.059626000002027,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.9562426176360646e-05,
+        "test_nmse": 4.1114801802471104e-05,
+        "test_r2": 0.9999588851981975,
+        "seconds": 4.101155099982861,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 9.820398428630643e-06,
+        "test_nmse": 1.1549196396057693e-05,
+        "test_r2": 0.999988450803604,
+        "seconds": 4.518378499982646,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.10.19",
+    "dataset_id": "feynman-iii.10.19",
+    "dim": 4,
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 2.2348246319714616e-22,
+    "test_nmse": 2.081728065073033e-22,
+    "test_r2": 1.0,
+    "seconds": 4.297914099995978,
+    "nonfinite": false,
+    "raw_tokens": 1808,
+    "cse_tokens": 1133,
+    "norm_err": 1.291055263687435e-15,
+    "pruned_1e4_tokens": 963,
+    "pruned_1e4_pct": 15.909090909090908,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.2348246319714616e-22,
+        "test_nmse": 2.081728065073033e-22,
+        "test_r2": 1.0,
+        "seconds": 4.297914099995978,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.463751363481204e-22,
+        "test_nmse": 3.775617612239034e-22,
+        "test_r2": 1.0,
+        "seconds": 4.300059900007909,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.0701244353358864e-22,
+        "test_nmse": 4.161150752833278e-22,
+        "test_r2": 1.0,
+        "seconds": 5.239447799976915,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.10.19",
+    "dataset_id": "feynman-iii.10.19",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 1.691435987620118e-22,
+    "test_nmse": 1.7730479642916462e-22,
+    "test_r2": 1.0,
+    "seconds": 5.358776500012027,
+    "nonfinite": false,
+    "raw_tokens": 7233,
+    "cse_tokens": 4526,
+    "norm_err": 5.62888504461049e-16,
+    "pruned_1e4_tokens": 3786,
+    "pruned_1e4_pct": 18.181818181818183,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 1.9611757596145233e-22,
+        "test_nmse": 1.894334054331554e-22,
+        "test_r2": 1.0,
+        "seconds": 4.273515800014138,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.6238645073860576e-22,
+        "test_nmse": 2.25975033454453e-22,
+        "test_r2": 1.0,
+        "seconds": 4.417584300012095,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.691435987620118e-22,
+        "test_nmse": 1.7730479642916462e-22,
+        "test_r2": 1.0,
+        "seconds": 5.358776500012027,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.4.33",
+    "dataset_id": "feynman-iii.4.33",
+    "dim": 2,
+    "seed": 0,
+    "width": 2,
+    "val_nmse": 2.4671164567218636e-17,
+    "test_nmse": 2.4205646741743765e-17,
+    "test_r2": 1.0,
+    "seconds": 3.588021799980197,
+    "nonfinite": false,
+    "raw_tokens": 1179,
+    "cse_tokens": 734,
+    "norm_err": 5.453018698933817e-16,
+    "pruned_1e4_tokens": 329,
+    "pruned_1e4_pct": 60.714285714285715,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.4671164567218636e-17,
+        "test_nmse": 2.4205646741743765e-17,
+        "test_r2": 1.0,
+        "seconds": 3.588021799980197,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.275390942254076e-17,
+        "test_nmse": 4.8118465629217976e-17,
+        "test_r2": 1.0,
+        "seconds": 4.381537099980051,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.578469959266547e-17,
+        "test_nmse": 3.254277049529944e-17,
+        "test_r2": 1.0,
+        "seconds": 5.395751900010509,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.4.33",
+    "dataset_id": "feynman-iii.4.33",
+    "dim": 2,
+    "seed": 1,
+    "width": 2,
+    "val_nmse": 6.553440349327406e-18,
+    "test_nmse": 7.263544272937237e-18,
+    "test_r2": 1.0,
+    "seconds": 3.678422299999511,
+    "nonfinite": false,
+    "raw_tokens": 1182,
+    "cse_tokens": 734,
+    "norm_err": 5.467252027607856e-16,
+    "pruned_1e4_tokens": 531,
+    "pruned_1e4_pct": 32.142857142857146,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 6.553440349327406e-18,
+        "test_nmse": 7.263544272937237e-18,
+        "test_r2": 1.0,
+        "seconds": 3.678422299999511,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 2.702972706213892e-17,
+        "test_nmse": 2.60577979949991e-17,
+        "test_r2": 1.0,
+        "seconds": 4.374422399996547,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 5.2763388360560504e-17,
+        "test_nmse": 4.7238236682098347e-17,
+        "test_r2": 1.0,
+        "seconds": 5.245799700001953,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.4.33",
+    "dataset_id": "feynman-iii.4.33",
+    "dim": 2,
+    "seed": 2,
+    "width": 2,
+    "val_nmse": 6.7008704212114124e-18,
+    "test_nmse": 6.860392443088822e-18,
+    "test_r2": 1.0,
+    "seconds": 3.7836927000025753,
+    "nonfinite": false,
+    "raw_tokens": 1178,
+    "cse_tokens": 733,
+    "norm_err": 6.55773644807491e-16,
+    "pruned_1e4_tokens": 402,
+    "pruned_1e4_pct": 50.0,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 6.7008704212114124e-18,
+        "test_nmse": 6.860392443088822e-18,
+        "test_r2": 1.0,
+        "seconds": 3.7836927000025753,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 8.791497378805651e-17,
+        "test_nmse": 7.66424534894281e-17,
+        "test_r2": 0.9999999999999999,
+        "seconds": 4.360675799980527,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.130024376576225e-17,
+        "test_nmse": 1.0555868552226295e-17,
+        "test_r2": 1.0,
+        "seconds": 5.305342999985442,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.10.19",
+    "dataset_id": "feynman-iii.10.19",
+    "dim": 4,
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 1.4855489553778286e-22,
+    "test_nmse": 1.6840822089641845e-22,
+    "test_r2": 1.0,
+    "seconds": 4.748718699993333,
+    "nonfinite": false,
+    "raw_tokens": 3619,
+    "cse_tokens": 2264,
+    "norm_err": 1.0023217981231638e-15,
+    "pruned_1e4_tokens": 2062,
+    "pruned_1e4_pct": 10.227272727272727,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.9258023238823253e-22,
+        "test_nmse": 3.179044258206268e-22,
+        "test_r2": 1.0,
+        "seconds": 4.10435760000837,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 1.4855489553778286e-22,
+        "test_nmse": 1.6840822089641845e-22,
+        "test_r2": 1.0,
+        "seconds": 4.748718699993333,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 2.3082960778259324e-22,
+        "test_nmse": 1.9652851972750428e-22,
+        "test_r2": 1.0,
+        "seconds": 5.930170500010718,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.21.20",
+    "dataset_id": "feynman-iii.21.20",
+    "dim": 4,
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.04372986757000274,
+    "test_nmse": 0.04009629680358242,
+    "test_r2": 0.9599037031964176,
+    "seconds": 4.798444500018377,
+    "nonfinite": false,
+    "raw_tokens": 3634,
+    "cse_tokens": 2260,
+    "norm_err": 1.260577819365679e-15,
+    "pruned_1e4_tokens": 2086,
+    "pruned_1e4_pct": 9.090909090909092,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.04629655440155261,
+        "test_nmse": 0.05397366540874012,
+        "test_r2": 0.9460263345912598,
+        "seconds": 4.090575999987777,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.04372986757000274,
+        "test_nmse": 0.04009629680358242,
+        "test_r2": 0.9599037031964176,
+        "seconds": 4.798444500018377,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.04926460799784894,
+        "test_nmse": 0.048379852152733084,
+        "test_r2": 0.9516201478472669,
+        "seconds": 6.0709538999944925,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.21.20",
+    "dataset_id": "feynman-iii.21.20",
+    "dim": 4,
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.07311100534374398,
+    "test_nmse": 0.05019935508395798,
+    "test_r2": 0.949800644916042,
+    "seconds": 4.789698700013105,
+    "nonfinite": false,
+    "raw_tokens": 3628,
+    "cse_tokens": 2261,
+    "norm_err": 4.180962429155217e-16,
+    "pruned_1e4_tokens": 1975,
+    "pruned_1e4_pct": 13.636363636363637,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.07674845101199028,
+        "test_nmse": 0.12718147362627263,
+        "test_r2": 0.8728185263737274,
+        "seconds": 4.057322100008605,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.07311100534374398,
+        "test_nmse": 0.05019935508395798,
+        "test_r2": 0.949800644916042,
+        "seconds": 4.789698700013105,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.07630693829440469,
+        "test_nmse": 0.04432897850548148,
+        "test_r2": 0.9556710214945185,
+        "seconds": 6.056982699985383,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-iii.21.20",
+    "dataset_id": "feynman-iii.21.20",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.06427415179220697,
+    "test_nmse": 0.11354265838423239,
+    "test_r2": 0.8864573416157676,
+    "seconds": 6.013396299997112,
+    "nonfinite": false,
+    "raw_tokens": 7236,
+    "cse_tokens": 4519,
+    "norm_err": 1.3853067095601763e-15,
+    "pruned_1e4_tokens": 3743,
+    "pruned_1e4_pct": 19.886363636363637,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.10608751649435974,
+        "test_nmse": 0.15498519904708177,
+        "test_r2": 0.8450148009529183,
+        "seconds": 4.067214900016552,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.10143213210816382,
+        "test_nmse": 0.19675471793337332,
+        "test_r2": 0.8032452820666267,
+        "seconds": 4.848449299985077,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.06427415179220697,
+        "test_nmse": 0.11354265838423239,
+        "test_r2": 0.8864573416157676,
+        "seconds": 6.013396299997112,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.1",
+    "dataset_id": "feynman-bonus.1",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 108.3119662134857,
+    "test_nmse": 2.6501499108347746,
+    "test_r2": -1.6501499108347746,
+    "seconds": 4.159424600016791,
+    "nonfinite": false,
+    "raw_tokens": 7251,
+    "cse_tokens": 4493,
+    "norm_err": 4.713643437112273e-16,
+    "pruned_1e4_tokens": 3960,
+    "pruned_1e4_pct": 13.068181818181818,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 178.07689034052396,
+        "test_nmse": 3.4788187162944877,
+        "test_r2": -2.4788187162944877,
+        "seconds": 4.0588884000026155,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 145.91794190398184,
+        "test_nmse": 3.207000951730212,
+        "test_r2": -2.207000951730212,
+        "seconds": 3.8220108000095934,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 108.3119662134857,
+        "test_nmse": 2.6501499108347746,
+        "test_r2": -1.6501499108347746,
+        "seconds": 4.159424600016791,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.1",
+    "dataset_id": "feynman-bonus.1",
+    "dim": 4,
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 1.3553886617607456,
+    "test_nmse": 1.0025733270762625,
+    "test_r2": -0.002573327076262455,
+    "seconds": 5.512586400000146,
+    "nonfinite": false,
+    "raw_tokens": 3633,
+    "cse_tokens": 2248,
+    "norm_err": 1.4916593155418588e-16,
+    "pruned_1e4_tokens": 2054,
+    "pruned_1e4_pct": 10.227272727272727,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 2.339244843452726,
+        "test_nmse": 1.0177623587368574,
+        "test_r2": -0.017762358736857387,
+        "seconds": 5.669408499990823,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 1.3553886617607456,
+        "test_nmse": 1.0025733270762625,
+        "test_r2": -0.002573327076262455,
+        "seconds": 5.512586400000146,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 1.4315826047883542,
+        "test_nmse": 0.9999882605015794,
+        "test_r2": 1.1739498420593186e-05,
+        "seconds": 6.244721800001571,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.10",
+    "dataset_id": "feynman-bonus.10",
+    "dim": 2,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 3.366834707679999e-05,
+    "test_nmse": 3.526110136333743e-05,
+    "test_r2": 0.9999647388986367,
+    "seconds": 5.48676230001729,
+    "nonfinite": false,
+    "raw_tokens": 4700,
+    "cse_tokens": 2933,
+    "norm_err": 1.3041284566319412e-15,
+    "pruned_1e4_tokens": 1783,
+    "pruned_1e4_pct": 42.857142857142854,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00012927462436106903,
+        "test_nmse": 0.00011160049644941561,
+        "test_r2": 0.9998883995035506,
+        "seconds": 5.21723990002647,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0001223605638912088,
+        "test_nmse": 0.00012259258968530613,
+        "test_r2": 0.9998774074103147,
+        "seconds": 4.8378809000132605,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.366834707679999e-05,
+        "test_nmse": 3.526110136333743e-05,
+        "test_r2": 0.9999647388986367,
+        "seconds": 5.48676230001729,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.1",
+    "dataset_id": "feynman-bonus.1",
+    "dim": 4,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 74.72507174307805,
+    "test_nmse": 1.9121481247627616,
+    "test_r2": -0.9121481247627616,
+    "seconds": 4.781502099998761,
+    "nonfinite": false,
+    "raw_tokens": 7244,
+    "cse_tokens": 4494,
+    "norm_err": 3.6694819162329727e-16,
+    "pruned_1e4_tokens": 3866,
+    "pruned_1e4_pct": 15.340909090909092,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 113.94390402019802,
+        "test_nmse": 2.372220355603049,
+        "test_r2": -1.3722203556030488,
+        "seconds": 4.602075699978741,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 118.2804047467356,
+        "test_nmse": 2.641034275010713,
+        "test_r2": -1.6410342750107132,
+        "seconds": 4.2593822000199,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 74.72507174307805,
+        "test_nmse": 1.9121481247627616,
+        "test_r2": -0.9121481247627616,
+        "seconds": 4.781502099998761,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.10",
+    "dataset_id": "feynman-bonus.10",
+    "dim": 2,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 4.722502735077917e-05,
+    "test_nmse": 4.571795069818363e-05,
+    "test_r2": 0.9999542820493018,
+    "seconds": 5.64387890000944,
+    "nonfinite": false,
+    "raw_tokens": 4690,
+    "cse_tokens": 2932,
+    "norm_err": 1.2952720549837046e-15,
+    "pruned_1e4_tokens": 1909,
+    "pruned_1e4_pct": 38.392857142857146,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00012073629982631845,
+        "test_nmse": 0.00013275085631905264,
+        "test_r2": 0.999867249143681,
+        "seconds": 4.976962599990657,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0002669246280097176,
+        "test_nmse": 0.00022409041103719983,
+        "test_r2": 0.9997759095889628,
+        "seconds": 4.867820999992546,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 4.722502735077917e-05,
+        "test_nmse": 4.571795069818363e-05,
+        "test_r2": 0.9999542820493018,
+        "seconds": 5.64387890000944,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.10",
+    "dataset_id": "feynman-bonus.10",
+    "dim": 2,
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 3.56389352092307e-05,
+    "test_nmse": 3.780971419746079e-05,
+    "test_r2": 0.9999621902858026,
+    "seconds": 5.725064700003713,
+    "nonfinite": false,
+    "raw_tokens": 4709,
+    "cse_tokens": 2934,
+    "norm_err": 1.291913103661034e-15,
+    "pruned_1e4_tokens": 1993,
+    "pruned_1e4_pct": 35.714285714285715,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 6.0015460373334954e-05,
+        "test_nmse": 4.9205992346751125e-05,
+        "test_r2": 0.9999507940076533,
+        "seconds": 4.957957400009036,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 4.261921394737414e-05,
+        "test_nmse": 3.949456507143455e-05,
+        "test_r2": 0.9999605054349285,
+        "seconds": 4.939811799995368,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 3.56389352092307e-05,
+        "test_nmse": 3.780971419746079e-05,
+        "test_r2": 0.9999621902858026,
+        "seconds": 5.725064700003713,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.11",
+    "dataset_id": "feynman-bonus.11",
+    "dim": 4,
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 6.1043016011992e-05,
+    "test_nmse": 6.093118738566574e-05,
+    "test_r2": 0.9999390688126143,
+    "seconds": 6.496387199993478,
+    "nonfinite": false,
+    "raw_tokens": 7259,
+    "cse_tokens": 4497,
+    "norm_err": 5.222772165899402e-16,
+    "pruned_1e4_tokens": 2356,
+    "pruned_1e4_pct": 52.84090909090909,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.0002566486994280863,
+        "test_nmse": 0.0002123144311270199,
+        "test_r2": 0.999787685568873,
+        "seconds": 5.100108099984936,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 6.461326699133918e-05,
+        "test_nmse": 4.9103938387025156e-05,
+        "test_r2": 0.999950896061613,
+        "seconds": 5.443363300000783,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 6.1043016011992e-05,
+        "test_nmse": 6.093118738566574e-05,
+        "test_r2": 0.9999390688126143,
+        "seconds": 6.496387199993478,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.11",
+    "dataset_id": "feynman-bonus.11",
+    "dim": 4,
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.00012056987688593792,
+    "test_nmse": 9.755304693383737e-05,
+    "test_r2": 0.9999024469530662,
+    "seconds": 6.039198200014653,
+    "nonfinite": false,
+    "raw_tokens": 7257,
+    "cse_tokens": 4496,
+    "norm_err": 7.833823285789539e-16,
+    "pruned_1e4_tokens": 2292,
+    "pruned_1e4_pct": 53.40909090909091,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00021912329425027852,
+        "test_nmse": 0.00024374778721336594,
+        "test_r2": 0.9997562522127866,
+        "seconds": 4.848327000014251,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.00012426748592526122,
+        "test_nmse": 0.00014669553359536819,
+        "test_r2": 0.9998533044664046,
+        "seconds": 5.537106000003405,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.00012056987688593792,
+        "test_nmse": 9.755304693383737e-05,
+        "test_r2": 0.9999024469530662,
+        "seconds": 6.039198200014653,
+        "nonfinite": false
+      }
+    ]
+  },
+  {
+    "collection": "SRSD-hard",
+    "key": "srsd__feynman-bonus.11",
+    "dataset_id": "feynman-bonus.11",
+    "dim": 4,
+    "seed": 2,
+    "width": 2,
+    "val_nmse": 0.00019880671652749445,
+    "test_nmse": 0.00016357119664279674,
+    "test_r2": 0.9998364288033572,
+    "seconds": 4.5419090000214055,
+    "nonfinite": false,
+    "raw_tokens": 1809,
+    "cse_tokens": 1127,
+    "norm_err": 7.875876833368216e-16,
+    "pruned_1e4_tokens": 804,
+    "pruned_1e4_pct": 31.818181818181817,
+    "all_widths": [
+      {
+        "width": 2,
+        "val_nmse": 0.00019880671652749445,
+        "test_nmse": 0.00016357119664279674,
+        "test_r2": 0.9998364288033572,
+        "seconds": 4.5419090000214055,
+        "nonfinite": false
+      },
+      {
+        "width": 4,
+        "val_nmse": 0.0003907824705063391,
+        "test_nmse": 0.0002601636323525391,
+        "test_r2": 0.9997398363676475,
+        "seconds": 3.1784278000122868,
+        "nonfinite": false
+      },
+      {
+        "width": 8,
+        "val_nmse": 0.0002067853105378619,
+        "test_nmse": 0.00015023620025420657,
+        "test_r2": 0.9998497637997458,
+        "seconds": 4.461772699985886,
+        "nonfinite": false
+      }
+    ]
+  }
+]

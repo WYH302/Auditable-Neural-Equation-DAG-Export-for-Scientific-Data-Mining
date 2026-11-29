@@ -1,0 +1,482 @@
+\documentclass[10pt,journal,twoside]{IEEEtran}
+\hfuzz=0.8pt\vfuzz=2.0pt\hbadness=3000\vbadness=3000\tolerance=2000
+\usepackage[table]{xcolor}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{algorithm}
+\usepackage{placeins,microtype,xurl}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom\vbadness=10000
+\setcounter{dbltopnumber}{2}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\setlength{\abovecaptionskip}{4.0pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\textfloatsep}{7.0pt plus 2.0pt minus 2.0pt}
+\setlength{\floatsep}{6.0pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7.5pt plus 2.0pt minus 2.0pt}
+\setlength{\dblfloatsep}{6.0pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayskip}{5.0pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{5.0pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayshortskip}{3.0pt plus 1.0pt minus 1.0pt}
+\setlength{\belowdisplayshortskip}{3.0pt plus 1.0pt minus 1.0pt}
+\def\IEEEbibitemsep{0pt}
+
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.85pt}
+\setlength{\lightrulewidth}{0.45pt}
+\definecolor{tblhead}{HTML}{F2F4F7}
+\definecolor{tblhi}{HTML}{EEF3F8}
+
+\newcolumntype{Y}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\hsize=#1\hsize\centering\arraybackslash}X}
+\newcolumntype{R}[1]{>{\hsize=#1\hsize\raggedleft\arraybackslash}X}
+\newenvironment{citemize}{\begin{list}{$\bullet$}{\setlength{\leftmargin}{1.15em}\setlength{\labelsep}{0.45em}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{3.0pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+\newcommand{\tstrut}{\rule{0pt}{1.75ex}\rule[-0.50ex]{0pt}{0pt}}
+\newcommand{\tul}[1]{\leavevmode\vbox{\hbox{#1}\kern0.5pt\hrule height 0.45pt}}
+\newcommand{\ieetbl}[3]{%
+  \centering\color{black}%
+  \caption{#1}\label{#2}%
+  \vspace{-4.0pt}%
+  {\color{black}\hbadness=10000\fontsize{7.4}{8.4}\selectfont\medmuskip=0.5mu\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.04}#3}%
+}
+\newcommand{\ieetblcol}[3]{%
+  \centering\color{black}%
+  \caption{#1}\label{#2}%
+  \vspace{-4.0pt}%
+  {\color{black}\hbadness=10000\fontsize{7.4}{8.4}\selectfont\medmuskip=0.4mu\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.04}#3}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\emlkan}{EML-KAN}
+\newcommand{\rbfkan}{RBF-KAN}
+\newcommand{\GitHubRepoURL}{\url{https://github.com/WYH302/Auditable-Neural-Equation-DAG-Export-for-Scientific-Data-Mining}}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\thetable}{S-\Roman{table}}
+\hypersetup{pdfauthor={Yonghao Wu and Wensheng Gan},pdftitle={Supplementary Material: Bounded Bilinear EML-KAN}}
+\begin{document}
+\title{Bounded Bilinear EML-KAN: Globally Lipschitz Exponential--Logarithmic Edge Networks for Auditable Scientific Regression --- Supplementary Material}
+\author{Yonghao~Wu and~Wensheng~Gan,~\IEEEmembership{Member,~IEEE}}
+\markboth{Supplementary Material --- Manuscript Submitted to IEEE Transactions on Neural Networks and Learning Systems}{Wu and Gan: Supplementary Material}
+\maketitle
+
+\appendices
+\section{Mathematical Notation, Controlled Suite Equations, and Function-Family Breakdown}
+\label{app:formulas}
+Table~\ref{tab:app-notation} summarizes every mathematical symbol used across the main manuscript, including the exact saturated exponential slope constant $M_E(\tau)$ from Theorem~2, linear bypass weights $w_0$, and tensor dimensions $(N, D_{\mathrm{in}}, D_{\mathrm{out}})$ from GPU kernel analysis. Table~\ref{tab:app-formulas} specifies all fourteen analytical regression laws evaluated across clean, 1\%--10\% sensor-noise, five-fold cross-validation, ablation, fair validation-gated pruning, and hyperparameter sensitivity suites. Table~\ref{tab:app-families} disaggregates validation-selected performance by functional family across the three primary architectures equipped with full certified pruning compilers (MLP, \emlkan{}, and \rbfkan{}), illustrating that \emlkan{} delivers the most compact certified CSE graphs across four of five families (including $2.6\times$--$3.8\times$ compression over MLP on exp/log, power, and rational laws) while transparently trailing \rbfkan{} on pure trigonometric laws, consistent with the $\mathbb{R}_{\exp}$ o-minimality boundary established in Corollary~1.
+
+\begin{table}[t!]
+\ieetblcol{Summary of Principal Mathematical Notation Used in the Main Paper (Lowercase Bold for Vectors, Uppercase Bold for Matrices, Calligraphic for Sets and Graphs)}{tab:app-notation}{%
+\begin{tabularx}{\columnwidth}{Y{0.54}Y{1.46}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Symbol} & \textbf{Definition}\\
+\midrule
+$\mathcal{D}, \mathcal{X}, \mathcal{Y}$ & Dataset $\{(\mathbf{x}_n,y_n)\}_{n=1}^N$, input ($\mathbb{R}^d$), target ($\mathbb{R}$) \\
+$\mathbf{x}, \widetilde{\mathbf{x}}, \boldsymbol{\theta}$ & Input vector, standardized input, parameter vector \\
+$N, D_{\mathrm{in}}, D_{\mathrm{out}}$ & Batch/collocation size, layer input and output widths \\
+$w, m, K$ & Width, bilinear nodes ($m=\lfloor w/2\rfloor$), edge terms ($K=2$) \\
+$w_0, \psi_\tau(u)$ & Linear bypass weight and $L_4$ saturation $u/(1+(u/\tau)^4)^{1/4}$ \\
+$E_\tau, M_E(\tau)$ & Saturated exponential and slope bound ($M_E(2.6)=4.3966$) \\
+$L_{\beta,\delta}, \phi_{ij}^{(\ell)}$ & Sharp softplus-logarithm ($\beta=4, \delta=10^{-5}$) and edge map \\
+$\mathbf{h}^{(1)}, \mathbf{p}, \rho$ & Hidden vector, bounded bilinear vector, bilinear cap ($2.8$) \\
+$\mathbf{G}^{(\ell)}, \mathbf{B}_\rho$ & Edge-sensitivity and bilinear propagation matrices \\
+$L_{\mathrm{net}}(\boldsymbol{\theta})$ & Closed-form global Lipschitz bound $\|\mathbf{G}^{(2)}\mathbf{B}_\rho \mathbf{G}^{(1)}\|_2$ \\
+$\mathcal{R}_{\mathrm{Lip}}, \lambda_{\mathrm{Lip}}$ & Edge-sensitivity penalty and universal scalar ($0.02$) \\
+$\mathbf{X}, \mathcal{G}_{\boldsymbol{\theta}}, E_\infty$ & Probe matrix, float64 CSE DAG, max audit error \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table*}[t]
+\ieetbl{Complete Suite of Fourteen Controlled Scientific Benchmark Functions ($N_{\mathrm{train}}=1{,}200$, $N_{\mathrm{val}}=800$, $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$, $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$)}{tab:app-formulas}{%
+\begin{tabularx}{\textwidth}{Y{1.00}C{0.28}Y{1.72}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Benchmark Task} & \textbf{Dim $d$} & \textbf{Analytical Law $f(\mathbf{x})$}\\
+\midrule
+Exponential decay (\texttt{exp\_decay}) & 1 & $1.7e^{-0.8x_1}+0.25$ \\
+Logarithmic response (\texttt{log\_response}) & 1 & $1.2\log(1.5x_1+0.7)-0.15$ \\
+Power law (\texttt{power\_law}) & 1 & $0.8(x_1+0.2)^{1.35}+0.1$ \\
+Arrhenius kinetics (\texttt{arrhenius\_like}) & 1 & $2.0e^{-1.15/(x_1+0.6)}$ \\
+Michaelis--Menten (\texttt{michaelis\_menten}) & 1 & $1.8x_1/(0.45+x_1)$ \\
+Multiplicative power (\texttt{multiplicative\_power}) & 2 & $1.1(x_1+0.15)^{0.7}(x_2+0.25)^{-0.45}$ \\
+Mixed exp/log (\texttt{mixed\_exp\_log}) & 1 & $0.9e^{0.55x_1}+0.65\log(1.2x_1+0.8)$ \\
+Damped log (\texttt{damped\_log\_response}) & 1 & $1.4e^{-0.55x_1}\log(1.7x_1+0.9)$ \\
+Exp.\ saturation (\texttt{exp\_saturation}) & 1 & $1.3(1-e^{-1.1x_1})+0.05$ \\
+Two-var.\ decay (\texttt{two\_var\_decay}) & 2 & $0.75x_1e^{-0.65x_2}+0.2$ \\
+Quadratic control (\texttt{control\_quadratic}) & 1 & $x_1^2+x_1+1$ \\
+Kinetic energy (\texttt{control\_kinetic\_energy}) & 2 & $0.5x_1x_2^2$ \\
+Sine control (\texttt{control\_sine}) & 1 & $\sin(2x_1)$ \\
+Sine/cosine (\texttt{control\_sine\_cosine}) & 2 & $\sin(1.5x_1)+0.3\cos(2x_2)$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Validation-Selected Performance by Function Family Across the Primary Pruned-DAG Cohort (Median Test NMSE / Median Strict [Certified $10^{-4}$] CSE Tokens, Best NMSE in \textbf{Bold})}{tab:app-families}{%
+\begin{tabularx}{\textwidth}{Y{1.14}C{0.42}R{1.08}R{1.28}R{1.08}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Function Family} & \textbf{Tasks} & \textbf{MLP (SiLU)} & \textbf{\emlkan{} (Ours)} & \textbf{\rbfkan{}}\\
+\midrule
+Exp/log & 7 & $1.10\times10^{-7}$ / 1,807 & \tul{$1.99\times10^{-8}$} / 1,071 [\textbf{480}] & \mbox{\textbf{\boldmath$1.82\times10^{-8}$}} / 1,235 \\
+Polynomial/product & 2 & $2.84\times10^{-6}$ / 1,270 & \tul{$2.56\times10^{-6}$} / 2,532 [\textbf{1,054}] & \mbox{\textbf{\boldmath$3.29\times10^{-7}$}} / 3,090 \\
+Power/product & 2 & $3.68\times10^{-6}$ / 1,874 & \tul{$9.17\times10^{-7}$} / 1,800 [\textbf{712}] & \mbox{\textbf{\boldmath$7.14\times10^{-7}$}} / 1,730 \\
+Rational & 1 & $2.24\times10^{-7}$ / 1,692 & \mbox{\textbf{\boldmath$2.44\times10^{-8}$}} / 537 [\textbf{272}] & \tul{$2.46\times10^{-8}$} / 863 \\
+Trigonometric & 2 & \tul{$7.92\times10^{-6}$} / 1,870 & $9.91\times10^{-6}$ / 2,532 [1,506] & \mbox{\textbf{\boldmath$4.78\times10^{-7}$}} / \textbf{1,476} \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Cross-Validation and Multi-Level Noise Significance Statistics}
+\label{app:cv-noise}
+Table~\ref{tab:app-cv} reports five-fold cross-validation interquartile ranges (IQRs) across 490 disjoint test folds for the seven core architectures equipped with full symbolic DAG compilers (70 folds per model), confirming statistically significant gains over MLP ($p=2.91\times 10^{-7}$) and Cheby-KAN ($p=3.13\times 10^{-5}$) while preserving narrow dispersion across splits. Table~\ref{tab:app-noise-p} extends significance testing to all ten competing baselines---including KAN~2.0, LipKAN, EQL, and PyOperon---under 1\%, 5\%, and 10\% Gaussian sensor noise (42 task--seed pairs per level). As observation noise rises from 1\% to 10\%, \emlkan{} opens highly significant margins ($p\le 3.63\times 10^{-3}$ to $4.55\times 10^{-13}$) over every extrinsic KAN baseline on both in-domain and OOD metrics while maintaining statistically significant OOD superiority over MLP at all three noise levels ($p\le 0.0394$).
+
+\begin{table*}[t]
+\ieetbl{Seven-Architecture Five-Fold Cross-Validation Across All 14 Controlled Tasks (70 Disjoint Folds Per Model, Full DAG-Compiler Cohort, Paired Wilcoxon Test Against \emlkan{})}{tab:app-cv}{%
+\begin{tabularx}{\textwidth}{Y{1.10}C{0.46}R{0.92}C{1.60}R{0.92}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Folds} & \textbf{Med.\ NMSE} & \textbf{IQR ($25\%$--$75\%$)} & \textbf{Wilcoxon $p$}\\
+\midrule
+MLP (SiLU) & 70 & $4.48\times10^{-7}$ & [$1.12\times10^{-7}$,\, $8.32\times10^{-6}$] & $2.91\times10^{-7}$ \\
+BSpline-KAN & 70 & $1.77\times10^{-7}$ & [$1.03\times10^{-7}$,\, $1.15\times10^{-6}$] & $2.50\times10^{-1}$ \\
+Cheby-KAN & 70 & $4.55\times10^{-7}$ & [$1.24\times10^{-7}$,\, $1.22\times10^{-5}$] & $3.13\times10^{-5}$ \\
+\rbfkan{} & 70 & \mbox{\textbf{\boldmath$4.22\times10^{-8}$}} & [$2.30\times10^{-8}$,\, $8.62\times10^{-7}$] & $5.17\times10^{-8}$ \\
+Wav-KAN & 70 & $1.39\times10^{-7}$ & [$5.89\times10^{-8}$,\, $1.13\times10^{-5}$] & $9.36\times10^{-2}$ \\
+rKAN (Pad\'e) & 70 & \tul{$1.16\times10^{-7}$} & [$4.78\times10^{-8}$,\, $4.05\times10^{-6}$] & $8.35\times10^{-1}$ \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & \textbf{70} & $1.53\times10^{-7}$ & [$4.64\times10^{-8}$,\, $1.95\times10^{-6}$] & --- \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Paired Wilcoxon Signed-Rank $p$-Values (Test / OOD) Comparing All Ten Baselines Against \emlkan{} Under 1\%, 5\%, and 10\% Gaussian Sensor Noise (42 Task--Seed Pairs Per Level)}{tab:app-noise-p}{%
+\begin{tabularx}{\textwidth}{Y{1.16}R{0.94}R{0.95}R{0.95}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Baseline vs.\ \emlkan{}} & \textbf{1\% Noise (Test / OOD)} & \textbf{5\% Noise (Test / OOD)} & \textbf{10\% Noise (Test / OOD)}\\
+\midrule
+MLP (SiLU) & $3.15\times10^{-2}$ / $3.70\times10^{-2}$ & $2.53\times10^{-1}$ / $9.00\times10^{-3}$ & $3.59\times10^{-1}$ / $3.94\times10^{-2}$ \\
+BSpline-KAN & $5.11\times10^{-3}$ / $2.50\times10^{-6}$ & $2.95\times10^{-7}$ / $1.68\times10^{-5}$ & $2.20\times10^{-7}$ / $3.25\times10^{-7}$ \\
+KAN~2.0 (Mult.\ BSpline) & $1.19\times10^{-3}$ / $3.67\times10^{-8}$ & $4.11\times10^{-10}$ / $1.68\times10^{-5}$ & $4.55\times10^{-13}$ / $9.25\times10^{-10}$ \\
+LipKAN (NeurIPS'25) & $1.81\times10^{-5}$ / $2.39\times10^{-5}$ & $3.04\times10^{-3}$ / $2.91\times10^{-3}$ & $3.63\times10^{-3}$ / $7.36\times10^{-2}$ \\
+Cheby-KAN & $4.38\times10^{-6}$ / $3.27\times10^{-8}$ & $4.55\times10^{-13}$ / $7.11\times10^{-8}$ & $4.55\times10^{-13}$ / $3.95\times10^{-9}$ \\
+\rbfkan{} & $1.36\times10^{-5}$ / $1.51\times10^{-6}$ & $1.14\times10^{-11}$ / $1.57\times10^{-5}$ & $4.55\times10^{-13}$ / $4.38\times10^{-6}$ \\
+Wav-KAN & $7.83\times10^{-5}$ / $2.20\times10^{-7}$ & $4.05\times10^{-6}$ / $1.79\times10^{-6}$ & $2.60\times10^{-8}$ / $6.38\times10^{-8}$ \\
+rKAN (Pad\'e) & $1.45\times10^{-3}$ / $1.45\times10^{-3}$ & $3.95\times10^{-3}$ / $2.66\times10^{-3}$ & $1.79\times10^{-6}$ / $1.84\times10^{-3}$ \\
+EQL (Symbolic Circuit) & $1.42\times10^{-2}$ / $8.68\times10^{-2}$ & $2.53\times10^{-1}$ / $2.53\times10^{-1}$ & $9.41\times10^{-1}$ / $1.02\times10^{-1}$ \\
+PyOperon (GP-SR) & $9.90\times10^{-1}$ / $1.53\times10^{-2}$ & $2.00\times10^{-1}$ / $1.79\times10^{-1}$ & $9.11\times10^{-1}$ / $1.32\times10^{-3}$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Per-Equation Published Physics Results}
+\label{app:physics}
+Tables~\ref{tab:app-feynman} and~\ref{tab:app-srsd} report per-equation median test NMSE, compiled CSE token counts, and PyOperon functional recovery rates across all 24 multi-variable physics laws from Feynman-PMLB (git commit \texttt{7c1f4bd}) and SRSD-hard (git commit \texttt{159f9b0}) under identical two-stage optimization, including LipKAN, KAN~2.0, EQL, and PyOperon (exact functional recovery count out of 3 seeds reported in parentheses). The per-equation breakdown clarifies the exact mechanism behind Main Table~IV: PyOperon achieves exact $3/3$ recovery ($10^{-13}$--$10^{-21}$ NMSE) on low-arity product laws such as \texttt{I\_12\_1}, \texttt{III\_12\_43}, and \texttt{iii.10.19}, yet drops to $0/3$ recovery ($10^{-3}$--$10^{0}$ NMSE) on higher-arity coupled expressions (\texttt{III\_15\_12}, \texttt{II\_13\_17}, \texttt{bonus.1}, \texttt{ii.11.20}), totaling 8/36 recoveries on Feynman-PMLB and 13/36 on SRSD-hard. Meanwhile, \emlkan{} consistently compresses compiled graphs relative to \rbfkan{} (median 1,717 vs.\ 3,005 tokens on Feynman and 2,074 vs.\ 4,266 on SRSD-hard) while maintaining competitive accuracy across all 24 laws.
+
+\begin{table*}[t]
+\ieetbl{Feynman-PMLB Per-Equation Results Under Fair Two-Stage Optimization (Median Test NMSE [/ CSE Tokens] Over 3 Seeds, \texttt{feynman\_} Prefix Omitted, PyOperon Recovery Count Out of 3 Seeds in Parentheses, Best NMSE in \textbf{Bold})}{tab:app-feynman}{%
+\setlength{\tabcolsep}{1.5pt}%
+\begin{tabularx}{\textwidth}{Y{0.72}R{1.12}R{1.14}R{1.12}R{0.84}R{0.84}R{0.84}R{1.38}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Equation ID} & \textbf{MLP / Tok.} & \textbf{\emlkan{} / Pr.} & \textbf{\rbfkan{} / Tok.} & \textbf{LipKAN} & \textbf{KAN~2.0} & \textbf{EQL} & \textbf{PyOperon (Rec.)} \\
+\midrule
+\texttt{III\_10\_19} & $1.37\times10^{-4}$ / 2,092 & $1.04\times10^{-4}$ / 2,166 & \mbox{\textbf{\boldmath$2.78\times10^{-5}$}} / 3,006 & $5.57\times10^{-5}$ & $8.37\times10^{-5}$ & $5.33\times10^{-5}$ & $2.00\times10^{-2}$ (0/3) \\
+\texttt{III\_12\_43} & $1.10\times10^{-6}$ / 1,959 & $2.12\times10^{-6}$ / 1,482 & $1.12\times10^{-6}$ / 3,482 & $7.70\times10^{-6}$ & $2.48\times10^{-6}$ & $1.40\times10^{-7}$ & \mbox{\textbf{\boldmath$2.08\times10^{-13}$}} (3/3) \\
+\texttt{III\_13\_18} & $4.71\times10^{-4}$ / 2,078 & $9.57\times10^{-5}$ / 946 & \mbox{\textbf{\boldmath$7.29\times10^{-5}$}} / 3,004 & $1.74\times10^{-4}$ & $1.17\times10^{-4}$ & $1.16\times10^{-3}$ & $1.48\times10^{-2}$ (1/3) \\
+\texttt{III\_15\_12} & $2.95\times10^{-1}$ / 774 & $1.06\times10^{-1}$ / 1,590 & \mbox{\textbf{\boldmath$3.31\times10^{-2}$}} / 4,266 & $7.90\times10^{-2}$ & $7.49\times10^{-2}$ & $8.34\times10^{-2}$ & $7.11\times10^{-1}$ (0/3) \\
+\texttt{II\_10\_9} & $1.70\times10^{-4}$ / 2,027 & $4.82\times10^{-5}$ / 994 & \mbox{\textbf{\boldmath$1.15\times10^{-5}$}} / 1,610 & $5.53\times10^{-5}$ & $4.42\times10^{-5}$ & $5.95\times10^{-4}$ & $7.86\times10^{-3}$ (0/3) \\
+\texttt{II\_11\_27} & $1.99\times10^{-4}$ / 2,114 & $1.90\times10^{-4}$ / 2,509 & $1.09\times10^{-4}$ / 5,046 & $1.14\times10^{-4}$ & $1.11\times10^{-4}$ & \mbox{\textbf{\boldmath$6.15\times10^{-5}$}} & $9.42\times10^{-3}$ (0/3) \\
+\texttt{II\_11\_28} & $1.45\times10^{-5}$ / 1,921 & $8.96\times10^{-6}$ / 1,655 & $3.45\times10^{-6}$ / 1,984 & $1.32\times10^{-5}$ & \mbox{\textbf{\boldmath$2.27\times10^{-6}$}} & $7.67\times10^{-6}$ & $4.55\times10^{-5}$ (0/3) \\
+\texttt{II\_13\_17} & $1.01\times10^{-3}$ / 2,102 & $1.69\times10^{-4}$ / 2,466 & $7.59\times10^{-4}$ / 1,984 & $4.88\times10^{-4}$ & \mbox{\textbf{\boldmath$1.56\times10^{-4}$}} & $2.90\times10^{-3}$ & $2.24\times10^{-2}$ (0/3) \\
+\texttt{I\_10\_7} & $4.99\times10^{-5}$ / 743 & $2.19\times10^{-5}$ / 1,707 & \mbox{\textbf{\boldmath$8.55\times10^{-6}$}} / 4,265 & $4.09\times10^{-5}$ & $5.82\times10^{-5}$ & $8.67\times10^{-5}$ & $1.31\times10^{-3}$ (0/3) \\
+\texttt{I\_12\_1} & $1.26\times10^{-6}$ / 1,959 & $3.86\times10^{-6}$ / 1,607 & $1.40\times10^{-6}$ / 3,483 & $8.05\times10^{-6}$ & $2.34\times10^{-6}$ & $4.74\times10^{-7}$ & \mbox{\textbf{\boldmath$1.40\times10^{-13}$}} (3/3) \\
+\texttt{I\_12\_2} & $8.23\times10^{-4}$ / 2,080 & $2.47\times10^{-4}$ / 2,259 & $1.85\times10^{-4}$ / 1,984 & $6.28\times10^{-4}$ & \mbox{\textbf{\boldmath$1.76\times10^{-4}$}} & $3.22\times10^{-3}$ & $7.77\times10^{-3}$ (1/3) \\
+\texttt{I\_12\_4} & $2.94\times10^{-4}$ / 736 & $7.99\times10^{-5}$ / 1,726 & $9.87\times10^{-5}$ / 1,611 & $1.62\times10^{-4}$ & \mbox{\textbf{\boldmath$7.59\times10^{-5}$}} & $1.59\times10^{-3}$ & $5.04\times10^{-3}$ (0/3) \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{SRSD-Hard Per-Equation Results Under Fair Two-Stage Optimization (Median Test NMSE [/ CSE Tokens] Over 3 Seeds, \texttt{feynman-} Prefix Omitted, PyOperon Recovery Count Out of 3 Seeds in Parentheses, Best NMSE in \textbf{Bold})}{tab:app-srsd}{%
+\setlength{\tabcolsep}{1.5pt}%
+\begin{tabularx}{\textwidth}{Y{0.72}R{1.12}R{1.14}R{1.12}R{0.84}R{0.84}R{0.84}R{1.38}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Equation ID} & \textbf{MLP / Tok.} & \textbf{\emlkan{} / Pr.} & \textbf{\rbfkan{} / Tok.} & \textbf{LipKAN} & \textbf{KAN~2.0} & \textbf{EQL} & \textbf{PyOperon (Rec.)} \\
+\midrule
+\texttt{bonus.1} & $1.42\times10^{0}$ / 2,127 & $1.91\times10^{0}$ / 3,866 & $7.35\times10^{0}$ / 3,005 & \mbox{\textbf{\boldmath$2.84\times10^{-6}$}} & $3.74\times10^{0}$ & $2.53\times10^{0}$ & $9.82\times10^{-1}$ (0/3) \\
+\texttt{bonus.10} & $8.24\times10^{-5}$ / 1,992 & $3.78\times10^{-5}$ / 1,909 & $4.82\times10^{-6}$ / 1,986 & $1.01\times10^{-5}$ & \mbox{\textbf{\boldmath$4.27\times10^{-6}$}} & $7.92\times10^{-5}$ & $6.06\times10^{-5}$ (0/3) \\
+\texttt{bonus.11} & $1.77\times10^{-4}$ / 2,096 & $9.76\times10^{-5}$ / 2,292 & $1.17\times10^{-4}$ / 1,983 & $4.09\times10^{-5}$ & $2.80\times10^{-5}$ & $8.56\times10^{-6}$ & \mbox{\textbf{\boldmath$2.99\times10^{-8}$}} (2/3) \\
+\texttt{i.15.3t} & $4.19\times10^{-7}$ / 319 & $3.84\times10^{-6}$ / 1,065 & $1.23\times10^{-5}$ / 1,609 & $2.37\times10^{-6}$ & $5.67\times10^{-6}$ & $6.17\times10^{-7}$ & \mbox{\textbf{\boldmath$2.63\times10^{-8}$}} (3/3) \\
+\texttt{i.15.3x} & $2.22\times10^{-4}$ / 1,979 & $1.08\times10^{-4}$ / 2,666 & $4.26\times10^{-4}$ / 4,266 & $1.02\times10^{-4}$ & $2.17\times10^{-4}$ & \mbox{\textbf{\boldmath$4.87\times10^{-6}$}} & $8.44\times10^{-5}$ (0/3) \\
+\texttt{i.29.16} & $2.98\times10^{-2}$ / 2,097 & $3.48\times10^{-2}$ / 2,962 & $3.44\times10^{-2}$ / 5,046 & $5.38\times10^{-2}$ & $2.47\times10^{-2}$ & \mbox{\textbf{\boldmath$5.38\times10^{-3}$}} & $1.48\times10^{-1}$ (0/3) \\
+\texttt{ii.11.20} & $4.28\times10^{-1}$ / 2,104 & $3.98\times10^{-1}$ / 1,035 & $6.54\times10^{-1}$ / 5,046 & $2.67\times10^{-1}$ & \mbox{\textbf{\boldmath$1.53\times10^{-1}$}} & $9.19\times10^{-1}$ & $9.50\times10^{-1}$ (0/3) \\
+\texttt{ii.11.27} & $7.82\times10^{-5}$ / 2,048 & $1.14\times10^{-4}$ / 2,658 & $1.99\times10^{-4}$ / 4,266 & \mbox{\textbf{\boldmath$8.51\times10^{-20}$}} & $1.79\times10^{-4}$ & $5.37\times10^{-6}$ & $4.90\times10^{-3}$ (0/3) \\
+\texttt{ii.11.28} & $2.28\times10^{-5}$ / 1,942 & $2.17\times10^{-5}$ / 855 & $2.14\times10^{-5}$ / 3,483 & $4.12\times10^{-5}$ & $1.14\times10^{-5}$ & $1.08\times10^{-6}$ & \mbox{\textbf{\boldmath$2.74\times10^{-9}$}} (2/3) \\
+\texttt{iii.10.19} & $2.31\times10^{-22}$ / 2,008 & $1.77\times10^{-22}$ / 2,062 & $9.60\times10^{-22}$ / 5,046 & \mbox{\textbf{\boldmath$7.50\times10^{-38}$}} & $1.00\times10^{-22}$ & $1.61\times10^{-22}$ & $5.26\times10^{-21}$ (3/3) \\
+\texttt{iii.21.20} & \mbox{\textbf{\boldmath$4.73\times10^{-2}$}} / 2,143 & $5.02\times10^{-2}$ / 2,086 & $1.11\times10^{-1}$ / 5,045 & $9.69\times10^{-2}$ & $8.12\times10^{-2}$ & $8.98\times10^{-2}$ & $6.03\times10^{-1}$ (0/3) \\
+\texttt{iii.4.33} & $1.61\times10^{-18}$ / 1,992 & $7.26\times10^{-18}$ / 402 & $1.26\times10^{-17}$ / 1,984 & \mbox{\textbf{\boldmath$1.04\times10^{-32}$}} & $1.75\times10^{-17}$ & $1.29\times10^{-18}$ & $1.95\times10^{-20}$ (3/3) \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Real-World Physical Benchmark Provenance and Compiled DAG Excerpt}
+\label{app:realworld}
+Table~\ref{tab:app-uci} records exact physical origins, sample counts, feature dimensions, extreme-regime OOD splits ($\ge q_{85}$), and cryptographic SHA-256 digests for all four raw UCI engineering datasets cached locally under \path{experiments/results_v6_realworld_fair/raw_uci/} alongside \texttt{provenance.json}, guaranteeing bit-exact offline reproducibility. Table~\ref{tab:app-dag} illustrates a constant-folded IEEE-754 float64 zero-\texttt{tanh} SymPy CSE DAG excerpt emitted by Module~3 on \texttt{mixed\_exp\_log} (seed~0, $w=8$), displaying both the fifth-order $L_4$ saturated exponential branch and the bounded bilinear node \texttt{p\_0}.
+
+\begin{table*}[t]
+\ieetbl{Real-World Physical Engineering Benchmark Provenance, Dimensions, Extreme-Regime OOD Definitions, and Cryptographic SHA-256 Checksums}{tab:app-uci}{%
+\begin{tabularx}{\textwidth}{Y{1.20}C{0.34}C{0.46}Y{1.66}Y{1.14}C{1.20}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Dataset (UCI Archive)} & \textbf{Dim $d$} & \textbf{Samples $N$} & \textbf{Physical Domain \& Target} & \textbf{Extreme-Regime OOD} & \textbf{SHA-256 (16-Hex Prefix)}\\
+\midrule
+NASA Airfoil Self-Noise & 5 & 1,503 & Wind-tunnel NACA~0012 acoustics (SPL, dB) & Frequency $\ge q_{85}$ & \texttt{a80b68bfe6f29649} \\
+Delft Yacht Hydrodynamics & 6 & 308 & Towing-tank hull residuary resistance & Froude $Fr \ge q_{85}$ & \texttt{430d51aa53839b66} \\
+Combined Cycle Power Plant & 4 & 9,568 & Gas/steam turbine electrical output (MW) & Ambient $\mathrm{AT} \ge q_{85}$ & \texttt{3eb5f932dec25b6c} \\
+Building Thermal Heating Load & 8 & 768 & Residential thermal load (kWh/m$^2$) & Compactness $\ge q_{85}$ & \texttt{23b1caa92ed07eb1} \\
+\bottomrule
+\multicolumn{6}{@{}p{\textwidth}@{}}{\scriptsize\vspace{1pt}Full 64-hex SHA-256 digests verified against \nolinkurl{raw_uci/provenance.json}: \nolinkurl{airfoil.csv} (\nolinkurl{a80b68bfe6f2964959883df82b8d90645eb4a012fb9965a6ecb276f381b55005}), \nolinkurl{yacht.csv} (\nolinkurl{430d51aa53839b66c9168531dfefe7807afe2acc60b15d83366814c5d68ea459}), \nolinkurl{ccpp.csv} (\nolinkurl{3eb5f932dec25b6c91b16dec125634b5c945c4225bdbc7589b20488ff8ee3a0f}), and \nolinkurl{energy_heat.csv} (\nolinkurl{23b1caa92ed07eb15af3b9eb8c936bb145940d5640def5bdeb9fc8118f262d38}).}
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Constant-Folded Zero-\texttt{tanh} IEEE-754 Float64 Equation-DAG Excerpt (\texttt{mixed\_exp\_log}, seed~0, $w=8$, Trailing Terms Abridged to 5 Significant Digits for Column Readability with Full 17-Digit Float64 Graph Archived in Repository)}{tab:app-dag}{%
+\begin{tabularx}{\textwidth}{Y{1.0}}
+\toprule
+\texttt{u1\_0\_0\_0 = 0.5548914479198976 - 0.9063358313966586*x1} \\
+\texttt{u1\_0\_0\_1 = 1.0168683556439604*x1 - 0.9374682589249863} \\
+\texttt{h0\_0 = 1.3252299929855769*x1 - 0.08020851798197622*exp(u1\_0\_0\_0/(0.02188298729036098*u1\_0\_0\_0**4 + 1.0)**0.25) + 0.08241*log(0.25*logaddexp(0, 3.841*x1 + 2.419) + 1e-5) + ...} \\
+\texttt{p\_0 = (h0\_0/(0.01627*h0\_0**4 + 1.0)**0.25)*(h0\_1/(0.01627*h0\_1**4 + 1.0)**0.25)} \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Compute Footprint, Float64 Verification Audit, and Reference-Trace Localization}
+\label{app:compute-audit}
+Table~\ref{tab:app-roi} reports exact parameter counts, memory footprints, forward floating-point operations (FLOPs) per sample, median CPU training wall-times, single-thread float64 CPU inference throughput, compact CSE token counts, and OOD-to-test error ratios across the seven core architectures equipped with full symbolic DAG compilers. Notably, \emlkan{} requires only 510 FLOPs/sample ($4.6\times$ fewer than BSpline-KAN's 2,347 and $2.5\times$ fewer than \rbfkan{}'s 1,264) while cutting the OOD-to-test drift ratio by $17\times$--$178\times$ relative to BSpline-KAN and \rbfkan{}. Table~\ref{tab:app-audit} summarizes all 1,050 double-precision checkpoint--DAG equivalence audits (zero failures below $\epsilon_{\mathrm{aud}}=10^{-9}$, worst-case $E_\infty \le 8.08\times 10^{-15}$) and all 36 reference-trace fault localizations across three injected fault classes (sign inversion, constant perturbation, and primitive operator substitution), restoring exact $0.00\times 10^0$ discrepancy against the certified reference graph $\mathcal{G}$ in 36/36 trials.
+
+\begin{table*}[t]
+\ieetbl{Measured Parameter Footprint, Forward FLOPs Per Sample, Median Training Time, Single-Thread Float64 CPU Inference Throughput, Compact CSE Size, and OOD-to-Test Error Ratio Across the Seven Core Architectures With Symbolic DAG Compilers ($d=1$, $w=4$ KAN / $w=16$ MLP, AMD Ryzen 7 5700X)}{tab:app-roi}{%
+\begin{tabularx}{\textwidth}{Y{1.56}R{1.00}R{0.82}R{0.80}R{0.96}R{0.94}R{0.92}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture} & \textbf{Params (KB)} & \textbf{FLOPs/s.} & \textbf{Train} & \textbf{Thru.\ (k/s)} & \textbf{CSE Tok.} & \textbf{OOD Ratio}\\
+\midrule
+MLP (SiLU) & 321 (2.51) & 704 & \textbf{1.08~s} & \textbf{6,529} & 1,687$^\dagger$ & \textbf{2.3k$\times$} \\
+BSpline-KAN & \tul{101 (0.79)} & 2,347 & 9.47~s & 203 & 4,523 & 536k$\times$ \\
+Cheby-KAN & \textbf{85 (0.66)} & \tul{477} & \tul{1.80~s} & \tul{2,562} & 819 & 391k$\times$ \\
+\rbfkan{} & 141 (1.10) & 1,264 & 2.46~s & 2,053 & 797$^\dagger$ & 5.7M$\times$ \\
+Wav-KAN & 217 (1.70) & 736 & 5.99~s & 755 & 1,994 & 1.4M$\times$ \\
+rKAN (Pad\'e) & 137 (1.07) & \textbf{448} & 3.45~s & 1,392 & \textbf{471} & 267k$\times$ \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & 135 (1.05) & 510 & 5.42~s & 759 & \tul{611}$^\dagger$ & \tul{32k$\times$} \\
+\bottomrule
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize\vspace{1pt}$^\dagger$Fair leak-free validation-gated pruned CSE tokens at identical $\epsilon_{\mathrm{prune}}=10^{-4}$, with strict expanded CSE reported for remaining baselines.}
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Double-Precision Isomorphism Audit (1,050 Models, 0 Failures Below $10^{-9}$) and Reference-Trace Fault Localization (36/36 Localized and Restored Against Certified Reference $\mathcal{G}$)}{tab:app-audit}{%
+\begin{tabularx}{\textwidth}{Y{1.90}C{0.70}R{0.80}C{0.60}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Audit / Fault-Injection Suite} & \textbf{Evaluated Cases} & \textbf{Worst-Case $E_\infty$} & \textbf{Pass Rate}\\
+\midrule
+MLP (Controlled + Published Physics) & 342 & $8.08\times10^{-15}$ & 100\% \\
+\rbfkan{} (Controlled + Published Physics) & 342 & $4.97\times10^{-15}$ & 100\% \\
+Wav-KAN and rKAN (Controlled Suite) & 252 & $1.44\times10^{-15}$ & 100\% \\
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Controlled + Published Physics)} & \textbf{114} & \mbox{\textbf{\boldmath$3.97\times10^{-15}$}} & \textbf{100\%} \\
+\midrule
+\emlkan{} Reference-Trace Audit (3 fault classes $\times$ 3 eqs $\times$ 3 seeds) & 27 & \mbox{\textbf{\boldmath$0.00\times10^{0}$}} & \textbf{27/27} \\
+MLP Reference-Trace Audit (3 fault classes $\times$ 3 eqs) & 9 & \mbox{\textbf{\boldmath$0.00\times10^{0}$}} & \textbf{9/9} \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Sensitivity, \texorpdfstring{$\tanh$}{tanh} vs.\ \texorpdfstring{$L_4$}{L4} Trade-Off, and Complete High-Dimensional Grids}
+\label{app:sensitivity}
+Table~\ref{tab:app-sensitivity} reports all ten hyperparameter perturbations of $(\tau,\beta,\rho,\lambda_{\mathrm{Lip}})$ at width $w=4$ (420 runs) alongside Theorem~3 verification across 504 models (100\% hold rate, global spectral conservatism $9.9\times$--$39.8\times$). Table~\ref{tab:app-highdim} reports the coupled $d$-dimensional exponential--logarithmic transport law ($d\in\{2,4,6,8,10\}$) including LipKAN and PyOperon, defined explicitly as
+\begin{equation}
+\begin{aligned}
+f_{\mathrm{trans},d}(\mathbf{x}) &= \frac{1}{\sqrt{d}}\sum_{k=1}^{d/2}\!\Bigl[0.8e^{-0.55x_{2k-1}}\log(1.3x_{2k}+0.8)\\
+&\quad + 0.45(x_{2k-1}+0.25)^{0.65}(x_{2k}+0.30)^{-0.35}\Bigr],
+\end{aligned}
+\label{eq:app-transport}
+\end{equation}
+sampled with $N_{\mathrm{train}}=2{,}000$, $N_{\mathrm{val}}=800$, and $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$ versus $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$ under both clean and 5\% Gaussian noise settings. Table~\ref{tab:app-tanh} reports the 0\%--10\% noise trade-off between 3rd-order $\tau\tanh(u/\tau)$ and 5th-order $L_4$ saturation $\psi_\tau(u)$ (336 runs). Finally, Table~\ref{tab:app-unbiased} reports BOTH complete in-domain Test NMSE (top block) and wider-domain OOD NMSE (bottom block) across all ten regimes of the unbiased non-EML-native high-dimensional suite---Friedman-1 ($d\in\{5,10\}$, $[0,1]^d$ vs.\ OOD $[-0.1,1.1]^d$) and opposite-index cross-coupled rational--polynomial laws ($d\in\{6,8,10\}$, $[0.2,1.8]^d$ vs.\ OOD $[0.05,2.4]^d$)---verifying that \emlkan{} leads all eight models on $d\in\{8,10\}$ Cross-Rat.\ Test NMSE while MLP and EQL lead OOD extrapolation on trigonometric Friedman-1 and rational tails.
+
+\begin{table*}[t]
+\ieetbl{Hyperparameter Sensitivity Across $(\tau,\beta,\rho,\lambda_{\mathrm{Lip}})$ (420 Width-4 Runs) and Theorem~3 Verification (100\% Hold Rate Across 504 Models, Ratio Reports Global Bound Conservatism $L_{\mathrm{net}}/\max\|\nabla_{\widetilde{\mathbf{x}}}\hat{y}\|_2$)}{tab:app-sensitivity}{%
+\begin{tabularx}{\textwidth}{Y{2.00}R{0.80}R{0.80}R{0.76}R{0.76}C{0.88}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Hyperparameter Configuration ($w=4$)} & \textbf{Test NMSE} & \textbf{OOD NMSE} & \textbf{Thm.\ 3 $L_{\mathrm{net}}$} & \textbf{Emp.\ $\|\nabla\hat{y}\|_2$} & \textbf{Hold (Ratio)}\\
+\midrule
+$\tau=2.0,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.02$ & $2.22\times10^{-7}$ & $1.50\times10^{-3}$ & 27.8 & 2.58 & 100\% ($10.8\times$) \\
+\rowcolor{tblhi}\tstrut\textbf{Default ($\tau=2.6,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.02$)} & \tul{$1.02\times10^{-7}$} & \tul{$1.18\times10^{-3}$} & 35.2 & 2.56 & \textbf{100\% ($13.7\times$)} \\
+$\tau=3.2,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.02$ & $1.36\times10^{-7}$ & $1.66\times10^{-3}$ & 51.2 & 2.66 & 100\% ($19.2\times$) \\
+$\tau=4.0,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.02$ & $2.00\times10^{-7}$ & $1.76\times10^{-3}$ & 106.0 & 2.66 & 100\% ($39.8\times$) \\
+$\tau=2.6,\, \beta=2.0,\, \rho=2.8,\, \lambda=0.02$ & $1.36\times10^{-7}$ & \mbox{\textbf{\boldmath$1.14\times10^{-3}$}} & 24.6 & 2.49 & 100\% ($9.9\times$) \\
+$\tau=2.6,\, \beta=6.0,\, \rho=2.8,\, \lambda=0.02$ & \mbox{\textbf{\boldmath$9.94\times10^{-8}$}} & $1.55\times10^{-3}$ & 46.7 & 2.62 & 100\% ($17.8\times$) \\
+$\tau=2.6,\, \beta=4.0,\, \rho=2.0,\, \lambda=0.02$ & $1.21\times10^{-7}$ & $1.39\times10^{-3}$ & 28.7 & 2.43 & 100\% ($11.8\times$) \\
+$\tau=2.6,\, \beta=4.0,\, \rho=4.0,\, \lambda=0.02$ & $1.10\times10^{-7}$ & $1.56\times10^{-3}$ & 45.5 & 2.58 & 100\% ($17.6\times$) \\
+$\tau=2.6,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.005$ & $1.44\times10^{-7}$ & $1.41\times10^{-3}$ & 34.7 & 2.52 & 100\% ($13.8\times$) \\
+$\tau=2.6,\, \beta=4.0,\, \rho=2.8,\, \lambda=0.05$ & $1.25\times10^{-7}$ & $1.52\times10^{-3}$ & 36.5 & 2.57 & 100\% ($14.2\times$) \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Coupled Exponential--Logarithmic High-Dimensional Transport Grid Defined in~\eqref{eq:app-transport} ($d\in\{2,4,6,8,10\}$, 3 Seeds, KANs/EQL at $w=\max(4,d)$ vs.\ MLP $w=32$, Including LipKAN and PyOperon)}{tab:app-highdim}{%
+\setlength{\tabcolsep}{1.5pt}%
+\begin{tabularx}{\textwidth}{Y{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{0.94}R{1.48}R{1.00}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Regime ($d$)} & \textbf{MLP} & \textbf{KAN~2.0} & \textbf{LipKAN} & \textbf{RBF} & \textbf{PyOperon} & \textbf{\emlkan{}} & \textbf{MLP OOD} & \textbf{Lip / KAN2 OOD} & \textbf{EML OOD}\\
+\midrule
+Clean ($d=2$) & $6.72\times10^{-5}$ & $1.05\times10^{-5}$ & $5.51\times10^{-5}$ & \mbox{\textbf{\boldmath$9.08\times10^{-6}$}} & $5.55\times10^{-3}$ & $1.69\times10^{-5}$ & \mbox{\textbf{\boldmath$3.67\times10^{-3}$}} & $6.86\times10^{-2}$ / $4.98\times10^{-1}$ & $1.33\times10^{-2}$ \\
+Clean ($d=4$) & $4.27\times10^{-4}$ & $1.58\times10^{-4}$ & $4.29\times10^{-4}$ & \mbox{\textbf{\boldmath$1.53\times10^{-4}$}} & $1.75\times10^{-1}$ & $7.97\times10^{-4}$ & \mbox{\textbf{\boldmath$2.51\times10^{-2}$}} & $1.83\times10^{-1}$ / $9.32\times10^{-1}$ & $5.78\times10^{-2}$ \\
+Clean ($d=6$) & $1.20\times10^{-3}$ & \mbox{\textbf{\boldmath$2.50\times10^{-4}$}} & $2.95\times10^{-4}$ & $3.15\times10^{-4}$ & $3.75\times10^{-1}$ & $5.25\times10^{-4}$ & $6.14\times10^{-2}$ & $2.32\times10^{-1}$ / $1.21\times10^{0}$ & \mbox{\textbf{\boldmath$1.69\times10^{-2}$}} \\
+Clean ($d=8$) & $2.56\times10^{-3}$ & $8.17\times10^{-4}$ & \mbox{\textbf{\boldmath$3.74\times10^{-4}$}} & $6.71\times10^{-4}$ & $4.15\times10^{-1}$ & $1.06\times10^{-3}$ & $1.12\times10^{-1}$ & $2.16\times10^{-1}$ / $1.21\times10^{0}$ & \mbox{\textbf{\boldmath$7.95\times10^{-2}$}} \\
+\rowcolor{tblhi}\tstrut Clean ($d=10$) & $5.28\times10^{-3}$ & $1.34\times10^{-3}$ & \mbox{\textbf{\boldmath$9.16\times10^{-4}$}} & $1.53\times10^{-3}$ & $5.02\times10^{-1}$ & $1.32\times10^{-3}$ & $2.01\times10^{-1}$ & $1.73\times10^{-1}$ / $1.16\times10^{0}$ & \mbox{\textbf{\boldmath$7.55\times10^{-2}$}} \\
+\midrule
+5\% N.\ ($d=2$) & $8.92\times10^{-5}$ & $8.56\times10^{-5}$ & $1.40\times10^{-4}$ & $1.39\times10^{-4}$ & $4.12\times10^{-3}$ & \mbox{\textbf{\boldmath$7.85\times10^{-5}$}} & \mbox{\textbf{\boldmath$4.65\times10^{-3}$}} & $1.00\times10^{-1}$ / $6.93\times10^{-1}$ & $3.10\times10^{-2}$ \\
+5\% N.\ ($d=4$) & $5.18\times10^{-4}$ & \mbox{\textbf{\boldmath$3.34\times10^{-4}$}} & $4.52\times10^{-4}$ & $3.88\times10^{-4}$ & $1.12\times10^{-1}$ & $9.20\times10^{-4}$ & \mbox{\textbf{\boldmath$2.88\times10^{-2}$}} & $1.46\times10^{-1}$ / $1.74\times10^{0}$ & $5.27\times10^{-2}$ \\
+5\% N.\ ($d=6$) & $1.29\times10^{-3}$ & \mbox{\textbf{\boldmath$4.02\times10^{-4}$}} & $5.31\times10^{-4}$ & $8.81\times10^{-4}$ & $3.08\times10^{-1}$ & $6.78\times10^{-4}$ & $6.82\times10^{-2}$ & $2.44\times10^{-1}$ / $6.76\times10^{-1}$ & \mbox{\textbf{\boldmath$2.15\times10^{-2}$}} \\
+5\% N.\ ($d=8$) & $3.33\times10^{-3}$ & $1.49\times10^{-3}$ & \mbox{\textbf{\boldmath$8.42\times10^{-4}$}} & $1.53\times10^{-3}$ & $3.75\times10^{-1}$ & $1.52\times10^{-3}$ & $1.16\times10^{-1}$ & $2.26\times10^{-1}$ / $1.33\times10^{0}$ & \mbox{\textbf{\boldmath$8.86\times10^{-2}$}} \\
+\rowcolor{tblhi}\tstrut 5\% N.\ ($d=10$) & $4.49\times10^{-3}$ & $1.90\times10^{-3}$ & \mbox{\textbf{\boldmath$1.23\times10^{-3}$}} & $2.75\times10^{-3}$ & $4.44\times10^{-1}$ & $1.98\times10^{-3}$ & $1.27\times10^{-1}$ & $2.02\times10^{-1}$ / $1.94\times10^{0}$ & \mbox{\textbf{\boldmath$9.02\times10^{-2}$}} \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Multi-Noise 3rd-Order $\tau\tanh(u/\tau)$ vs.\ Zero-\texttt{tanh} 5th-Order $L_4$ Saturation $\psi_\tau(u)$ at $w=4$ (336 Float64 Runs, Unified Batch Protocol Matching Main Table~VIII Relative OOD Trend)}{tab:app-tanh}{%
+\begin{tabularx}{\textwidth}{Y{1.20}R{0.95}R{0.95}R{0.95}R{0.95}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Sensor Noise Level ($w=4$)} & \textbf{3rd-Order $\tanh$ Test} & \textbf{3rd-Order $\tanh$ OOD} & \textbf{5th-Order $L_4$ Test} & \textbf{5th-Order $L_4$ OOD}\\
+\midrule
+0\% (Clean) & $2.00\times10^{-7}$ & $2.16\times10^{-3}$ & $1.92\times10^{-7}$ & $5.08\times10^{-3}$ \\
+1\% Noise & $7.29\times10^{-7}$ & $1.31\times10^{-3}$ & $8.62\times10^{-7}$ & $3.39\times10^{-3}$ \\
+5\% Noise & $1.85\times10^{-5}$ & $6.92\times10^{-3}$ & $2.01\times10^{-5}$ & $9.86\times10^{-3}$ \\
+10\% Noise & $6.30\times10^{-5}$ & $1.24\times10^{-2}$ & $6.73\times10^{-5}$ & $1.28\times10^{-2}$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{Complete Unbiased Non-EML-Native High-Dimensional Grid Across Eight Architectures: (Top) In-Domain Test NMSE and (Bottom) Wider-Domain OOD NMSE on Friedman-1 ($d\in\{5,10\}$) and Opposite-Index Cross-Coupled Rational--Polynomial ($d\in\{6,8,10\}$, Clean \& 5\% Noise, 3 Seeds, Best in \textbf{Bold})}{tab:app-unbiased}{%
+\setlength{\tabcolsep}{1.5pt}%
+\begin{tabularx}{\textwidth}{Y{1.88}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{In-Domain Test NMSE} & \textbf{MLP} & \textbf{BSpline} & \textbf{KAN~2.0} & \textbf{LipKAN} & \textbf{RBF} & \textbf{EQL} & \textbf{PyOperon} & \textbf{\emlkan{}}\\
+\midrule
+Friedman-1 $d=5$ (Clean) & $1.72\times10^{-4}$ & \mbox{\textbf{\boldmath$6.31\times10^{-5}$}} & $7.89\times10^{-5}$ & $1.59\times10^{-4}$ & $7.80\times10^{-5}$ & $1.84\times10^{-4}$ & $1.05\times10^{-1}$ & $2.56\times10^{-4}$ \\
+Friedman-1 $d=10$ (Clean) & $4.47\times10^{-4}$ & $1.87\times10^{-4}$ & $2.14\times10^{-4}$ & $1.74\times10^{-4}$ & $5.09\times10^{-4}$ & \mbox{\textbf{\boldmath$1.23\times10^{-4}$}} & $1.14\times10^{-1}$ & $3.03\times10^{-4}$ \\
+Friedman-1 $d=5$ (5\% N.) & $4.03\times10^{-4}$ & $4.12\times10^{-4}$ & $4.00\times10^{-4}$ & $3.78\times10^{-4}$ & $6.97\times10^{-4}$ & \mbox{\textbf{\boldmath$3.61\times10^{-4}$}} & $1.20\times10^{-1}$ & $4.69\times10^{-4}$ \\
+\rowcolor{tblhi}\tstrut Friedman-1 $d=10$ (5\% N.) & $9.48\times10^{-4}$ & $8.24\times10^{-4}$ & $1.27\times10^{-3}$ & $6.55\times10^{-4}$ & $4.88\times10^{-3}$ & $6.63\times10^{-4}$ & $1.53\times10^{-1}$ & \mbox{\textbf{\boldmath$5.91\times10^{-4}$}} \\
+Cross-Rat. $d=6$ (Clean) & $1.17\times10^{-3}$ & $8.52\times10^{-4}$ & $9.54\times10^{-4}$ & $1.42\times10^{-3}$ & \mbox{\textbf{\boldmath$4.15\times10^{-4}$}} & $2.52\times10^{-3}$ & $2.01\times10^{-1}$ & $1.23\times10^{-3}$ \\
+\rowcolor{tblhi}\tstrut Cross-Rat. $d=8$ (Clean) & $4.52\times10^{-3}$ & $1.62\times10^{-3}$ & $1.71\times10^{-3}$ & $1.94\times10^{-3}$ & $2.77\times10^{-3}$ & $5.05\times10^{-3}$ & $2.61\times10^{-1}$ & \mbox{\textbf{\boldmath$9.01\times10^{-4}$}} \\
+\rowcolor{tblhi}\tstrut Cross-Rat. $d=10$ (Clean) & $5.03\times10^{-3}$ & $3.85\times10^{-3}$ & $3.43\times10^{-3}$ & $4.04\times10^{-3}$ & $6.64\times10^{-3}$ & $7.89\times10^{-3}$ & $2.55\times10^{-1}$ & \mbox{\textbf{\boldmath$2.13\times10^{-3}$}} \\
+Cross-Rat. $d=6$ (5\% N.) & $1.70\times10^{-3}$ & \mbox{\textbf{\boldmath$1.39\times10^{-3}$}} & $1.60\times10^{-3}$ & $1.80\times10^{-3}$ & $1.76\times10^{-3}$ & $2.85\times10^{-3}$ & $1.53\times10^{-1}$ & $1.68\times10^{-3}$ \\
+\rowcolor{tblhi}\tstrut Cross-Rat. $d=8$ (5\% N.) & $5.24\times10^{-3}$ & $2.32\times10^{-3}$ & $2.88\times10^{-3}$ & $2.63\times10^{-3}$ & $4.54\times10^{-3}$ & $5.65\times10^{-3}$ & $2.64\times10^{-1}$ & \mbox{\textbf{\boldmath$1.24\times10^{-3}$}} \\
+\rowcolor{tblhi}\tstrut Cross-Rat. $d=10$ (5\% N.) & $6.14\times10^{-3}$ & $6.55\times10^{-3}$ & $4.71\times10^{-3}$ & $4.47\times10^{-3}$ & $1.43\times10^{-2}$ & $9.39\times10^{-3}$ & $3.02\times10^{-1}$ & \mbox{\textbf{\boldmath$2.61\times10^{-3}$}} \\
+\midrule
+\rowcolor{tblhead}\tstrut\textbf{Wider-Domain OOD NMSE} & \textbf{MLP} & \textbf{BSpline} & \textbf{KAN~2.0} & \textbf{LipKAN} & \textbf{RBF} & \textbf{EQL} & \textbf{PyOperon} & \textbf{\emlkan{}}\\
+\midrule
+Friedman-1 $d=5$ (Clean) & \mbox{\textbf{\boldmath$9.09\times10^{-4}$}} & $2.60\times10^{-3}$ & $2.71\times10^{-3}$ & $1.92\times10^{-3}$ & $5.22\times10^{-3}$ & $2.41\times10^{-3}$ & $2.10\times10^{-1}$ & $3.04\times10^{-3}$ \\
+Friedman-1 $d=10$ (Clean) & $1.83\times10^{-3}$ & $2.62\times10^{-3}$ & $3.74\times10^{-3}$ & $2.23\times10^{-3}$ & $1.56\times10^{-2}$ & \mbox{\textbf{\boldmath$7.87\times10^{-4}$}} & $1.61\times10^{-1}$ & $3.75\times10^{-3}$ \\
+Friedman-1 $d=5$ (5\% N.) & \mbox{\textbf{\boldmath$1.10\times10^{-3}$}} & $3.56\times10^{-3}$ & $3.90\times10^{-3}$ & $2.15\times10^{-3}$ & $9.81\times10^{-3}$ & $2.56\times10^{-3}$ & $2.31\times10^{-1}$ & $3.86\times10^{-3}$ \\
+Friedman-1 $d=10$ (5\% N.) & $2.74\times10^{-3}$ & $5.42\times10^{-3}$ & $6.95\times10^{-3}$ & $3.67\times10^{-3}$ & $2.33\times10^{-2}$ & \mbox{\textbf{\boldmath$2.70\times10^{-3}$}} & $2.75\times10^{-1}$ & $5.62\times10^{-3}$ \\
+Cross-Rat. $d=6$ (Clean) & \mbox{\textbf{\boldmath$1.56\times10^{-2}$}} & $2.99\times10^{-1}$ & $8.61\times10^{-1}$ & $1.23\times10^{-1}$ & $2.97\times10^{-1}$ & $1.47\times10^{-1}$ & $3.71\times10^{-1}$ & $8.91\times10^{-2}$ \\
+Cross-Rat. $d=8$ (Clean) & \mbox{\textbf{\boldmath$2.99\times10^{-2}$}} & $4.20\times10^{-1}$ & $4.26\times10^{-1}$ & $1.05\times10^{-1}$ & $4.24\times10^{-1}$ & $1.14\times10^{-1}$ & $8.46\times10^{-1}$ & $7.76\times10^{-2}$ \\
+Cross-Rat. $d=10$ (Clean) & \mbox{\textbf{\boldmath$3.57\times10^{-2}$}} & $3.84\times10^{-1}$ & $4.67\times10^{-1}$ & $1.68\times10^{-1}$ & $5.17\times10^{-1}$ & $1.06\times10^{-1}$ & $9.11\times10^{-1}$ & $9.48\times10^{-2}$ \\
+Cross-Rat. $d=6$ (5\% N.) & \mbox{\textbf{\boldmath$2.20\times10^{-2}$}} & $3.02\times10^{-1}$ & $9.08\times10^{-1}$ & $1.40\times10^{-1}$ & $3.08\times10^{-1}$ & $1.80\times10^{-1}$ & $4.40\times10^{-1}$ & $7.00\times10^{-2}$ \\
+Cross-Rat. $d=8$ (5\% N.) & \mbox{\textbf{\boldmath$3.71\times10^{-2}$}} & $4.26\times10^{-1}$ & $5.53\times10^{-1}$ & $1.43\times10^{-1}$ & $4.76\times10^{-1}$ & $1.26\times10^{-1}$ & $8.58\times10^{-1}$ & $8.25\times10^{-2}$ \\
+Cross-Rat. $d=10$ (5\% N.) & \mbox{\textbf{\boldmath$3.59\times10^{-2}$}} & $3.99\times10^{-1}$ & $5.01\times10^{-1}$ & $1.73\times10^{-1}$ & $4.85\times10^{-1}$ & $1.25\times10^{-1}$ & $1.23\times10^{0}$ & $9.79\times10^{-2}$ \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{GPU-Fused CUDA Kernel Scalability, 2-D Nonlinear PDE Solver, and Transformer FFN Evaluation}
+\label{app:gpu-cuda}
+Because Bounded Bilinear \emlkan{} eliminates piecewise knot lookup branches, Cox--de~Boor recursions, and hyperbolic tangents, every edge evaluation reduces to branchless NVIDIA Special Function Unit (SFU) primitives (\texttt{rsqrtf}, \texttt{sqrtf}, \texttt{expf}, and \texttt{log1pf}). To remove the $O(N D_{\mathrm{in}} D_{\mathrm{out}})$ 3-D activation bottleneck of eager PyTorch KANs, we implement runtime-compiled NVRTC CUDA~C++ kernels in \nolinkurl{flash_eml_kernels.cu} (under \nolinkurl{experiments/cuda_flash_eml/}) supporting FP32 and BF16 I/O with FP32 register accumulation, 2-D shared-memory forward tiling, coalesced warp-shuffle input gradients, and zero-spill recomputing parameter backward passes. Across eleven verification tests on an NVIDIA GeForce RTX~3090 (24~GB, Ampere \texttt{sm\_86}, PyTorch~2.14.1+cu126, TF32 disabled), FP32 outputs match eager PyTorch autograd to relative error $\le 6.39\times 10^{-7}$ (forward) and $\le 1.03\times 10^{-6}$ (all nine gradient tensors), while BF16 matches within $\le 1.33\times 10^{-2}$.
+
+Tables~\ref{tab:app-gpu-roofline} and~\ref{tab:app-gpu-apps} report all three hardware-verified RTX~3090 benchmark tracks archived in \nolinkurl{rtx3090_benchmarks.json}: (i)~complete five-regime roofline scaling across $65{,}536$, $262{,}144$, and $1{,}048{,}576$ scientific collocation points plus wide $128\times 128$ and $256\times 256$ FFN layers, confirming linear $O(N)$ latency and memory scaling across $16\times$ batch growth ($1.07\to 3.76\to 13.82$~ms and $45.5\to 199.1\to 745.1$~MB in FP32), (ii)~full-batch 2-D nonlinear screened Poisson--Boltzmann PDE solving ($-\Delta u + 4u + 0.5u^3 = f$ on $[0,1]^2$ with exact solution $u^\star(x,y)=\sin(\pi x)\sin(\pi y)+0.5e^{-12r^2}$, where $r^2=(x-0.5)^2+(y-0.5)^2$, via a $514\times 514$ five-point stencil for 400 Adam steps plus $1026\times 1026 = 1.05\text{M}$ single-step scaling), and (iii)~4-layer Transformer FFN drop-in replacement ($d_{\mathrm{model}}=128$, 4~heads, 8,192~tokens/step, parameter-matched $\approx 132\text{K}$ FFN parameters per layer) on 16-channel coupled nonlinear physical dynamics forecasting. On 1-M-point scientific workloads, Flash-\emlkan{} delivers $19.6\times$--$19.9\times$ faster training and $19.9\times$--$38.8\times$ lower VRAM than eager \emlkan{}, $18.0\times$--$19.2\times$ faster steps than BSpline-KAN and LipKAN, and matches or exceeds FP32 cuBLAS MLP throughput ($9.03$~ms vs.\ $14.27$~ms at $1.05\text{M}$ PDE nodes) with $2.28\times$ less VRAM. On wide FFN blocks, Flash-\emlkan{} cuts peak VRAM by up to $297\times$ ($41.5$~MB vs.\ $12.3$~GB at $128\times 128$) and enables 4-layer Transformer training at $188.4$--$229.7$~MB where eager \emlkan{} exhausts 24~GB VRAM. Conversely, shared-basis cuBLAS GEMMs (MLP, wide RBF-KAN) remain faster on $256\times 256$ projections, and local spline/RBF bases achieve lower residual error on periodic sine PDEs.
+
+\begin{table*}[t]
+\ieetbl{RTX~3090 Five-Regime Roofline Scaling Across $65\text{K}$, $262\text{K}$, and $1\text{M}$ Scientific Collocation Points (\texttt{(N, 4)$\to$32$\to$1}, 2-Layer) and Wide FFN Layers (\texttt{N=8,192}, 1-Layer, F+B = Forward+Backward ms / Peak VRAM MB, TF32 Disabled)}{tab:app-gpu-roofline}{%
+\setlength{\tabcolsep}{1.5pt}%
+\begin{tabularx}{\textwidth}{Y{1.48}R{0.88}R{0.92}R{0.64}R{1.04}R{1.02}R{1.02}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Architecture (Prec.)} & \textbf{65K F+B / MB} & \textbf{262K F+B / MB} & \textbf{1M Fwd} & \textbf{1M F+B / MB} & \textbf{128$\times$128 F+B / MB} & \textbf{256$\times$256 F+B / MB}\\
+\midrule
+\rowcolor{tblhi}\tstrut \textbf{Flash-\emlkan{} (FP32)} & 1.07 / 45.5 & 3.76 / 199.1 & 2.83 & 13.82 / 745.1 & 5.84 / 42.8 & 22.85 / 71.6 \\
+\rowcolor{tblhi}\tstrut \textbf{Flash-\emlkan{} (BF16)} & 0.96 / 22.8 & 3.55 / 108.1 & 2.97 & 13.67 / 382.1 & 5.93 / 41.5 & 22.85 / 66.8 \\
+Eager \emlkan{} (FP32) & 19.41 / 925.3 & 65.98 / 3,718.1 & 86.64 & 271.40 / 14,821.1 & 177.20 / 12,313.9 & \textbf{OOM} \\
+BSpline ($G=5,k=3$) & 15.29 / 828.6 & 60.83 / 3,259.2 & 99.57 & 249.36 / 12,985.1 & 7.85 / 394.2 & 14.57 / 773.4 \\
+LipKAN ($G=5,k=3$) & 15.73 / 828.6 & 62.23 / 3,259.2 & 97.13 & 247.69 / 12,985.1 & 8.11 / 394.5 & 15.36 / 775.4 \\
+RBF-KAN ($G=8$) & 3.40 / 298.4 & 12.68 / 1,142.1 & 19.52 & 54.92 / 4,517.1 & 1.94 / 158.2 & 4.03 / 302.6 \\
+MLP (cuBLAS FP32) & 1.44 / 98.7 & 3.34 / 343.1 & 7.66 & 13.60 / 1,321.2 & 0.18 / 45.2 & 0.43 / 73.4 \\
+MLP (cuBLAS BF16) & 0.52 / 57.9 & 1.33 / 180.1 & 1.45 & 5.07 / 670.1 & 0.14 / 43.2 & 0.45 / 69.2 \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\begin{table*}[t]
+\ieetbl{RTX~3090 End-to-End Applications: (Top) 2-D Nonlinear Physics PDE Solver ($514^2=264{,}196$ Full-Batch 400-Step Solve / $1026^2=1.05\text{M}$ Step) and (Bottom) 4-Layer Coupled-Dynamics Transformer FFN Drop-In ($d=128$, $8{,}192$ tok/step, 25 Epochs)}{tab:app-gpu-apps}{%
+\begin{tabularx}{\textwidth}{Y{1.74}R{0.58}R{0.98}R{1.08}R{0.82}R{0.80}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{PDE Solver ($264\text{K}$ / $1.05\text{M}$ Grid)} & \textbf{Params} & \textbf{ms/it (264K / 1M)} & \textbf{VRAM MB (264K / 1M)} & \textbf{400-it Wall} & \textbf{Rel.\ $L_2$ Err.}\\
+\midrule
+\rowcolor{tblhi}\tstrut \textbf{Flash-\emlkan{} (CUDA FP32)} & 1,117 & 5.04 / 9.03 & 162.2 / 591.7 & 2.02~s & 0.0111 \\
+Eager \emlkan{} (PyTorch FP32) & 1,117 & 38.28 / 133.68 & 1,951.0 / 7,719.5 & 15.31~s & 0.0100 \\
+BSpline-KAN ($G=5, k=3$) & 673 & 47.29 / 173.40 & 2,276.5 / 9,005.8 & 18.91~s & 0.0005 \\
+LipKAN ($G=5, k=3$) & 673 & 46.69 / 173.27 & 2,276.5 / 9,005.8 & 18.68~s & 0.0004 \\
+RBF-KAN ($G=8$) & 673 & 12.61 / 38.50 & 844.7 / 3,306.2 & 5.05~s & 0.0006 \\
+MLP (cuBLAS SiLU $2\times 64$) & 4,417 & 6.67 / 14.27 & 352.0 / 1,351.6 & 2.67~s & 0.0046 \\
+\midrule
+\rowcolor{tblhead}\tstrut\textbf{4-Layer Transformer FFN ($d=128$)} & \textbf{FFN P.} & \textbf{Step (ms)} & \textbf{Peak VRAM (MB)} & \textbf{Throughput} & \textbf{Val.\ NMSE}\\
+\midrule
+\rowcolor{tblhi}\tstrut \textbf{Flash-\emlkan{}-FFN (BF16)} & 133,280 & 19.22 & 188.4 & 426.2~ktok/s & 0.00197 \\
+\rowcolor{tblhi}\tstrut \textbf{Flash-\emlkan{}-FFN (FP32)} & 133,280 & 21.41 & 229.7 & 382.5~ktok/s & 0.00198 \\
+Eager \emlkan{}-FFN (FP32) & 133,280 & \textbf{OOM} & $>24{,}576$ (\textbf{OOM}) & --- & --- \\
+BSpline-KAN-FFN (FP32) & 110,768 & 48.95 & 1,853.3 & 167.3~ktok/s & 0.00177 \\
+MLP-FFN (cuBLAS BF16) & 131,712 & 7.65 & 250.2 & 1,071.5~ktok/s & 0.00111 \\
+MLP-FFN (cuBLAS FP32) & 131,712 & 9.23 & 357.7 & 887.2~ktok/s & 0.00109 \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\section{Complete Baseline Hyperparameters, Software Stack, and Reproducibility Protocol}
+\label{app:repro}
+To ensure full experimental reproducibility without ambiguity across CPU double-precision scientific benchmarks and GPU-fused CUDA scaling experiments, Table~\ref{tab:app-repro} documents the exact software versions, hardware specifications, unified two-stage optimization schedule, architectural hyperparameters for all eleven compared methods, leak-free validation-gated pruning tolerances, float64 verification probe settings, and NVRTC compiler flags. All frozen experimental artifacts, cached UCI files with SHA-256 provenance, \texttt{pytest} verification suites (covering double-precision compilation and CUDA kernel gradients), and figure-generation scripts are archived in the public repository: \GitHubRepoURL.
+
+\begin{table*}[t]
+\ieetbl{Complete Experimental Hyperparameters, Architectural Specifications Across All Eleven Methods, Pruning/Audit Settings, and Hardware/Software Environment}{tab:app-repro}{%
+\begin{tabularx}{\textwidth}{Y{0.72}Y{1.46}Y{0.82}}
+\toprule
+\rowcolor{tblhead}\tstrut\textbf{Component / Model} & \textbf{Exact Configuration Used Across Benchmarks} & \textbf{Applies To / Notes}\\
+\midrule
+CPU Scientific Stack & Python~3.10, PyTorch (float64), SymPy, SciPy, single-thread AMD Ryzen~7 5700X & Tables~II--VIII, S-II--S-XV \\
+GPU CUDA Stack & NVIDIA RTX~3090 (24~GB, \texttt{sm\_86}), PyTorch~2.14.1+cu126, CUDA~12.6, TF32 off & Tables~IX, S-XVI--S-XVII \\
+NVRTC Kernel Flags & \texttt{--gpu-architecture=compute\_86 --use\_fast\_math --std=c++17} (FP32 accum.) & \texttt{flash\_eml\_kernels.cu} \\
+Two-Stage Optimizer & 300 cosine AdamW (lr $3\times 10^{-3}$, wd $10^{-4}$, clip $1.0$) + 150 strong-Wolfe L-BFGS & 100 steps if $N>2{,}000$ \\
+L-BFGS Line Search & \texttt{history\_size=20}, \texttt{max\_iter=25}, \texttt{tol\_grad=$10^{-10}$}, \texttt{tol\_change=$10^{-12}$} & Val-best rollback guard \\
+\midrule
+\rowcolor{tblhi}\tstrut\textbf{\emlkan{} (Ours)} & $K=2$, $\tau=2.6$, $\beta=4.0$, $\rho=2.8$, $\delta=10^{-5}$, $\lambda_{\mathrm{Lip}}=0.02$, $m=\lfloor w/2\rfloor$ & Single universal config \\
+MLP (SiLU) & 2 hidden layers (3 linear maps), SiLU activation, $w\in\{4,8,16\}$ / $\{16,32\}$ & Capacity-matched to KANs \\
+BSpline-KAN / KAN~2.0 & Cubic B-spline ($G=8, k=3$, $G=5$ GPU PDE) / KAN~2.0 adds $m=\lfloor w/2\rfloor$ products & Unbounded products (KAN~2.0) \\
+LipKAN (NeurIPS'25) & Cubic B-spline ($G=8, k=3$) + smooth Lip-layer scaling + $L_{1.5}$ ($\lambda_{1.5}=10^{-4}$) & Smooth $\epsilon=10^{-6}$ for L-BFGS \\
+Cheby / RBF / Wav-KAN & Degree-8 Chebyshev / 16-center Gaussian RBF / 4 Mexican-hat wavelets + SiLU & Controlled, physics, UCI \\
+rKAN / EQL & Pole-free Pad\'e $[4/4]$ ($1+(q_1u)^2+(q_2u^2)^2$ denom.) / 2-layer $[id,\sin,\cos,\times]$ & Smooth $C^\infty$ for L-BFGS \\
+PyOperon 0.6.1 (GP-SR) & \texttt{pop=400}, \texttt{gen=160}, \texttt{max\_len=35}, \texttt{max\_depth=10}, LM 5 iters, 5~s/run, val Pareto & 1 thread, \texttt{r2}+\texttt{length} \\
+\midrule
+Pruning \& Audit & $\epsilon_{\mathrm{prune}}\in\{10^{-4},10^{-3}\}$, val-gate $\le 0.5\epsilon_{\mathrm{prune}}$, 25-step masked L-BFGS, $\epsilon_{\mathrm{aud}}=10^{-9}$ & 256 probes, 1,050 models \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+
+\end{document}

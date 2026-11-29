@@ -1,0 +1,98 @@
+[
+  {
+    "dataset": "yacht",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.002864604804389757,
+    "ood_nmse": 1.0062888609174383,
+    "seconds": 7.0144006999908015
+  },
+  {
+    "dataset": "yacht",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.0028910526301883337,
+    "ood_nmse": 1.05313351315023,
+    "seconds": 7.387413400050718
+  },
+  {
+    "dataset": "yacht",
+    "seed": 2,
+    "width": 4,
+    "val_nmse": 0.0030287611534335307,
+    "ood_nmse": 1.1872175417971602,
+    "seconds": 7.602278999984264
+  },
+  {
+    "dataset": "ccpp",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.06653800546426654,
+    "ood_nmse": 0.06691987233053061,
+    "seconds": 11.22509020002326
+  },
+  {
+    "dataset": "ccpp",
+    "seed": 1,
+    "width": 4,
+    "val_nmse": 0.07020934733535505,
+    "ood_nmse": 0.09211333142083675,
+    "seconds": 12.617631300003268
+  },
+  {
+    "dataset": "airfoil",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.062951649506661,
+    "ood_nmse": 1.0546701043169757,
+    "seconds": 21.01705480000237
+  },
+  {
+    "dataset": "airfoil",
+    "seed": 0,
+    "width": 8,
+    "val_nmse": 0.06179547954497205,
+    "ood_nmse": 2.1865081461210956,
+    "seconds": 22.630042700038757
+  },
+  {
+    "dataset": "ccpp",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.062436447481034885,
+    "ood_nmse": 0.13146391410133257,
+    "seconds": 13.386367099999916
+  },
+  {
+    "dataset": "airfoil",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.06783868232910444,
+    "ood_nmse": 0.5114564361714959,
+    "seconds": 22.41751190001378
+  },
+  {
+    "dataset": "energy_heat",
+    "seed": 0,
+    "width": 4,
+    "val_nmse": 0.0014774622718274465,
+    "ood_nmse": 2.9624230200686683,
+    "seconds": 12.093689100001939
+  },
+  {
+    "dataset": "energy_heat",
+    "seed": 1,
+    "width": 8,
+    "val_nmse": 0.0022291745035999894,
+    "ood_nmse": 1.2003838552940649,
+    "seconds": 13.483897299971431
+  },
+  {
+    "dataset": "energy_heat",
+    "seed": 2,
+    "width": 8,
+    "val_nmse": 0.0016449671618257134,
+    "ood_nmse": 0.24175877016908132,
+    "seconds": 9.704624600009993
+  }
+]

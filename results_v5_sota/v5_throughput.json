@@ -1,0 +1,7 @@
+{
+  "params": 135,
+  "kb": 1.05,
+  "flops": 510,
+  "infer_ms_per_1k": 1.318,
+  "thru_k_per_s": 758.5
+}

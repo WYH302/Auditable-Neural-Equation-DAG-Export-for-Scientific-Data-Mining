@@ -1,0 +1,108 @@
+{
+  "elapsed_seconds": 296.0,
+  "physics": {
+    "Feynman-PMLB": {
+      "mlp": {
+        "n": 36,
+        "med_test_nmse": 0.00018448245290901853,
+        "med_test_r2": 0.999815517547091,
+        "med_cse_tok": 2022.5,
+        "feas_1e2": 33,
+        "feas_1e3": 30,
+        "feas_1e4": 13,
+        "max_norm_err": 2.3574007523881666e-15
+      },
+      "eml_kan": {
+        "n": 36,
+        "med_test_nmse": 0.0006324414814983673,
+        "med_test_r2": 0.9993675585185017,
+        "med_cse_tok": 2568.5,
+        "feas_1e2": 33,
+        "feas_1e3": 20,
+        "feas_1e4": 11,
+        "max_norm_err": 4.916396097969342e-15
+      },
+      "rbf": {
+        "n": 36,
+        "med_test_nmse": 5.521324019049234e-05,
+        "med_test_r2": 0.9999447867598095,
+        "med_cse_tok": 2494.5,
+        "feas_1e2": 33,
+        "feas_1e3": 31,
+        "feas_1e4": 22,
+        "max_norm_err": 2.034321236726703e-15
+      }
+    },
+    "SRSD-hard": {
+      "mlp": {
+        "n": 36,
+        "med_test_nmse": 0.00011446799644413943,
+        "med_test_r2": 0.9998855320035558,
+        "med_cse_tok": 2001.0,
+        "feas_1e2": 24,
+        "feas_1e3": 24,
+        "feas_1e4": 17,
+        "max_norm_err": 4.4676970649000286e-15
+      },
+      "eml_kan": {
+        "n": 36,
+        "med_test_nmse": 0.00025341525580044604,
+        "med_test_r2": 0.9997465847441995,
+        "med_cse_tok": 1624.0,
+        "feas_1e2": 24,
+        "feas_1e3": 23,
+        "feas_1e4": 14,
+        "max_norm_err": 5.190169714100932e-15
+      },
+      "rbf": {
+        "n": 36,
+        "med_test_nmse": 0.00017926835107639024,
+        "med_test_r2": 0.9998207316489236,
+        "med_cse_tok": 3481.0,
+        "feas_1e2": 24,
+        "feas_1e3": 21,
+        "feas_1e4": 16,
+        "max_norm_err": 4.6599471620500594e-15
+      }
+    }
+  },
+  "throughput": {
+    "mlp": {
+      "params": 321,
+      "kb": 2.51,
+      "flops": 704,
+      "infer_ms_per_1k": 0.153,
+      "thru_k_per_s": 6529.4
+    },
+    "bspline": {
+      "params": 101,
+      "kb": 0.79,
+      "flops": 2347,
+      "infer_ms_per_1k": 4.916,
+      "thru_k_per_s": 203.4
+    },
+    "cheby": {
+      "params": 85,
+      "kb": 0.66,
+      "flops": 477,
+      "infer_ms_per_1k": 0.39,
+      "thru_k_per_s": 2562.3
+    },
+    "rbf": {
+      "params": 141,
+      "kb": 1.1,
+      "flops": 1264,
+      "infer_ms_per_1k": 0.487,
+      "thru_k_per_s": 2053.4
+    },
+    "eml_kan": {
+      "params": 109,
+      "kb": 0.85,
+      "flops": 432,
+      "infer_ms_per_1k": 0.968,
+      "thru_k_per_s": 1033.4
+    }
+  },
+  "max_norm_err_all": 8.082361093283671e-15,
+  "nonfinite_all": 0
+}
