@@ -99,7 +99,7 @@ pip install -r requirements.txt
 pytest tests/test_review_supplement.py -q
 
 # 2. Verify Theorem 2 exact M_E(2.6) = 4.3966 & bounded bilinear forward/audit
-python -c "from experiments.journal_followup.eml_v5_model import exact_sup_E_prime; print(f'M_E(2.6) = {exact_sup_E_prime(2.6):.6f}')"
+python -c "import sys; sys.path.insert(0, 'experiments/journal_followup'); from eml_v5_model import exact_sup_E_prime; print(f'M_E(2.6) = {exact_sup_E_prime(2.6):.6f}')"
 
 # 3. Run Flash-EML-KAN CUDA kernel unit tests (requires NVIDIA GPU + CUDA toolkit)
 pytest cuda_flash_eml/test_flash_eml.py -q
