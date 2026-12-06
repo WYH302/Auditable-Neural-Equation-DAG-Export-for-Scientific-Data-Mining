@@ -37,7 +37,7 @@ This repository provides the official open-source implementation, cached real-wo
 > **Bounded Bilinear EML-KAN: Globally Lipschitz Exponential–Logarithmic Edge Networks for Auditable Scientific Regression**  
 > *Yonghao Wu, Jiayang Wu, and Sirui He* — Manuscript submitted to *IEEE Transactions on Neural Networks and Learning Systems (IEEE T-NNLS)*.
 
-- **Manuscript & Supplementary PDFs:** [`paper/IEEE_Trans_main.pdf`](paper/IEEE_Trans_main.pdf) (14 pages) · [`paper/IEEE_Trans_supplement.pdf`](paper/IEEE_Trans_supplement.pdf) (7 pages, Appendices A–H, Tables S-I to S-XVIII).
+- **Manuscript & Supplementary PDFs:** [`paper/IEEE_Trans_main.pdf`](paper/IEEE_Trans_main.pdf) (13 pages) · [`paper/IEEE_Trans_supplement.pdf`](paper/IEEE_Trans_supplement.pdf) (7 pages, Appendices A–H, Tables S-I to S-XVIII).
 
 ### Core Method: Smooth Bounded-Manifold Closure
 
@@ -111,7 +111,7 @@ pytest cuda_flash_eml/test_flash_eml.py -q
 ## Repository Layout / 目录结构
 
 ```text
-├── paper/                         # Final 14-page Main PDF, 7-page Supplement PDF, LaTeX source, and 7 pure-vector figures
+├── paper/                         # Final 13-page Main PDF, 7-page Supplement PDF, LaTeX source, and 7 pure-vector figures
 ├── docs/assets/                   # High-resolution PNG previews of Figures 1–7
 ├── experiments/journal_followup/  # Bounded Bilinear EML-KAN (eml_v5_model.py), 11-baseline runners (v5/v6/v7), DAG compiler & audits
 ├── cuda_flash_eml/                # Branchless NVRTC CUDA C++ fused kernels (flash_eml_kernels.cu), 11 unit tests, RTX 3090 benchmarks
