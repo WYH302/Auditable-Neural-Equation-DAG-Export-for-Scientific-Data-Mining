@@ -308,7 +308,7 @@ f_{\mathrm{trans},d}(\mathbf{x}) &= \frac{1}{\sqrt{d}}\sum_{k=1}^{d/2}\!\Bigl[0.
 \end{aligned}
 \label{eq:app-transport}
 \end{equation}
-sampled with $N_{\mathrm{train}}=2{,}000$, $N_{\mathrm{val}}=800$, and $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$ versus $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$ under both clean and 5\% Gaussian noise settings. Table~\ref{tab:app-tanh} reports the 0\%--10\% noise trade-off between 3rd-order $\tau\tanh(u/\tau)$ and 5th-order $L_4$ saturation $\psi_\tau(u)$ (336 runs). Finally, Table~\ref{tab:app-unbiased} reports BOTH complete in-domain Test NMSE (top block) and wider-domain OOD NMSE (bottom block) across all ten regimes of the unbiased non-EML-native high-dimensional suite---Friedman-1 ($d\in\{5,10\}$, $[0,1]^d$ vs.\ OOD $[-0.1,1.1]^d$) and opposite-index cross-coupled rational--polynomial laws ($d\in\{6,8,10\}$, $[0.2,1.8]^d$ vs.\ OOD $[0.05,2.4]^d$)---verifying that \emlkan{} leads all eight models on $d\in\{8,10\}$ Cross-Rat.\ Test NMSE while MLP and EQL lead OOD extrapolation on trigonometric Friedman-1 and rational tails.
+sampled with $N_{\mathrm{train}}=2{,}000$, $N_{\mathrm{val}}=800$, and $N_{\mathrm{test}}=1{,}000$ on $[0.15,2.0]^d$ versus $N_{\mathrm{OOD}}=1{,}000$ on $[0.05,3.0]^d$ under both clean and 5\% Gaussian noise settings. Table~\ref{tab:app-tanh} reports the 0\%--10\% noise trade-off between 3rd-order $\tau\tanh(u/\tau)$ and 5th-order $L_4$ saturation $\psi_\tau(u)$ (336 runs). Finally, Table~\ref{tab:app-unbiased} reports BOTH complete in-domain Test NMSE (top block) and wider-domain OOD NMSE (bottom block) across all ten regimes of the non-EML-native high-dimensional suite---Friedman-1 ($d\in\{5,10\}$, $[0,1]^d$ vs.\ OOD $[-0.1,1.1]^d$) and opposite-index cross-coupled rational--polynomial laws ($d\in\{6,8,10\}$, $[0.2,1.8]^d$ vs.\ OOD $[0.05,2.4]^d$)---verifying that \emlkan{} leads all eight models on $d\in\{8,10\}$ Cross-Rat.\ Test NMSE while MLP and EQL lead OOD extrapolation on trigonometric Friedman-1 and rational tails.
 
 \begin{table*}[t]
 \ieetbl{Hyperparameter Sensitivity and Theorem~3 Global Lipschitz Verification Across 504 Models}{tab:app-sensitivity}{%
@@ -367,7 +367,7 @@ Clean ($d=8$) & $2.56\times10^{-3}$ & $8.17\times10^{-4}$ & \mbox{\textbf{\boldm
 \end{table*}
 
 \begin{table*}[t]
-\ieetbl{Complete Unbiased Non-EML-Native High-Dimensional Test and OOD Grid Across Eight Architectures}{tab:app-unbiased}{%
+\ieetbl{Complete Non-EML-Native High-Dimensional Test and OOD Grid Across Eight Architectures}{tab:app-unbiased}{%
 \setlength{\tabcolsep}{1.5pt}%
 \begin{tabularx}{\textwidth}{Y{1.88}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}R{0.89}}
 \toprule
